@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { PropertyCard } from "@/components/PropertyCard";
 import { PropertyDetailClient } from "@/components/PropertyDetailClient";
 import { PROPERTIES, getPropertyBySlug, getRelatedProperties } from "@/data/properties";
@@ -22,7 +21,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${property.title} — ${property.neighborhood}, Praia Grande`,
+    title: `${property.title}, ${property.neighborhood}, Praia Grande`,
     description: property.summary,
     openGraph: {
       title: `${property.title} | Jôsy Novaes`,
@@ -44,27 +43,21 @@ export default async function PropertyDetailPage({
   const related = getRelatedProperties(property.slug, 3);
 
   return (
-    <div className="bg-[var(--color-bg-canvas)]">
+    <div className="bg-[var(--color-paper)]">
       <PropertyDetailClient property={property} />
 
-      <section className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)] py-16 pb-28 lg:py-16 lg:pb-16">
-        <div className="mx-auto max-w-[1280px] px-4 md:px-8 lg:px-12">
+      <section className="border-t border-[var(--color-rule)] bg-[var(--color-paper-3)] py-16 pb-28 lg:py-20 lg:pb-20">
+        <div className="mx-auto max-w-[var(--container)] px-4 md:px-8 lg:px-12">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-brand-primary)]">
-                Continue explorando
-              </p>
-              <h2 className="mt-1 font-display text-2xl font-semibold text-[var(--color-text-primary)] md:text-3xl">
-                Outros imóveis da Jôsy em Praia Grande
-              </h2>
-            </div>
+            <h2 className="font-display text-2xl font-medium text-[var(--color-ink)] md:text-3xl">
+              Outros imóveis da Jôsy em Praia Grande
+            </h2>
 
             <Link
               href="/imoveis"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-brand-primary)] hover:underline"
+              className="text-sm font-semibold text-[var(--color-accent)] underline underline-offset-4 hover:text-[var(--color-accent-hover)]"
             >
-              <span>Ver todos os 6 imóveis</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Ver todos os 6 imóveis
             </Link>
           </div>
 

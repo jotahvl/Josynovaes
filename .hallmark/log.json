@@ -1,0 +1,29 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Narrative Workflow",
+  "theme": "brand",
+  "axes": "light/roman-serif/cool",
+  "hero": "Ledge",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "photographs",
+  "photos": [],
+  "entry": "src/app/page.tsx",
+  "fingerprint": "Narrative Workflow|Ledge|edge-aligned|mast|editorial|brand",
+  "sections": [
+   "Hero",
+   "Catalog",
+   "Rows",
+   "Index",
+   "Testimonials+Close",
+   "Footer"
+  ],
+  "signature": "video da orla de Praia Grande em loop pausavel com busca direta na borda inferior",
+  "waived": [],
+  "prompt": "Locacao direta de temporada em Praia Grande SP com 6 imoveis da Josy Novaes",
+  "date": "2026-11-30"
+ }
+]

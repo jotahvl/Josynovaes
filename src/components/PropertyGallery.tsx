@@ -9,7 +9,7 @@ interface PropertyGalleryProps {
   title: string;
 }
 
-/** Galeria em mosaico estilo Airbnb (1 grande + 4 laterais) com lightbox interativo completo. */
+/** Galeria em mosaico editorial (1 principal + 4 secundarias) com lightbox interativo completo. */
 export function PropertyGallery({ photos, title }: PropertyGalleryProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -37,19 +37,22 @@ export function PropertyGallery({ photos, title }: PropertyGalleryProps) {
   return (
     <>
       {/* Desktop Mosaic (1 principal 60% + 4 secundarias 2x2) */}
-      <div className="relative hidden overflow-hidden rounded-[16px] md:grid md:h-[440px] md:grid-cols-4 md:grid-rows-2 md:gap-2 lg:h-[480px]">
+      <div className="relative hidden overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-rule)] md:grid md:h-[440px] md:grid-cols-4 md:grid-rows-2 md:gap-2 lg:h-[480px]">
         <button
           type="button"
           onClick={() => openAt(0)}
           aria-label={`Ampliar foto principal de ${title}`}
-          className="group relative col-span-2 row-span-2 cursor-pointer overflow-hidden bg-[var(--color-bg-subtle)] text-left"
+          className="relative col-span-2 row-span-2 cursor-pointer overflow-hidden bg-[var(--color-paper-3)] text-left"
         >
           <img
             src={mainPhoto.src}
             alt={mainPhoto.alt}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            width={1200}
+            height={900}
+            fetchPriority="high"
+            className="h-full w-full object-cover"
           />
-          <span className="absolute bottom-3 left-3 rounded-[8px] bg-white/90 px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)] backdrop-blur-sm">
+          <span className="absolute bottom-3 left-3 rounded-[var(--radius-sm)] bg-[var(--color-paper-2)] px-3 py-1 text-xs font-medium text-[var(--color-ink)]">
             {mainPhoto.roomLabel}
           </span>
         </button>
@@ -60,14 +63,16 @@ export function PropertyGallery({ photos, title }: PropertyGalleryProps) {
             type="button"
             onClick={() => openAt(idx + 1)}
             aria-label={`Ampliar foto: ${photo.roomLabel}`}
-            className="group relative cursor-pointer overflow-hidden bg-[var(--color-bg-subtle)] text-left"
+            className="relative cursor-pointer overflow-hidden bg-[var(--color-paper-3)] text-left"
           >
             <img
               src={photo.src}
               alt={photo.alt}
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              width={600}
+              height={450}
+              className="h-full w-full object-cover"
             />
-            <span className="absolute top-3 left-3 rounded-[8px] bg-white/90 px-2 py-1 text-[11px] font-semibold text-[var(--color-text-primary)] backdrop-blur-sm">
+            <span className="absolute left-3 top-3 rounded-[var(--radius-sm)] bg-[var(--color-paper-2)] px-2.5 py-1 text-xs font-medium text-[var(--color-ink)]">
               {photo.roomLabel}
             </span>
           </button>
@@ -76,7 +81,7 @@ export function PropertyGallery({ photos, title }: PropertyGalleryProps) {
         <button
           type="button"
           onClick={() => openAt(0)}
-          className="absolute bottom-4 right-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[8px] border border-[var(--color-border-strong)] bg-white/95 px-4 py-2 text-sm font-semibold text-[var(--color-text-primary)] shadow-[var(--shadow-md)] transition-colors hover:bg-white"
+          className="btn-nowrap absolute bottom-4 right-4 inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper-2)] px-4 py-2 text-sm font-semibold text-[var(--color-ink)] shadow-[var(--shadow-sm)] transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-paper-3)]"
         >
           <Grid2x2 className="h-4 w-4" aria-hidden="true" />
           <span>Mostrar todas as {photos.length} fotos</span>
@@ -84,7 +89,7 @@ export function PropertyGallery({ photos, title }: PropertyGalleryProps) {
       </div>
 
       {/* Mobile Gallery Slider */}
-      <div className="relative overflow-hidden rounded-[12px] bg-[var(--color-bg-subtle)] md:hidden">
+      <div className="relative overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-3)] md:hidden">
         <button
           type="button"
           onClick={() => openAt(mobileIndex)}
@@ -94,6 +99,9 @@ export function PropertyGallery({ photos, title }: PropertyGalleryProps) {
           <img
             src={photos[mobileIndex].src}
             alt={photos[mobileIndex].alt}
+            width={800}
+            height={600}
+            fetchPriority="high"
             className="h-full w-full object-cover"
           />
         </button>
@@ -103,7 +111,7 @@ export function PropertyGallery({ photos, title }: PropertyGalleryProps) {
             type="button"
             onClick={() => setMobileIndex((i) => (i - 1 + photos.length) % photos.length)}
             aria-label="Foto anterior"
-            className="pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[var(--color-text-primary)] shadow"
+            className="pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-rule)] bg-[var(--color-paper-2)] text-[var(--color-ink)]"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -111,16 +119,16 @@ export function PropertyGallery({ photos, title }: PropertyGalleryProps) {
             type="button"
             onClick={() => setMobileIndex((i) => (i + 1) % photos.length)}
             aria-label="Próxima foto"
-            className="pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[var(--color-text-primary)] shadow"
+            className="pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-rule)] bg-[var(--color-paper-2)] text-[var(--color-ink)]"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="absolute bottom-3 left-3 rounded-[8px] bg-white/90 px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)]">
+        <div className="absolute bottom-3 left-3 rounded-[var(--radius-sm)] bg-[var(--color-paper-2)] px-3 py-1 text-xs font-medium text-[var(--color-ink)]">
           {photos[mobileIndex].roomLabel}
         </div>
-        <div className="absolute bottom-3 right-3 rounded-[8px] bg-[var(--color-bg-dark)]/85 px-3 py-1 text-xs font-semibold text-white tabular-nums">
+        <div className="absolute bottom-3 right-3 rounded-[var(--radius-sm)] bg-[var(--color-field)] px-3 py-1 text-xs font-medium text-[var(--color-on-dark)] tabular-nums">
           {mobileIndex + 1} / {photos.length}
         </div>
       </div>
@@ -130,21 +138,21 @@ export function PropertyGallery({ photos, title }: PropertyGalleryProps) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Galeria de fotos — ${title}`}
-          className="fixed inset-0 z-50 flex flex-col bg-[var(--color-bg-dark)]/96 text-white backdrop-blur-sm"
+          aria-label={`Galeria de fotos de ${title}`}
+          className="fixed inset-0 z-50 flex flex-col bg-[var(--color-field)] text-[var(--color-on-dark)]"
         >
-          <div className="flex items-center justify-between border-b border-white/15 px-4 py-4 md:px-8">
+          <div className="flex items-center justify-between border-b border-[var(--color-rule-dark)] px-4 py-4 md:px-8">
             <div>
-              <p className="font-display text-base font-semibold md:text-lg">{title}</p>
-              <p className="text-xs text-[#FDFBEC]/75 tabular-nums">
-                Foto {activeIndex + 1} de {photos.length} · {photos[activeIndex].roomLabel}
+              <p className="font-display text-base font-medium md:text-lg">{title}</p>
+              <p className="text-xs text-[var(--color-on-dark-subtle)] tabular-nums">
+                Foto {activeIndex + 1} de {photos.length}: {photos[activeIndex].roomLabel}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setLightboxOpen(false)}
               aria-label="Fechar galeria"
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[8px] border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10"
+              className="btn-nowrap inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--color-rule-dark)] px-4 py-2 text-sm font-medium text-[var(--color-on-dark)] hover:bg-[var(--color-accent)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
               <span>Fechar</span>
@@ -156,7 +164,7 @@ export function PropertyGallery({ photos, title }: PropertyGalleryProps) {
               type="button"
               onClick={() => setActiveIndex((i) => (i - 1 + photos.length) % photos.length)}
               aria-label="Foto anterior"
-              className="absolute left-3 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-[var(--color-text-primary)] shadow-lg hover:bg-[var(--color-brand-cyan-soft)] md:left-6"
+              className="absolute left-3 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[var(--color-paper-2)] text-[var(--color-ink)] shadow-[var(--shadow-md)] hover:bg-[var(--color-brand-cyan-soft)] md:left-6"
             >
               <ChevronLeft className="h-6 w-6" />
             </button>
@@ -165,9 +173,9 @@ export function PropertyGallery({ photos, title }: PropertyGalleryProps) {
               <img
                 src={photos[activeIndex].src}
                 alt={photos[activeIndex].alt}
-                className="max-h-[60vh] w-auto rounded-[12px] object-contain shadow-2xl"
+                className="max-h-[60vh] w-auto rounded-[var(--radius-md)] object-contain"
               />
-              <p className="mt-3 text-center text-sm text-[#FDFBEC]/90">
+              <p className="mt-3 text-center text-sm text-[var(--color-on-dark-muted)]">
                 {photos[activeIndex].caption}
               </p>
             </div>
@@ -176,19 +184,19 @@ export function PropertyGallery({ photos, title }: PropertyGalleryProps) {
               type="button"
               onClick={() => setActiveIndex((i) => (i + 1) % photos.length)}
               aria-label="Próxima foto"
-              className="absolute right-3 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-[var(--color-text-primary)] shadow-lg hover:bg-[var(--color-brand-cyan-soft)] md:right-6"
+              className="absolute right-3 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[var(--color-paper-2)] text-[var(--color-ink)] shadow-[var(--shadow-md)] hover:bg-[var(--color-brand-cyan-soft)] md:right-6"
             >
               <ChevronRight className="h-6 w-6" />
             </button>
           </div>
 
-          <div className="no-scrollbar flex items-center justify-center gap-2 overflow-x-auto border-t border-white/15 px-4 py-3">
+          <div className="no-scrollbar flex items-center justify-center gap-2 overflow-x-auto border-t border-[var(--color-rule-dark)] px-4 py-3">
             {photos.map((photo, idx) => (
               <button
                 key={`${photo.src}-thumb-${idx}`}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-[8px] border-2 transition-all ${
+                className={`relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-[var(--radius-sm)] border-2 transition-opacity duration-[var(--dur-micro)] ${
                   idx === activeIndex
                     ? "border-[var(--color-brand-sun)] opacity-100"
                     : "border-transparent opacity-60 hover:opacity-90"

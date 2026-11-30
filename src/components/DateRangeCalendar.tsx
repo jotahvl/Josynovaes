@@ -74,7 +74,7 @@ export function DateRangeCalendar({
   const secondMonth = addMonths(viewYear, viewMonth, 1);
 
   return (
-    <div className="rounded-[16px] border border-[var(--color-border-subtle)] bg-white p-6 shadow-[var(--shadow-sm)]">
+    <div className="rounded-[var(--radius-lg)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6">
       <div className="mb-4 flex items-center justify-between gap-2">
         <button
           type="button"
@@ -84,12 +84,12 @@ export function DateRangeCalendar({
             setViewMonth(prev.monthIndex);
           }}
           aria-label="Mês anterior"
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-subtle)]"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-rule)] text-[var(--color-ink)] hover:bg-[var(--color-paper-3)]"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
 
-        <p className="text-xs font-medium text-[var(--color-text-muted)]">
+        <p className="text-xs font-medium text-[var(--color-muted)]">
           Estadia mínima padrão: {minNights} diárias
         </p>
 
@@ -101,7 +101,7 @@ export function DateRangeCalendar({
             setViewMonth(next.monthIndex);
           }}
           aria-label="Próximo mês"
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-subtle)]"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-rule)] text-[var(--color-ink)] hover:bg-[var(--color-paper-3)]"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -118,11 +118,11 @@ export function DateRangeCalendar({
 
           return (
             <div key={`${year}-${monthIndex}`} className={idx === 1 ? "hidden md:block" : ""}>
-              <h3 className="mb-3 text-center font-display text-base font-semibold text-[var(--color-text-primary)]">
+              <h3 className="mb-3 text-center font-display text-base font-medium text-[var(--color-ink)]">
                 {MONTH_NAMES[monthIndex]} {year}
               </h3>
 
-              <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+              <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium text-[var(--color-muted)]">
                 {WEEKDAYS.map((w) => (
                   <span key={w} className="py-1">
                     {w}
@@ -140,16 +140,16 @@ export function DateRangeCalendar({
                   const isInRange = Boolean(checkIn && checkOut && iso > checkIn && iso < checkOut);
 
                   let cellClass =
-                    "h-10 w-full rounded-[8px] text-sm font-medium tabular-nums transition-colors ";
+                    "h-10 w-full rounded-[var(--radius-sm)] text-sm font-medium tabular-nums transition-colors duration-[var(--dur-micro)] ";
                   if (isPast) {
-                    cellClass += "cursor-not-allowed text-[var(--color-text-muted)]/40 line-through";
+                    cellClass += "cursor-not-allowed text-[var(--color-muted)]/40 line-through";
                   } else if (isStart || isEnd) {
-                    cellClass += "cursor-pointer bg-[var(--color-brand-primary)] font-semibold text-white";
+                    cellClass += "cursor-pointer bg-[var(--color-accent)] font-semibold text-[var(--color-accent-ink)]";
                   } else if (isInRange) {
-                    cellClass += "cursor-pointer bg-[var(--color-brand-cyan-soft)] text-[var(--color-text-primary)]";
+                    cellClass += "cursor-pointer bg-[var(--color-brand-cyan-soft)] text-[var(--color-ink)]";
                   } else {
                     cellClass +=
-                      "cursor-pointer text-[var(--color-text-primary)] hover:bg-[var(--color-bg-subtle)]";
+                      "cursor-pointer text-[var(--color-ink)] hover:bg-[var(--color-paper-3)]";
                   }
 
                   return (
@@ -172,7 +172,7 @@ export function DateRangeCalendar({
         })}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border-subtle)] pt-3 text-xs text-[var(--color-text-secondary)]">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule)] pt-3 text-xs text-[var(--color-ink-2)]">
         <span>
           {checkIn && checkOut
             ? "Datas aplicadas na simulação ao lado."
@@ -184,7 +184,7 @@ export function DateRangeCalendar({
           <button
             type="button"
             onClick={() => onChangeRange("", "")}
-            className="cursor-pointer font-semibold text-[var(--color-brand-primary)] underline underline-offset-2"
+            className="cursor-pointer font-semibold text-[var(--color-accent)] underline underline-offset-2"
           >
             Limpar datas
           </button>

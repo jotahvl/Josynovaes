@@ -324,7 +324,7 @@ export const PROPERTIES: Property[] = [
       },
     ],
     nearbyPlaces: [
-      { name: "Faixa de areia — Praia da Aviação", distance: "120 m (2 min a pé)", category: "Praia" },
+      { name: "Faixa de areia, Praia da Aviação", distance: "120 m (2 min a pé)", category: "Praia" },
       { name: "Padaria e Confeitaria Aviação", distance: "190 m (3 min a pé)", category: "Padaria" },
       { name: "Supermercado Extra / Pão de Açúcar região", distance: "550 m (7 min a pé)", category: "Mercado" },
       { name: "Farmácia Drogasil Av. Presidente Kennedy", distance: "420 m (5 min a pé)", category: "Farmácia" },
@@ -344,7 +344,7 @@ export const PROPERTIES: Property[] = [
     reviews: [
       {
         author: "Camila Ferreira",
-        origin: "Santo André — SP",
+        origin: "Santo André, SP",
         dateLabel: "Novembro de 2026",
         rating: 5,
         stayType: "Família com 2 crianças",
@@ -353,7 +353,7 @@ export const PROPERTIES: Property[] = [
       },
       {
         author: "Eduardo Lemos",
-        origin: "São Bernardo do Campo — SP",
+        origin: "São Bernardo do Campo, SP",
         dateLabel: "Outubro de 2026",
         rating: 5,
         stayType: "Grupo de 5 pessoas",
@@ -362,7 +362,7 @@ export const PROPERTIES: Property[] = [
       },
       {
         author: "Tatiana Rocha",
-        origin: "Jundiaí — SP",
+        origin: "Jundiaí, SP",
         dateLabel: "Setembro de 2026",
         rating: 4.9,
         stayType: "Casal e pais idosos",
@@ -541,7 +541,7 @@ export const PROPERTIES: Property[] = [
     reviews: [
       {
         author: "Juliana Prado",
-        origin: "Sorocaba — SP",
+        origin: "Sorocaba, SP",
         dateLabel: "Outubro de 2026",
         rating: 5,
         stayType: "8 pessoas (2 famílias)",
@@ -550,7 +550,7 @@ export const PROPERTIES: Property[] = [
       },
       {
         author: "Ricardo Alencar",
-        origin: "Mogi das Cruzes — SP",
+        origin: "Mogi das Cruzes, SP",
         dateLabel: "Setembro de 2026",
         rating: 4.9,
         stayType: "Família com adolescentes",
@@ -567,7 +567,7 @@ export const PROPERTIES: Property[] = [
     typeLabel: "Apartamento",
     neighborhood: "Tupi",
     neighborhoodSlug: "tupi",
-    badge: { label: "Novo no Site", variant: "sun" },
+    badge: { label: "Recente no catálogo", variant: "sun" },
     distanceToBeachMeters: 150,
     distanceLabel: "150m da praia",
     isBeachfront: false,
@@ -599,7 +599,7 @@ export const PROPERTIES: Property[] = [
     descriptionParagraphs: [
       "A Praia da Tupi é uma das queridinhas de quem busca sossego sem abrir mão de facilidade. Este apartamento fica a 150 metros do calçadão, em um prédio familiar bem cuidado e silencioso à noite.",
       "Com dois quartos bem iluminados, dois banheiros e cozinha funcional equipada com forno elétrico e cafeteira, oferece um ótimo equilíbrio entre tarifa justa e conforto real para casais ou famílias de até 6 pessoas.",
-      "Ao voltar da praia, é só aproveitar a ducha do térreo antes de subir de elevador — e à noite você está a poucos minutos a pé da feirinha da Tupi.",
+      "Ao voltar da praia, é só aproveitar a ducha do térreo antes de subir de elevador, e à noite você está a poucos minutos a pé da feirinha da Tupi.",
     ],
     highlights: [
       {
@@ -729,7 +729,7 @@ export const PROPERTIES: Property[] = [
     reviews: [
       {
         author: "Fernanda Teles",
-        origin: "Osasco — SP",
+        origin: "Osasco, SP",
         dateLabel: "Novembro de 2026",
         rating: 5,
         stayType: "Casal + 2 filhos",
@@ -738,7 +738,7 @@ export const PROPERTIES: Property[] = [
       },
       {
         author: "Gustavo Nogueira",
-        origin: "Campinas — SP",
+        origin: "Campinas, SP",
         dateLabel: "Agosto de 2026",
         rating: 4.9,
         stayType: "Família de 5 pessoas",
@@ -755,7 +755,7 @@ export const PROPERTIES: Property[] = [
     typeLabel: "Casa",
     neighborhood: "Caiçara",
     neighborhoodSlug: "caicara",
-    badge: { label: "Para Grupos · Pet", variant: "sun" },
+    badge: { label: "Grupos e pet", variant: "sun" },
     distanceToBeachMeters: 250,
     distanceLabel: "250m da praia",
     isBeachfront: false,
@@ -823,7 +823,7 @@ export const PROPERTIES: Property[] = [
         room: "Quarto 2 (Dormitório Grupo)",
         bedsDescription: "2 beliches (4 lugares)",
         climate: "Ar-condicionado split + janela ampla",
-        details: "Perfeito para crianças, jovens ou amigos — colchões novos e firmes.",
+        details: "Perfeito para crianças, jovens ou amigos, com colchões novos e firmes.",
         bedIcons: ["bunk", "bunk"],
       },
       {
@@ -923,13 +923,13 @@ export const PROPERTIES: Property[] = [
       smoking: "Permitido apenas nas áreas externas descobertas",
       linens: "Levar jogos de cama e banho; travesseiros com capas limpas fornecidos",
       voltage: "110V (chuveiros e aparelhos de ar em 220V)",
-      condoNotes: "Imóvel independente — exclusivo do grupo reservado (não permitido receber visitantes além do limite de 10 pessoas).",
+      condoNotes: "Imóvel independente, exclusivo do grupo reservado (não permitido receber visitantes além do limite de 10 pessoas).",
       cancellation: "Troca de data gratuita até 20 dias antes; consulte pacotes de Natal/Ano Novo/Carnaval.",
     },
     reviews: [
       {
         author: "Marcos Vinícius",
-        origin: "Campinas — SP",
+        origin: "Campinas, SP",
         dateLabel: "Novembro de 2026",
         rating: 5,
         stayType: "Grupo de 9 familiares",
@@ -938,7 +938,7 @@ export const PROPERTIES: Property[] = [
       },
       {
         author: "Simone & Família",
-        origin: "Ribeirão Pires — SP",
+        origin: "Ribeirão Pires, SP",
         dateLabel: "Outubro de 2026",
         rating: 5,
         stayType: "10 hóspedes",
@@ -987,7 +987,7 @@ export const PROPERTIES: Property[] = [
     descriptionParagraphs: [
       "Muito maior que uma kitnet convencional, o Kitão Amplo Guilhermina tem 44 m² com cozinha separada por balcão, garantindo mais privacidade e praticidade para casais ou famílias pequenas com até 4 pessoas.",
       "Está situado em um dos bairros mais valorizados de Praia Grande: você sai a pé para a praia em menos de 2 minutos e tem mercados, pizzarias e a Praça da Guilhermina a poucos quarteirões.",
-      "Conta com ar-condicionado split silencioso, Wi-Fi rápido, Smart TV e enxoval de cozinha novinho — excelente custo-benefício para finais de semana ou temporadas mais longas.",
+      "Conta com ar-condicionado split silencioso, Wi-Fi rápido, Smart TV e enxoval de cozinha novinho, ótimo custo-benefício para finais de semana ou temporadas mais longas.",
     ],
     highlights: [
       {
@@ -1094,7 +1094,7 @@ export const PROPERTIES: Property[] = [
     reviews: [
       {
         author: "Beatriz Salles",
-        origin: "Guarulhos — SP",
+        origin: "Guarulhos, SP",
         dateLabel: "Outubro de 2026",
         rating: 5,
         stayType: "Casal + 1 criança",
@@ -1103,7 +1103,7 @@ export const PROPERTIES: Property[] = [
       },
       {
         author: "Leonardo Costa",
-        origin: "São Paulo — SP",
+        origin: "São Paulo, SP",
         dateLabel: "Setembro de 2026",
         rating: 4.9,
         stayType: "Casal",
@@ -1122,7 +1122,7 @@ export const PROPERTIES: Property[] = [
     neighborhoodSlug: "guilhermina",
     badge: { label: "Frente Mar", variant: "cyan" },
     distanceToBeachMeters: 30,
-    distanceLabel: "30m · Frente Mar",
+    distanceLabel: "30m, Frente Mar",
     isBeachfront: true,
     maxGuests: 4,
     bedrooms: 1,
@@ -1157,7 +1157,7 @@ export const PROPERTIES: Property[] = [
     highlights: [
       {
         icon: "waves",
-        title: "Localização nota 5,0 — Frente Mar",
+        title: "Localização nota 5,0: Frente Mar",
         description: "Apenas a avenida da orla separa o prédio da areia da Praia da Guilhermina.",
       },
       {
@@ -1254,13 +1254,13 @@ export const PROPERTIES: Property[] = [
       smoking: "Proibido fumar dentro da unidade",
       linens: "Levar lençóis, fronhas e toalhas pessoais",
       voltage: "110V (chuveiro 220V)",
-      condoNotes: "Proibido entrar molhado de areia no elevador — utilize o lava-pés e ducha do térreo.",
+      condoNotes: "Proibido entrar molhado de areia no elevador; utilize o lava-pés e a ducha do térreo.",
       cancellation: "Troca ou cancelamento sem multa até 15 dias antes da entrada.",
     },
     reviews: [
       {
         author: "Patricia Mendes",
-        origin: "São Paulo — SP",
+        origin: "São Paulo, SP",
         dateLabel: "Novembro de 2026",
         rating: 5,
         stayType: "Casal com filha pequena",
@@ -1269,7 +1269,7 @@ export const PROPERTIES: Property[] = [
       },
       {
         author: "Rafael Borges",
-        origin: "Diadema — SP",
+        origin: "Diadema, SP",
         dateLabel: "Outubro de 2026",
         rating: 5,
         stayType: "Casal",

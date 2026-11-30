@@ -72,22 +72,21 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
   }
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 pb-16 pt-8 md:px-8 lg:px-12 lg:pb-16">
+    <div className="mx-auto max-w-[var(--container)] px-4 pb-20 pt-8 md:px-8 lg:px-12">
       {(initial.checkin || initial.checkout) && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[var(--color-brand-cyan)]/40 bg-[var(--color-brand-cyan-soft)] px-4 py-3 text-sm text-[var(--color-text-primary)]">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--color-focus)]/40 bg-[var(--color-brand-cyan-soft)] px-4 py-3 text-sm text-[var(--color-ink)]">
           <span>
             <strong>Período pesquisado:</strong>{" "}
             {initial.checkin ? formatDateBR(initial.checkin) : "A definir"} até{" "}
-            {initial.checkout ? formatDateBR(initial.checkout) : "A definir"} — abra qualquer
-            imóvel para simular o total exato e confirmar disponibilidade no WhatsApp.
+            {initial.checkout ? formatDateBR(initial.checkout) : "A definir"}. Abra qualquer imóvel para simular o total exato e confirmar disponibilidade no WhatsApp.
           </span>
         </div>
       )}
 
-      <div className="rounded-[16px] border border-[var(--color-border-subtle)] bg-white p-4 shadow-[var(--shadow-sm)]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--color-text-primary)]">
-            <SlidersHorizontal className="h-4 w-4 text-[var(--color-brand-primary)]" aria-hidden="true" />
+      <div className="rounded-[var(--radius-lg)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-4 md:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)]">
+            <SlidersHorizontal className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
             <span>Filtrar imóveis em Praia Grande</span>
           </div>
 
@@ -96,13 +95,13 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[8px] px-3 text-xs font-semibold text-[var(--color-brand-primary)] hover:bg-[var(--color-bg-subtle)]"
+                className="btn-nowrap inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] px-3 text-xs font-semibold text-[var(--color-accent)] hover:bg-[var(--color-paper-3)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Limpar filtros
               </button>
             )}
-            <span className="text-sm font-semibold text-[var(--color-text-muted)] tabular-nums">
+            <span className="text-sm font-medium text-[var(--color-muted)] tabular-nums">
               {filtered.length} de {PROPERTIES.length} imóveis
             </span>
           </div>
@@ -110,13 +109,13 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+            <span className="text-xs font-medium text-[var(--color-muted)]">
               Bairro
             </span>
             <select
               value={neighborhood}
               onChange={(e) => setNeighborhood(e.target.value)}
-              className="h-11 rounded-[8px] border border-[var(--color-border-strong)] bg-[var(--color-bg-canvas)] px-3 text-sm font-medium text-[var(--color-text-primary)]"
+              className="h-11 rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
             >
               <option value="todos">Todos os bairros</option>
               <option value="aviacao">Aviação (2)</option>
@@ -127,13 +126,13 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+            <span className="text-xs font-medium text-[var(--color-muted)]">
               Tipo de imóvel
             </span>
             <select
               value={type}
               onChange={(e) => setType(e.target.value)}
-              className="h-11 rounded-[8px] border border-[var(--color-border-strong)] bg-[var(--color-bg-canvas)] px-3 text-sm font-medium text-[var(--color-text-primary)]"
+              className="h-11 rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
             >
               <option value="todos">Todos os tipos</option>
               <option value="apartamento">Apartamentos</option>
@@ -143,13 +142,13 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+            <span className="text-xs font-medium text-[var(--color-muted)]">
               Capacidade mínima
             </span>
             <select
               value={String(minGuests)}
               onChange={(e) => setMinGuests(Number(e.target.value))}
-              className="h-11 rounded-[8px] border border-[var(--color-border-strong)] bg-[var(--color-bg-canvas)] px-3 text-sm font-medium text-[var(--color-text-primary)]"
+              className="h-11 rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
             >
               <option value="1">Qualquer capacidade</option>
               <option value="4">Pelo menos 4 hóspedes</option>
@@ -160,13 +159,13 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+            <span className="text-xs font-medium text-[var(--color-muted)]">
               Ordenar por
             </span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="h-11 rounded-[8px] border border-[var(--color-border-strong)] bg-[var(--color-bg-canvas)] px-3 text-sm font-medium text-[var(--color-text-primary)]"
+              className="h-11 rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
             >
               <option value="recomendados">Recomendados</option>
               <option value="menor-preco">Menor diária</option>
@@ -178,11 +177,12 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
         <div className="mt-4 flex flex-wrap gap-2">
           <button
             type="button"
+            aria-pressed={onlyBeachfront}
             onClick={() => setOnlyBeachfront((v) => !v)}
-            className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`btn-nowrap inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-colors duration-[var(--dur-micro)] ${
               onlyBeachfront
-                ? "bg-[var(--color-brand-primary)] text-white"
-                : "border border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-strong)]"
+                ? "bg-[var(--color-field)] text-[var(--color-on-dark)]"
+                : "border border-[var(--color-rule)] bg-[var(--color-paper)] text-[var(--color-ink-2)] hover:border-[var(--color-rule-2)]"
             }`}
           >
             <Waves className="h-3.5 w-3.5" aria-hidden="true" />
@@ -191,11 +191,12 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
 
           <button
             type="button"
+            aria-pressed={onlyAC}
             onClick={() => setOnlyAC((v) => !v)}
-            className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`btn-nowrap inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-colors duration-[var(--dur-micro)] ${
               onlyAC
-                ? "bg-[var(--color-brand-primary)] text-white"
-                : "border border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-strong)]"
+                ? "bg-[var(--color-field)] text-[var(--color-on-dark)]"
+                : "border border-[var(--color-rule)] bg-[var(--color-paper)] text-[var(--color-ink-2)] hover:border-[var(--color-rule-2)]"
             }`}
           >
             <AirVent className="h-3.5 w-3.5" aria-hidden="true" />
@@ -204,11 +205,12 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
 
           <button
             type="button"
+            aria-pressed={onlyPool}
             onClick={() => setOnlyPool((v) => !v)}
-            className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`btn-nowrap inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-colors duration-[var(--dur-micro)] ${
               onlyPool
-                ? "bg-[var(--color-brand-primary)] text-white"
-                : "border border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-strong)]"
+                ? "bg-[var(--color-field)] text-[var(--color-on-dark)]"
+                : "border border-[var(--color-rule)] bg-[var(--color-paper)] text-[var(--color-ink-2)] hover:border-[var(--color-rule-2)]"
             }`}
           >
             <Waves className="h-3.5 w-3.5" aria-hidden="true" />
@@ -217,11 +219,12 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
 
           <button
             type="button"
+            aria-pressed={onlyPets}
             onClick={() => setOnlyPets((v) => !v)}
-            className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`btn-nowrap inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-colors duration-[var(--dur-micro)] ${
               onlyPets
-                ? "bg-[var(--color-brand-primary)] text-white"
-                : "border border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-strong)]"
+                ? "bg-[var(--color-field)] text-[var(--color-on-dark)]"
+                : "border border-[var(--color-rule)] bg-[var(--color-paper)] text-[var(--color-ink-2)] hover:border-[var(--color-rule-2)]"
             }`}
           >
             <PawPrint className="h-3.5 w-3.5" aria-hidden="true" />
@@ -231,23 +234,23 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
       </div>
 
       {filtered.length > 0 ? (
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {filtered.map((property) => (
-            <PropertyCard key={property.slug} property={property} />
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          {filtered.map((property, idx) => (
+            <PropertyCard key={property.slug} property={property} priority={idx < 3} />
           ))}
         </div>
       ) : (
-        <div className="mt-8 rounded-[16px] border border-[var(--color-border-subtle)] bg-white p-8 text-center">
-          <h2 className="font-display text-2xl font-semibold text-[var(--color-text-primary)]">
+        <div className="mt-10 rounded-[var(--radius-lg)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-8 text-center">
+          <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
             Nenhum imóvel encontrado com essa combinação
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[var(--color-text-secondary)]">
+          <p className="mx-auto mt-2 max-w-md text-sm text-[var(--color-ink-2)]">
             Experimente remover um dos filtros ou clique abaixo para ver todo o portfólio em Praia Grande.
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-5 inline-flex min-h-11 cursor-pointer items-center rounded-[8px] bg-[var(--color-brand-primary)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--color-brand-primary-hover)]"
+            className="mt-5 inline-flex min-h-11 cursor-pointer items-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-5 py-2 text-sm font-semibold text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]"
           >
             Limpar filtros
           </button>

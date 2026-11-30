@@ -1,12 +1,12 @@
 export const SITE = {
   brandName: "Jôsy Novaes",
   brandShort: "Jôsy Novaes",
-  tagline: "Imóveis para Temporada em Praia Grande — SP",
+  tagline: "Imóveis para Temporada em Praia Grande, SP",
   whatsappDisplay: "(11) 98732-2078",
   whatsappDigits: "5511987322078",
   email: "contato@josynovaes.com.br",
   instagramHandle: "@josynovaes.temporada",
-  city: "Praia Grande — SP",
+  city: "Praia Grande, SP",
   hours: "Todos os dias, das 8h às 21h",
 } as const;
 
@@ -103,7 +103,7 @@ export const TRUST_PILLARS: TrustPillar[] = [
   {
     title: "Configuração pensada para famílias",
     description:
-      "Mostramos exatamente quantas camas de casal, solteiro ou beliche existem — sem surpresas na hora de dividir os quartos.",
+      "Mostramos exatamente quantas camas de casal, solteiro ou beliche existem, sem surpresas na hora de dividir os quartos.",
     icon: "users",
   },
   {
@@ -125,25 +125,25 @@ export interface HomeTestimonial {
 export const HOME_TESTIMONIALS: HomeTestimonial[] = [
   {
     name: "Camila e Rodrigo Ferreira",
-    origin: "Santo André — SP",
+    origin: "Santo André, SP",
     propertyTitle: "Apartamento Brisa da Aviação",
-    stayLabel: "Hospedagem de família · 5 diárias",
+    stayLabel: "Hospedagem de família, 5 diárias",
     quote:
       "Fomos com nossos dois filhos e meus pais. A divisão das camas era exatamente como estava explicada no site, atravessávamos a rua e já estávamos na areia. Falar direto com a Jôsy facilitou muito a chegada.",
   },
   {
     name: "Marcos Vinícius & Turma",
-    origin: "Campinas — SP",
+    origin: "Campinas, SP",
     propertyTitle: "Casa Aconchego Caiçara",
-    stayLabel: "Grupo de 9 pessoas · Feriado",
+    stayLabel: "Grupo de 9 pessoas, feriado",
     quote:
       "A área da piscina e churrasqueira salvou o nosso feriado. Tudo limpo, ventiladores e ar-condicionado funcionando super bem, e fechamos sem nenhuma taxa escondida de aplicativo.",
   },
   {
     name: "Patricia Mendes",
-    origin: "São Paulo — SP",
+    origin: "São Paulo, SP",
     propertyTitle: "Kitnet Frente Mar Guilhermina",
-    stayLabel: "Casal com criança · Fim de semana",
+    stayLabel: "Casal com criança, fim de semana",
     quote:
       "Acordar olhando o mar pela janela e descer de chinelo para a praia não tem preço. Para quem viaja de carro com criança pequena, ter vaga no prédio fez toda a diferença.",
   },
@@ -163,7 +163,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Há alguma taxa de serviço extra como nos aplicativos?",
     answer:
-      "Não. Ao reservar direto com a Jôsy Novaes você paga apenas o valor transparente das diárias somado à taxa única de limpeza de saída — zero comissão de plataforma.",
+      "Não. Ao reservar direto com a Jôsy Novaes você paga apenas o valor transparente das diárias somado à taxa única de limpeza de saída, com zero comissão de plataforma.",
   },
   {
     question: "Preciso levar roupa de cama, toalhas e travesseiros?",
@@ -178,11 +178,11 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Aceitam animais de estimação (pets)?",
     answer:
-      "A Casa Aconchego Caiçara aceita pets de pequeno e médio porte mediante aviso na reserva. Nos apartamentos, a permissão depende do regimento do condomínio e do porte do animal — consulte diretamente no card do imóvel ou pelo WhatsApp.",
+      "A Casa Aconchego Caiçara aceita pets de pequeno e médio porte mediante aviso na reserva. Nos apartamentos, a permissão depende do regimento do condomínio e do porte do animal: consulte diretamente no card do imóvel ou pelo WhatsApp.",
   },
   {
     question: "Qual a distância real até a faixa de areia?",
     answer:
-      "Todos os nossos 6 imóveis ficam entre 30 metros (frente-mar na Guilhermina) e 250 metros da praia (casa no Caiçara) — entre 1 e 4 minutos de caminhada tranquila a pé.",
+      "Todos os nossos 6 imóveis ficam entre 30 metros (frente-mar na Guilhermina) e 250 metros da praia (casa no Caiçara), entre 1 e 4 minutos de caminhada tranquila a pé.",
   },
 ];

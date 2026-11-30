@@ -1,0 +1,112 @@
+:root {
+  --color-paper: oklch(98.6% 0.0198 100.6);
+  --color-paper-2: oklch(99.4% 0.0082 91.5);
+  --color-paper-3: oklch(94.8% 0.0297 94.3);
+  --color-field: oklch(26.4% 0.0974 258.4);
+
+  --color-ink: oklch(26.4% 0.0974 258.4);
+  --color-ink-2: oklch(40.6% 0.0629 257.4);
+  --color-muted: oklch(49.8% 0.0546 257.3);
+
+  --color-on-dark: oklch(98.6% 0.0198 100.6);
+  --color-on-dark-muted: oklch(87.5% 0.022 98);
+  --color-on-dark-subtle: oklch(79% 0.02 98);
+
+  --color-rule: oklch(89.9% 0.0301 94.4);
+  --color-rule-2: oklch(65.3% 0.0471 254.8);
+  --color-rule-dark: oklch(39% 0.06 258);
+
+  --color-accent: oklch(38.1% 0.1009 247.9);
+  --color-accent-ink: oklch(99.4% 0.0082 91.5);
+  --color-accent-hover: oklch(26.4% 0.0974 258.4);
+  --color-focus: oklch(69.3% 0.1709 244.1);
+
+  --color-brand-cyan-soft: oklch(96.5% 0.024 212.9);
+  --color-brand-sun: oklch(83.3% 0.1706 83.2);
+  --color-brand-sun-soft: oklch(93.1% 0.1157 97.5);
+
+  --color-whatsapp: oklch(52.7% 0.1371 150.1);
+  --color-success: oklch(52.7% 0.1371 150.1);
+  --color-warning: oklch(52% 0.1109 72.9);
+  --color-error: oklch(53.9% 0.1779 21.2);
+
+  /* Surface and overlay tokens (solid/color-mix, zero raw hex in markup) */
+  --color-header-bg: color-mix(in oklab, var(--color-paper) 96%, transparent);
+  --color-scrim-top: color-mix(in oklab, var(--color-field) 28%, transparent);
+  --color-scrim-bottom: color-mix(in oklab, var(--color-field) 82%, transparent);
+  --color-dark-surface: oklch(31% 0.088 258.4);
+
+  /* Aliases compatíveis com componentes e DESIGN.md */
+  --color-bg-canvas: var(--color-paper);
+  --color-bg-surface: var(--color-paper-2);
+  --color-bg-subtle: var(--color-paper-3);
+  --color-bg-dark: var(--color-field);
+  --color-text-primary: var(--color-ink);
+  --color-text-secondary: var(--color-ink-2);
+  --color-text-muted: var(--color-muted);
+  --color-brand-primary: var(--color-accent);
+  --color-brand-primary-hover: var(--color-accent-hover);
+  --color-brand-cyan: var(--color-focus);
+  --color-border-subtle: var(--color-rule);
+  --color-border-strong: var(--color-rule-2);
+
+  /* Typography roles */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --text-display: clamp(2.5rem, 4.4vw + 0.75rem, 4.25rem);
+  --text-section: clamp(2rem, 2.2vw + 0.75rem, 2.75rem);
+  --text-title: clamp(1.25rem, 0.5vw + 1rem, 1.5rem);
+  --text-lead: clamp(1.0625rem, 0.35vw + 0.95rem, 1.25rem);
+
+  /* Space, shape and motion */
+  --container: 1360px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-card: 10px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 1px 2px oklch(26.4% 0.0974 258.4 / 0.06);
+  --shadow-sm: 0 1px 2px oklch(26.4% 0.0974 258.4 / 0.06);
+  --shadow-md: 0 6px 18px oklch(26.4% 0.0974 258.4 / 0.08);
+  --shadow-lg: 0 12px 28px oklch(26.4% 0.0974 258.4 / 0.12);
+
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-bg-canvas: var(--color-paper);
+  --color-bg-surface: var(--color-paper-2);
+  --color-bg-subtle: var(--color-paper-3);
+  --color-bg-dark: var(--color-field);
+  --color-text-primary: var(--color-ink);
+  --color-text-secondary: var(--color-ink-2);
+  --color-text-muted: var(--color-muted);
+  --color-brand-primary: var(--color-accent);
+  --color-brand-primary-hover: var(--color-accent-hover);
+  --color-brand-cyan: var(--color-focus);
+  --color-brand-cyan-soft: var(--color-brand-cyan-soft);
+  --color-brand-sun: var(--color-brand-sun);
+  --color-brand-sun-soft: var(--color-brand-sun-soft);
+  --color-border-subtle: var(--color-rule);
+  --color-border-strong: var(--color-rule-2);
+  --color-whatsapp: var(--color-whatsapp);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}

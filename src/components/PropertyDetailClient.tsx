@@ -16,6 +16,7 @@ import {
   Share2,
   Sofa,
   Star,
+  Waves,
 } from "lucide-react";
 import type { Property } from "@/data/properties";
 import { SITE, buildWhatsAppUrl, formatBRL, formatDateBR } from "@/data/site";
@@ -43,7 +44,7 @@ function countNights(checkIn: string, checkOut: string): number {
   return diff > 0 ? diff : 0;
 }
 
-/** Pagina detalhada do imovel no padrao funcional Airbnb com reserva direta via WhatsApp. */
+/** Pagina detalhada do imovel no padrao funcional completo com reserva direta via WhatsApp. */
 export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
@@ -112,7 +113,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
   }, [property.title, property.neighborhood, checkIn, checkOut, nights, totalGuests, adults, children, estimatedTotal]);
 
   const questionsWhatsAppUrl = buildWhatsAppUrl(
-    `Olá Jôsy! Tenho uma dúvida sobre o imóvel *${property.title}* (${property.neighborhood} · Praia Grande).`
+    `Olá Jôsy! Tenho uma dúvida sobre o imóvel *${property.title}* (${property.neighborhood}, Praia Grande).`
   );
 
   const ratingEntries = [
@@ -128,45 +129,50 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
     property.mapQuery
   )}`;
 
+  const quickSpecs = [
+    `Até ${property.maxGuests} hóspedes`,
+    property.bedrooms === 1 ? "1 ambiente" : `${property.bedrooms} quartos`,
+    `${property.beds} camas`,
+    `${property.bathrooms} ${property.bathrooms === 1 ? "banheiro" : "banheiros"}`,
+    `${property.parkingSpaces} ${property.parkingSpaces === 1 ? "vaga" : "vagas"}`,
+    `${property.areaSqm} m²`,
+  ];
+
   return (
-    <div className="mx-auto max-w-[1280px] px-4 pb-28 pt-6 md:px-8 lg:px-12 lg:pb-20">
+    <div className="mx-auto max-w-[var(--container)] px-4 pb-28 pt-6 md:px-8 lg:px-12 lg:pb-20">
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--color-text-muted)]">
-        <Link href="/" className="hover:text-[var(--color-brand-primary)]">
+      <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--color-muted)]">
+        <Link href="/" className="hover:text-[var(--color-accent)]">
           Início
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-        <Link href="/imoveis" className="hover:text-[var(--color-brand-primary)]">
+        <Link href="/imoveis" className="hover:text-[var(--color-accent)]">
           Imóveis
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-        <span className="text-[var(--color-text-primary)]">{property.title}</span>
+        <span className="text-[var(--color-ink)]">{property.title}</span>
       </nav>
 
       {/* Cabecalho do Imovel */}
-      <div className="mb-4 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-brand-primary)]">
-            {property.neighborhood} · {property.typeLabel} · Praia Grande (SP)
-          </p>
-          <h1 className="mt-1 font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] text-[var(--color-text-primary)] md:text-[42px]">
+          <h1 className="font-display text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-ink)] md:text-[42px]">
             {property.title}
           </h1>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-[var(--color-text-secondary)]">
-            <span className="inline-flex items-center gap-1 font-semibold text-[var(--color-text-primary)] tabular-nums">
+          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-[var(--color-ink-2)]">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
+              {property.distanceLabel}, {property.neighborhood} (Praia Grande, SP)
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--color-ink)] tabular-nums">
               <Star
                 className="h-4 w-4 fill-[var(--color-brand-sun)] text-[var(--color-brand-sun)]"
                 aria-hidden="true"
               />
               {property.rating.toFixed(2).replace(".", ",")}
-              <a href="#avaliacoes" className="ml-1 font-normal text-[var(--color-text-muted)] underline underline-offset-2">
-                ({property.reviewCount} avaliações)
+              <a href="#avaliacoes" className="ml-1 font-normal text-[var(--color-muted)] underline underline-offset-2">
+                ({property.reviewCount} avaliações ilustrativas)
               </a>
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="h-4 w-4 text-[var(--color-brand-primary)]" aria-hidden="true" />
-              {property.distanceLabel} ({property.neighborhood})
             </span>
           </div>
         </div>
@@ -175,17 +181,17 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
           <button
             type="button"
             onClick={handleShare}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[8px] border border-[var(--color-border-subtle)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-bg-subtle)]"
+            className="btn-nowrap inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-4 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-paper-3)]"
           >
             {copied ? <Check className="h-4 w-4 text-[var(--color-success)]" /> : <Share2 className="h-4 w-4" />}
-            <span>{copied ? "Link copiado!" : "Compartilhar"}</span>
+            <span>{copied ? "Link copiado" : "Compartilhar"}</span>
           </button>
 
           <button
             type="button"
             onClick={toggleSave}
             aria-pressed={saved}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[8px] border border-[var(--color-border-subtle)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-bg-subtle)]"
+            className="btn-nowrap inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-4 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-paper-3)]"
           >
             <Heart
               className={`h-4 w-4 ${
@@ -204,43 +210,41 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
         <div className="space-y-10">
           {/* Resumo rapido + Anfitria */}
-          <section className="flex flex-col justify-between gap-4 border-b border-[var(--color-border-subtle)] pb-8 sm:flex-row sm:items-center">
+          <section className="flex flex-col justify-between gap-4 border-b border-[var(--color-rule)] pb-8 sm:flex-row sm:items-center">
             <div>
-              <h2 className="font-display text-2xl font-semibold text-[var(--color-text-primary)]">
-                {property.typeLabel} inteiro · Anfitriã {SITE.brandName}
+              <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
+                {property.typeLabel} inteiro, anfitriã {SITE.brandName}
               </h2>
-              <p className="mt-2 text-[15px] font-medium text-[var(--color-text-secondary)]">
-                Até {property.maxGuests} hóspedes ·{" "}
-                {property.bedrooms === 1 ? "1 ambiente" : `${property.bedrooms} quartos`} ·{" "}
-                {property.beds} camas · {property.bathrooms}{" "}
-                {property.bathrooms === 1 ? "banheiro" : "banheiros"} · {property.parkingSpaces}{" "}
-                {property.parkingSpaces === 1 ? "vaga" : "vagas"} ({property.areaSqm} m²)
-              </p>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px] font-medium text-[var(--color-ink-2)]">
+                {quickSpecs.map((spec) => (
+                  <li key={spec}>{spec}</li>
+                ))}
+              </ul>
             </div>
 
-            <div className="flex shrink-0 items-center gap-3 self-start rounded-[12px] border border-[var(--color-border-subtle)] bg-white px-4 py-3 sm:self-auto">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-bg-dark)] font-display text-base font-semibold text-white">
+            <div className="flex shrink-0 items-center gap-3 self-start rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-4 py-3 sm:self-auto">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-field)] font-display text-base font-medium text-[var(--color-on-dark)]">
                 JN
               </div>
               <div className="text-xs leading-snug">
-                <p className="font-semibold text-[var(--color-text-primary)]">Reserva Direta</p>
-                <p className="text-[var(--color-text-muted)]">Gestão própria · R$ 0 taxa app</p>
+                <p className="font-semibold text-[var(--color-ink)]">Reserva Direta</p>
+                <p className="text-[var(--color-muted)]">Gestão própria, R$ 0 taxa app</p>
               </div>
             </div>
           </section>
 
           {/* Destaques */}
-          <section className="space-y-5 border-b border-[var(--color-border-subtle)] pb-8">
+          <section className="space-y-5 border-b border-[var(--color-rule)] pb-8">
             {property.highlights.map((hl) => (
               <div key={hl.title} className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[var(--color-brand-cyan-soft)] text-[var(--color-brand-primary)]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-brand-cyan-soft)] text-[var(--color-accent)]">
                   <AmenityIcon name={hl.icon} className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-sans text-base font-semibold text-[var(--color-text-primary)]">
+                  <h3 className="font-sans text-base font-semibold text-[var(--color-ink)]">
                     {hl.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--color-ink-2)]">
                     {hl.description}
                   </p>
                 </div>
@@ -249,14 +253,14 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
           </section>
 
           {/* Descricao Completa */}
-          <section className="border-b border-[var(--color-border-subtle)] pb-8">
-            <h2 className="font-display text-2xl font-semibold text-[var(--color-text-primary)]">
+          <section className="border-b border-[var(--color-rule)] pb-8">
+            <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
               Sobre este espaço
             </h2>
-            <p className="mt-3 max-w-[65ch] text-base font-medium leading-relaxed text-[var(--color-text-primary)]">
+            <p className="mt-3 max-w-[65ch] text-base font-medium leading-relaxed text-[var(--color-ink)]">
               {property.summary}
             </p>
-            <div className="mt-4 max-w-[65ch] space-y-3 text-base leading-relaxed text-[var(--color-text-secondary)]">
+            <div className="mt-4 max-w-[65ch] space-y-3 text-base leading-relaxed text-[var(--color-ink-2)]">
               {(expandedDesc
                 ? property.descriptionParagraphs
                 : property.descriptionParagraphs.slice(0, 2)
@@ -268,7 +272,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
               <button
                 type="button"
                 onClick={() => setExpandedDesc((v) => !v)}
-                className="mt-3 cursor-pointer text-sm font-semibold text-[var(--color-brand-primary)] underline underline-offset-4"
+                className="mt-3 cursor-pointer text-sm font-semibold text-[var(--color-accent)] underline underline-offset-4"
               >
                 {expandedDesc ? "Mostrar menos" : "Ler descrição completa"}
               </button>
@@ -276,11 +280,11 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
           </section>
 
           {/* Onde voce vai dormir */}
-          <section className="border-b border-[var(--color-border-subtle)] pb-8">
-            <h2 className="font-display text-2xl font-semibold text-[var(--color-text-primary)]">
+          <section className="border-b border-[var(--color-rule)] pb-8">
+            <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
               Onde você vai dormir
             </h2>
-            <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+            <p className="mt-1 text-sm text-[var(--color-ink-2)]">
               Distribuição real das camas, cômodos e climatização para famílias e grupos.
             </p>
 
@@ -288,26 +292,26 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
               {property.sleepingArrangements.map((room) => (
                 <div
                   key={room.room}
-                  className="flex flex-col justify-between rounded-[12px] border border-[var(--color-border-subtle)] bg-white p-6 shadow-[var(--shadow-sm)]"
+                  className="flex flex-col justify-between rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6"
                 >
                   <div>
-                    <div className="flex items-center gap-2 text-[var(--color-brand-primary)]">
+                    <div className="flex items-center gap-2 text-[var(--color-accent)]">
                       {room.bedIcons.map((iconType, i) => {
                         const Icon = BED_ICON_MAP[iconType];
                         return <Icon key={`${room.room}-bed-${i}`} className="h-6 w-6" aria-hidden="true" />;
                       })}
                     </div>
-                    <h3 className="mt-3 font-display text-base font-semibold text-[var(--color-text-primary)]">
+                    <h3 className="mt-3 font-display text-base font-medium text-[var(--color-ink)]">
                       {room.room}
                     </h3>
-                    <p className="mt-1 text-sm font-semibold text-[var(--color-text-primary)]">
+                    <p className="mt-1 text-sm font-semibold text-[var(--color-ink)]">
                       {room.bedsDescription}
                     </p>
-                    <p className="mt-2 text-xs font-medium text-[var(--color-brand-primary)]">
+                    <p className="mt-2 text-xs font-medium text-[var(--color-accent)]">
                       {room.climate}
                     </p>
                   </div>
-                  <p className="mt-3 border-t border-[var(--color-border-subtle)] pt-3 text-xs leading-relaxed text-[var(--color-text-secondary)]">
+                  <p className="mt-3 border-t border-[var(--color-rule)] pt-3 text-xs leading-relaxed text-[var(--color-ink-2)]">
                     {room.details}
                   </p>
                 </div>
@@ -316,26 +320,26 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
           </section>
 
           {/* O que este lugar oferece */}
-          <section className="border-b border-[var(--color-border-subtle)] pb-8">
-            <h2 className="font-display text-2xl font-semibold text-[var(--color-text-primary)]">
+          <section className="border-b border-[var(--color-rule)] pb-8">
+            <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
               O que este lugar oferece
             </h2>
-            <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-              Lista transparente de tudo que funciona no imóvel — inclusive o que não está incluso.
+            <p className="mt-1 text-sm text-[var(--color-ink-2)]">
+              Lista transparente de tudo que funciona no imóvel, inclusive o que não está incluso.
             </p>
             <AmenitiesModal categories={property.amenities} />
           </section>
 
           {/* Calendario de Selecao de Datas */}
-          <section id="calendario-datas" className="border-b border-[var(--color-border-subtle)] pb-8">
-            <h2 className="font-display text-2xl font-semibold text-[var(--color-text-primary)]">
+          <section id="calendario-datas" className="border-b border-[var(--color-rule)] pb-8">
+            <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
               {nights > 0
                 ? `${nights} ${nights === 1 ? "noite" : "noites"} em ${property.neighborhood}`
                 : `Escolha suas datas em ${property.neighborhood}`}
             </h2>
-            <p className="mb-4 mt-1 text-sm text-[var(--color-text-secondary)]">
+            <p className="mb-4 mt-1 text-sm text-[var(--color-ink-2)]">
               {checkIn && checkOut
-                ? `${formatDateBR(checkIn)} até ${formatDateBR(checkOut)} · Simulação automática atualizada no painel de cotação.`
+                ? `${formatDateBR(checkIn)} até ${formatDateBR(checkOut)}: simulação automática atualizada no painel de cotação.`
                 : "Clique na data de entrada e saída para simular o orçamento transparente direto com a Jôsy."}
             </p>
 
@@ -351,32 +355,35 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
           </section>
 
           {/* Avaliacoes */}
-          <section id="avaliacoes" className="border-b border-[var(--color-border-subtle)] pb-8">
+          <section id="avaliacoes" className="border-b border-[var(--color-rule)] pb-8">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-[8px] bg-[var(--color-brand-sun-soft)] px-3 py-1 font-display text-xl font-bold text-[var(--color-text-primary)] tabular-nums">
+              <span className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-brand-sun-soft)] px-3 py-1 font-display text-xl font-semibold text-[var(--color-ink)] tabular-nums">
                 <Star
                   className="h-5 w-5 fill-[var(--color-brand-sun)] text-[var(--color-brand-sun)]"
                   aria-hidden="true"
                 />
                 {property.rating.toFixed(2).replace(".", ",")}
               </span>
-              <h2 className="font-display text-2xl font-semibold text-[var(--color-text-primary)]">
-                · {property.reviewCount} avaliações de hóspedes
+              <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
+                {property.reviewCount} avaliações de hóspedes
               </h2>
             </div>
+            <p className="mt-2 text-xs text-[var(--color-muted)]">
+              Avaliações ilustrativas de layout para referência antes da publicação final.
+            </p>
 
             <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
               {ratingEntries.map((item) => (
                 <div key={item.label} className="flex items-center justify-between gap-4 text-sm">
-                  <span className="text-[var(--color-text-secondary)]">{item.label}</span>
+                  <span className="text-[var(--color-ink-2)]">{item.label}</span>
                   <div className="flex items-center gap-3">
-                    <div className="h-1 w-28 overflow-hidden rounded-full bg-[var(--color-bg-subtle)]">
+                    <div className="h-1 w-28 overflow-hidden rounded-full bg-[var(--color-paper-3)]">
                       <div
-                        className="h-full rounded-full bg-[var(--color-brand-primary)]"
+                        className="h-full rounded-full bg-[var(--color-accent)]"
                         style={{ width: `${Math.min(100, (item.score / 5) * 100)}%` }}
                       />
                     </div>
-                    <span className="w-8 text-right font-semibold text-[var(--color-text-primary)] tabular-nums">
+                    <span className="w-8 text-right font-semibold text-[var(--color-ink)] tabular-nums">
                       {item.score.toFixed(1).replace(".", ",")}
                     </span>
                   </div>
@@ -388,16 +395,16 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
               {property.reviews.map((rev) => (
                 <article
                   key={`${rev.author}-${rev.dateLabel}`}
-                  className="rounded-[12px] border border-[var(--color-border-subtle)] bg-white p-6 shadow-[var(--shadow-sm)]"
+                  className="rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="font-semibold text-[var(--color-text-primary)]">{rev.author}</p>
-                      <p className="text-xs text-[var(--color-text-muted)]">
-                        {rev.origin} · {rev.stayType}
+                      <p className="font-semibold text-[var(--color-ink)]">{rev.author}</p>
+                      <p className="text-xs text-[var(--color-muted)]">
+                        {rev.origin}, {rev.stayType}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-text-primary)] tabular-nums">
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-ink)] tabular-nums">
                       <Star
                         className="h-3.5 w-3.5 fill-[var(--color-brand-sun)] text-[var(--color-brand-sun)]"
                         aria-hidden="true"
@@ -405,31 +412,31 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                       {rev.rating.toFixed(1).replace(".", ",")}
                     </span>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-2)]">
                     “{rev.comment}”
                   </p>
-                  <p className="mt-2 text-xs text-[var(--color-text-muted)]">{rev.dateLabel}</p>
+                  <p className="mt-2 text-xs text-[var(--color-muted)]">{rev.dateLabel}</p>
                 </article>
               ))}
             </div>
           </section>
 
           {/* Onde voce vai estar */}
-          <section className="border-b border-[var(--color-border-subtle)] pb-8">
+          <section className="border-b border-[var(--color-rule)] pb-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="font-display text-2xl font-semibold text-[var(--color-text-primary)]">
+                <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
                   Onde você vai estar
                 </h2>
-                <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-                  Bairro {property.neighborhood} · Praia Grande, São Paulo (endereço exato enviado após confirmação).
+                <p className="mt-1 text-sm text-[var(--color-ink-2)]">
+                  Bairro {property.neighborhood}, Praia Grande, São Paulo (endereço exato enviado após confirmação).
                 </p>
               </div>
               <a
                 href={mapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-brand-primary)] hover:underline"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:underline"
               >
                 <span>Abrir no Google Maps</span>
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -440,17 +447,17 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
               {property.nearbyPlaces.map((place) => (
                 <div
                   key={place.name}
-                  className="flex items-start justify-between gap-3 rounded-[8px] border border-[var(--color-border-subtle)] bg-white px-4 py-3"
+                  className="flex items-start justify-between gap-3 rounded-[var(--radius-sm)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-4 py-3"
                 >
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
+                    <p className="text-xs font-medium text-[var(--color-muted)]">
                       {place.category}
                     </p>
-                    <p className="mt-1 text-sm font-semibold text-[var(--color-text-primary)]">
+                    <p className="mt-1 text-sm font-semibold text-[var(--color-ink)]">
                       {place.name}
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-[8px] bg-[var(--color-bg-subtle)] px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)]">
+                  <span className="shrink-0 rounded-[var(--radius-sm)] bg-[var(--color-paper-3)] px-3 py-1 text-xs font-medium text-[var(--color-ink)]">
                     {place.distance}
                   </span>
                 </div>
@@ -458,11 +465,11 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
             </div>
 
             {/* Mapa Esquematico Litoraneo de Praia Grande */}
-            <div className="mt-6 overflow-hidden rounded-[12px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)]">
+            <div className="mt-6 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper)]">
               <div className="p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
-                  <span>Orla de Praia Grande · Linha Costeira</span>
-                  <span className="rounded-[8px] bg-[var(--color-brand-sun-soft)] px-3 py-1 text-[var(--color-text-primary)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--color-muted)]">
+                  <span>Orla de Praia Grande, linha costeira</span>
+                  <span className="rounded-[var(--radius-sm)] bg-[var(--color-brand-sun-soft)] px-3 py-1 text-[var(--color-ink)]">
                     Rota até a praia: {property.distanceLabel}
                   </span>
                 </div>
@@ -474,14 +481,14 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                     return (
                       <div
                         key={bairro}
-                        className={`rounded-[8px] border p-3 transition-colors ${
+                        className={`rounded-[var(--radius-sm)] border p-3 transition-colors duration-[var(--dur-micro)] ${
                           isCurrent
-                            ? "border-[var(--color-bg-dark)] bg-[var(--color-bg-dark)] text-[#FDFBEC] shadow-[var(--shadow-sm)]"
-                            : "border-[var(--color-border-subtle)] bg-white text-[var(--color-text-secondary)]"
+                            ? "border-[var(--color-field)] bg-[var(--color-field)] text-[var(--color-on-dark)]"
+                            : "border-[var(--color-rule)] bg-[var(--color-paper-2)] text-[var(--color-ink-2)]"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-display text-sm font-semibold">{bairro}</span>
+                          <span className="font-display text-sm font-medium">{bairro}</span>
                           {isCurrent && (
                             <MapPin
                               className="h-4 w-4 shrink-0 text-[var(--color-brand-sun-soft)]"
@@ -490,10 +497,10 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                           )}
                         </div>
                         <p
-                          className={`mt-1 text-[11px] font-medium ${
+                          className={`mt-1 text-xs font-medium ${
                             isCurrent
                               ? "text-[var(--color-brand-cyan-soft)]"
-                              : "text-[var(--color-text-muted)]"
+                              : "text-[var(--color-muted)]"
                           }`}
                         >
                           {isCurrent ? "Você está aqui" : "Bairro atendido"}
@@ -504,31 +511,31 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                 </div>
 
                 {/* Rota ate a praia */}
-                <div className="mt-3 flex items-center justify-center gap-2 text-xs font-semibold text-[var(--color-brand-primary)]">
-                  <span className="h-px flex-1 bg-[var(--color-border-strong)]/60" />
-                  <span className="rounded-full border border-[var(--color-brand-cyan)]/50 bg-[var(--color-brand-cyan-soft)] px-3 py-1 text-[var(--color-brand-primary)]">
-                    Av. Pres. Castelo Branco (Orla) · {property.distanceLabel}
+                <div className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-[var(--color-accent)]">
+                  <span className="h-px flex-1 bg-[var(--color-rule-2)]/60" />
+                  <span className="rounded-full border border-[var(--color-focus)]/50 bg-[var(--color-brand-cyan-soft)] px-3 py-1 text-[var(--color-accent)]">
+                    Av. Pres. Castelo Branco (Orla): {property.distanceLabel}
                   </span>
-                  <span className="h-px flex-1 bg-[var(--color-border-strong)]/60" />
+                  <span className="h-px flex-1 bg-[var(--color-rule-2)]/60" />
                 </div>
               </div>
 
               {/* Faixa de Areia e Mar */}
-              <div className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)] px-4 py-2 text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-text-secondary)]">
-                Faixa de Areia · Calçadão e Ciclovia
+              <div className="border-t border-[var(--color-rule)] bg-[var(--color-paper-3)] px-4 py-2 text-center text-xs font-medium text-[var(--color-ink-2)]">
+                Faixa de Areia, Calçadão e Ciclovia
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--color-brand-cyan-soft)] px-4 py-3 text-xs font-semibold text-[var(--color-text-primary)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--color-brand-cyan-soft)] px-4 py-3 text-xs font-semibold text-[var(--color-ink)]">
                 <span className="inline-flex items-center gap-2">
-                  <span className="inline-block h-2 w-2 rounded-full bg-[var(--color-brand-cyan)]" />
-                  Oceano Atlântico · Praia Grande (SP)
+                  <Waves className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
+                  Oceano Atlântico, Praia Grande (SP)
                 </span>
                 <a
                   href={mapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-[8px] bg-[var(--color-brand-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--color-brand-primary-hover)]"
+                  className="btn-nowrap inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-4 py-2 text-xs font-semibold text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]"
                 >
-                  <span>Abrir região no Google Maps</span>
+                  <span>Abrir no Google Maps</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
@@ -538,77 +545,77 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
           {/* O que voce deve saber */}
           <section>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-2xl font-semibold text-[var(--color-text-primary)]">
+              <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
                 O que você deve saber
               </h2>
               <Link
                 href="/regras"
-                className="text-sm font-semibold text-[var(--color-brand-primary)] underline underline-offset-4"
+                className="text-sm font-semibold text-[var(--color-accent)] underline underline-offset-4"
               >
-                Ver guia completo de regras e FAQ
+                Ver guia completo de regras e perguntas frequentes
               </Link>
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-              <div className="rounded-[12px] border border-[var(--color-border-subtle)] bg-white p-6">
-                <h3 className="font-display text-base font-semibold text-[var(--color-text-primary)]">
+              <div className="rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6">
+                <h3 className="font-display text-base font-medium text-[var(--color-ink)]">
                   Regras da casa
                 </h3>
-                <ul className="mt-3 space-y-2 text-sm text-[var(--color-text-secondary)]">
+                <ul className="mt-3 space-y-2 text-sm text-[var(--color-ink-2)]">
                   <li>
-                    <strong className="text-[var(--color-text-primary)]">Check-in:</strong>{" "}
+                    <strong className="text-[var(--color-ink)]">Check-in:</strong>{" "}
                     {property.houseRules.checkIn}
                   </li>
                   <li>
-                    <strong className="text-[var(--color-text-primary)]">Check-out:</strong>{" "}
+                    <strong className="text-[var(--color-ink)]">Check-out:</strong>{" "}
                     {property.houseRules.checkOut}
                   </li>
                   <li>
-                    <strong className="text-[var(--color-text-primary)]">Silêncio:</strong>{" "}
+                    <strong className="text-[var(--color-ink)]">Silêncio:</strong>{" "}
                     {property.houseRules.quietHours}
                   </li>
                   <li>
-                    <strong className="text-[var(--color-text-primary)]">Pets:</strong>{" "}
+                    <strong className="text-[var(--color-ink)]">Pets:</strong>{" "}
                     {property.houseRules.pets}
                   </li>
                 </ul>
               </div>
 
-              <div className="rounded-[12px] border border-[var(--color-border-subtle)] bg-white p-6">
-                <h3 className="font-display text-base font-semibold text-[var(--color-text-primary)]">
+              <div className="rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6">
+                <h3 className="font-display text-base font-medium text-[var(--color-ink)]">
                   Estrutura e imóvel
                 </h3>
-                <ul className="mt-3 space-y-2 text-sm text-[var(--color-text-secondary)]">
+                <ul className="mt-3 space-y-2 text-sm text-[var(--color-ink-2)]">
                   <li>
-                    <strong className="text-[var(--color-text-primary)]">Enxoval:</strong>{" "}
+                    <strong className="text-[var(--color-ink)]">Enxoval:</strong>{" "}
                     {property.houseRules.linens}
                   </li>
                   <li>
-                    <strong className="text-[var(--color-text-primary)]">Voltagem:</strong>{" "}
+                    <strong className="text-[var(--color-ink)]">Voltagem:</strong>{" "}
                     {property.houseRules.voltage}
                   </li>
                   <li>
-                    <strong className="text-[var(--color-text-primary)]">Estacionamento:</strong>{" "}
+                    <strong className="text-[var(--color-ink)]">Estacionamento:</strong>{" "}
                     {property.parkingNote}
                   </li>
                   <li>
-                    <strong className="text-[var(--color-text-primary)]">Fumo:</strong>{" "}
+                    <strong className="text-[var(--color-ink)]">Fumo:</strong>{" "}
                     {property.houseRules.smoking}
                   </li>
                 </ul>
               </div>
 
-              <div className="rounded-[12px] border border-[var(--color-border-subtle)] bg-white p-6">
-                <h3 className="font-display text-base font-semibold text-[var(--color-text-primary)]">
+              <div className="rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6">
+                <h3 className="font-display text-base font-medium text-[var(--color-ink)]">
                   Portaria e cancelamento
                 </h3>
-                <ul className="mt-3 space-y-2 text-sm text-[var(--color-text-secondary)]">
+                <ul className="mt-3 space-y-2 text-sm text-[var(--color-ink-2)]">
                   <li>
-                    <strong className="text-[var(--color-text-primary)]">Cadastro:</strong>{" "}
+                    <strong className="text-[var(--color-ink)]">Cadastro:</strong>{" "}
                     {property.houseRules.condoNotes}
                   </li>
                   <li>
-                    <strong className="text-[var(--color-text-primary)]">Política:</strong>{" "}
+                    <strong className="text-[var(--color-ink)]">Política:</strong>{" "}
                     {property.houseRules.cancellation}
                   </li>
                 </ul>
@@ -619,39 +626,35 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
 
         {/* Coluna Direita: Card Sticky de Cotacao */}
         <aside id="reserva-painel" className="lg:relative">
-          <div className="rounded-[16px] border border-[var(--color-border-subtle)] bg-white p-6 shadow-[var(--shadow-lg)] lg:sticky lg:top-24">
+          <div className="rounded-[var(--radius-lg)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6 shadow-[var(--shadow-sm)] lg:sticky lg:top-24">
             <div className="flex items-baseline justify-between gap-2">
               <div>
-                <span className="font-display text-2xl font-bold text-[var(--color-text-primary)] tabular-nums">
+                <span className="font-display text-2xl font-semibold text-[var(--color-ink)] tabular-nums">
                   {formatBRL(property.nightlyRate)}
                 </span>
-                <span className="text-sm text-[var(--color-text-secondary)]"> / noite</span>
+                <span className="text-sm text-[var(--color-ink-2)]"> / noite</span>
               </div>
-              <span className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-text-primary)] tabular-nums">
-                <Star
-                  className="h-4 w-4 fill-[var(--color-brand-sun)] text-[var(--color-brand-sun)]"
-                  aria-hidden="true"
-                />
-                {property.rating.toFixed(2).replace(".", ",")}
+              <span className="text-xs font-medium text-[var(--color-muted)] tabular-nums">
+                Estadia mín. {property.minNights} diárias
               </span>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-[12px] border border-[var(--color-border-strong)]">
-              <div className="grid grid-cols-2 divide-x divide-[var(--color-border-subtle)] border-b border-[var(--color-border-subtle)]">
+            <div className="mt-5 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-rule-2)]">
+              <div className="grid grid-cols-2 divide-x divide-[var(--color-rule)] border-b border-[var(--color-rule)]">
                 <label className="flex flex-col p-3">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
+                  <span className="text-xs font-medium text-[var(--color-muted)]">
                     Check-in
                   </span>
                   <input
                     type="date"
                     value={checkIn}
                     onChange={(e) => setCheckIn(e.target.value)}
-                    className="mt-1 bg-transparent text-sm font-semibold text-[var(--color-text-primary)] focus:outline-none"
+                    className="mt-1 bg-transparent text-sm font-medium text-[var(--color-ink)]"
                   />
                 </label>
 
                 <label className="flex flex-col p-3">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
+                  <span className="text-xs font-medium text-[var(--color-muted)]">
                     Check-out
                   </span>
                   <input
@@ -659,7 +662,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                     value={checkOut}
                     min={checkIn || undefined}
                     onChange={(e) => setCheckOut(e.target.value)}
-                    className="mt-1 bg-transparent text-sm font-semibold text-[var(--color-text-primary)] focus:outline-none"
+                    className="mt-1 bg-transparent text-sm font-medium text-[var(--color-ink)]"
                   />
                 </label>
               </div>
@@ -667,8 +670,8 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
               <div className="space-y-3 p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-semibold text-[var(--color-text-primary)]">Adultos</p>
-                    <p className="text-xs text-[var(--color-text-muted)]">13 anos ou mais</p>
+                    <p className="text-sm font-semibold text-[var(--color-ink)]">Adultos</p>
+                    <p className="text-xs text-[var(--color-muted)]">13 anos ou mais</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <button
@@ -676,7 +679,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                       onClick={() => setAdults((a) => Math.max(1, a - 1))}
                       disabled={adults <= 1}
                       aria-label="Diminuir adultos"
-                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border-strong)] text-[var(--color-text-primary)] disabled:cursor-not-allowed disabled:opacity-35"
+                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-rule-2)] text-[var(--color-ink)]"
                     >
                       <Minus className="h-4 w-4" />
                     </button>
@@ -688,7 +691,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                       onClick={() => setAdults((a) => (totalGuests < property.maxGuests ? a + 1 : a))}
                       disabled={totalGuests >= property.maxGuests}
                       aria-label="Aumentar adultos"
-                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border-strong)] text-[var(--color-text-primary)] disabled:cursor-not-allowed disabled:opacity-35"
+                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-rule-2)] text-[var(--color-ink)]"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
@@ -697,8 +700,8 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-semibold text-[var(--color-text-primary)]">Crianças</p>
-                    <p className="text-xs text-[var(--color-text-muted)]">
+                    <p className="text-sm font-semibold text-[var(--color-ink)]">Crianças</p>
+                    <p className="text-xs text-[var(--color-muted)]">
                       Máximo total: {property.maxGuests} hóspedes
                     </p>
                   </div>
@@ -708,7 +711,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                       onClick={() => setChildren((c) => Math.max(0, c - 1))}
                       disabled={children <= 0}
                       aria-label="Diminuir crianças"
-                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border-strong)] text-[var(--color-text-primary)] disabled:cursor-not-allowed disabled:opacity-35"
+                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-rule-2)] text-[var(--color-ink)]"
                     >
                       <Minus className="h-4 w-4" />
                     </button>
@@ -720,14 +723,14 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                       onClick={() => setChildren((c) => (totalGuests < property.maxGuests ? c + 1 : c))}
                       disabled={totalGuests >= property.maxGuests}
                       aria-label="Aumentar crianças"
-                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border-strong)] text-[var(--color-text-primary)] disabled:cursor-not-allowed disabled:opacity-35"
+                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-rule-2)] text-[var(--color-ink)]"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
 
-                <p className="border-t border-[var(--color-border-subtle)] pt-2 text-xs text-[var(--color-text-muted)]">
+                <p className="border-t border-[var(--color-rule)] pt-2 text-xs text-[var(--color-muted)]">
                   {property.acceptsPets
                     ? "Aceita até 2 pets de pequeno/médio porte."
                     : "Condomínio não permite animais de estimação."}
@@ -736,7 +739,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
             </div>
 
             {belowMinNights && (
-              <p className="mt-3 rounded-[8px] bg-[var(--color-brand-sun-soft)]/70 px-3 py-2 text-xs font-semibold text-[var(--color-warning)]">
+              <p className="mt-3 rounded-[var(--radius-sm)] bg-[var(--color-brand-sun-soft)] px-3 py-2 text-xs font-medium text-[var(--color-warning)]">
                 Atenção: estadia mínima padrão de {property.minNights} diárias (sujeito a consulta).
               </p>
             )}
@@ -744,18 +747,18 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
             <div className="mt-5 space-y-3 text-sm">
               {nights > 0 ? (
                 <>
-                  <div className="flex justify-between text-[var(--color-text-secondary)]">
+                  <div className="flex justify-between text-[var(--color-ink-2)]">
                     <span>
                       {formatBRL(property.nightlyRate)} × {nights}{" "}
                       {nights === 1 ? "noite" : "noites"}
                     </span>
-                    <span className="font-medium text-[var(--color-text-primary)] tabular-nums">
+                    <span className="font-medium text-[var(--color-ink)] tabular-nums">
                       {formatBRL(staySubtotal)}
                     </span>
                   </div>
-                  <div className="flex justify-between text-[var(--color-text-secondary)]">
+                  <div className="flex justify-between text-[var(--color-ink-2)]">
                     <span>Taxa única de limpeza</span>
-                    <span className="font-medium text-[var(--color-text-primary)] tabular-nums">
+                    <span className="font-medium text-[var(--color-ink)] tabular-nums">
                       {formatBRL(property.cleaningFee)}
                     </span>
                   </div>
@@ -763,14 +766,14 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                     <span>Taxa de serviço de aplicativo</span>
                     <span className="tabular-nums">R$ 0 (Reserva Direta)</span>
                   </div>
-                  <div className="flex justify-between border-t border-[var(--color-border-subtle)] pt-3 text-base font-bold text-[var(--color-text-primary)]">
+                  <div className="flex justify-between border-t border-[var(--color-rule)] pt-3 text-base font-semibold text-[var(--color-ink)]">
                     <span>Total estimado</span>
                     <span className="tabular-nums">{formatBRL(estimatedTotal)}</span>
                   </div>
                 </>
               ) : (
-                <div className="rounded-[8px] bg-[var(--color-bg-canvas)] p-3 text-xs leading-relaxed text-[var(--color-text-secondary)]">
-                  <p className="font-semibold text-[var(--color-text-primary)]">
+                <div className="rounded-[var(--radius-sm)] bg-[var(--color-paper)] p-3 text-xs leading-relaxed text-[var(--color-ink-2)]">
+                  <p className="font-semibold text-[var(--color-ink)]">
                     Exemplo para {property.minNights} diárias:
                   </p>
                   <p className="mt-1 tabular-nums">
@@ -793,46 +796,46 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                 href={reserveWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 w-full items-center justify-center rounded-[8px] bg-[var(--color-brand-primary)] px-6 text-center text-sm font-semibold text-white transition-colors hover:bg-[var(--color-brand-primary-hover)]"
+                className="btn-nowrap flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-6 text-center text-sm font-semibold text-[var(--color-accent-ink)] transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-accent-hover)]"
               >
-                Solicitar reserva no WhatsApp
+                Reservar no WhatsApp
               </a>
 
               <a
                 href={questionsWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-[var(--color-whatsapp)] px-6 text-center text-sm font-semibold text-white transition-opacity hover:opacity-92"
+                className="btn-nowrap flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper-2)] px-6 text-center text-sm font-medium text-[var(--color-ink)] transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-paper-3)]"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>Tirar dúvidas no WhatsApp</span>
+                <MessageCircle className="h-4 w-4 text-[var(--color-whatsapp)]" aria-hidden="true" />
+                <span>Dúvidas no WhatsApp</span>
               </a>
             </div>
 
-            <p className="mt-3 text-center text-xs text-[var(--color-text-muted)]">
-              Atendimento direto com {SITE.brandName} · {SITE.whatsappDisplay}
+            <p className="mt-3 text-center text-xs text-[var(--color-muted)]">
+              Atendimento direto com {SITE.brandName}: {SITE.whatsappDisplay}
             </p>
           </div>
         </aside>
       </div>
 
       {/* Barra Fixa Mobile */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-[var(--color-border-subtle)] bg-white/95 px-4 py-3 shadow-[var(--shadow-lg)] backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-[var(--color-rule)] bg-[var(--color-paper-2)] px-4 py-3 shadow-[var(--shadow-md)] lg:hidden">
         <div>
           {nights > 0 ? (
             <>
-              <p className="font-display text-lg font-bold text-[var(--color-text-primary)] tabular-nums">
+              <p className="font-display text-lg font-semibold text-[var(--color-ink)] tabular-nums">
                 {formatBRL(estimatedTotal)}
               </p>
-              <p className="text-xs text-[var(--color-text-muted)] tabular-nums">
+              <p className="text-xs text-[var(--color-muted)] tabular-nums">
                 Total ({nights} {nights === 1 ? "noite" : "noites"} + limpeza)
               </p>
             </>
           ) : (
             <>
-              <p className="font-display text-lg font-bold text-[var(--color-text-primary)] tabular-nums">
+              <p className="font-display text-lg font-semibold text-[var(--color-ink)] tabular-nums">
                 {formatBRL(property.nightlyRate)}
-                <span className="font-sans text-xs font-normal text-[var(--color-text-secondary)]">
+                <span className="font-sans text-xs font-normal text-[var(--color-ink-2)]">
                   {" "}
                   / noite
                 </span>
@@ -844,7 +847,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
 
         <a
           href="#reserva-painel"
-          className="inline-flex min-h-12 items-center justify-center rounded-[8px] bg-[var(--color-brand-primary)] px-6 text-sm font-semibold text-white"
+          className="btn-nowrap inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-6 text-sm font-semibold text-[var(--color-accent-ink)]"
         >
           Ver datas / Reservar
         </a>

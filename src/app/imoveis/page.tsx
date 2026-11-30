@@ -28,25 +28,21 @@ export default async function ImoveisPage({
   };
 
   return (
-    <div className="bg-[var(--color-bg-canvas)]">
-      <section className="border-b border-[var(--color-border-subtle)] bg-white py-12">
-        <div className="mx-auto max-w-[1280px] px-4 md:px-8 lg:px-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-brand-primary)]">
-            Catálogo Oficial · Praia Grande (SP)
-          </p>
-          <h1 className="mt-2 font-display text-[32px] font-semibold leading-[1.15] text-[var(--color-text-primary)] md:text-[42px]">
+    <div className="bg-[var(--color-paper)]">
+      <section className="border-b border-[var(--color-rule)] bg-[var(--color-paper-2)] py-12 md:py-16">
+        <div className="mx-auto max-w-[var(--container)] px-4 md:px-8 lg:px-12">
+          <h1 className="font-display text-[length:var(--text-section)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-ink)]">
             Todos os imóveis para temporada
           </h1>
-          <p className="mt-2 max-w-[65ch] text-base text-[var(--color-text-secondary)]">
-            Clique em qualquer propriedade para conferir a galeria completa, camas por quarto, lista
-            de comodidades, mapa aproximado e simulador de orçamento sem taxas extras.
+          <p className="mt-3 max-w-[60ch] text-base text-[var(--color-ink-2)]">
+            Confira galeria, camas por quarto, comodidades e simulador de orçamento.
           </p>
         </div>
       </section>
 
       <Suspense
         fallback={
-          <div className="mx-auto max-w-[1280px] px-4 py-12 text-sm text-[var(--color-text-muted)] md:px-8 lg:px-12">
+          <div className="mx-auto max-w-[var(--container)] px-4 py-12 text-sm text-[var(--color-muted)] md:px-8 lg:px-12">
             Carregando imóveis...
           </div>
         }

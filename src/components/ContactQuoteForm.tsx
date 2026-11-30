@@ -61,18 +61,18 @@ export function ContactQuoteForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[16px] border border-[var(--color-border-subtle)] bg-white p-6 shadow-[var(--shadow-sm)]"
+      className="rounded-[var(--radius-lg)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6 md:p-8"
     >
-      <h2 className="font-display text-2xl font-semibold text-[var(--color-text-primary)]">
+      <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
         Solicite cotação personalizada
       </h2>
-      <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
+      <p className="mt-2 text-sm text-[var(--color-ink-2)]">
         Preencha os detalhes abaixo para abrir o WhatsApp com sua mensagem já organizada.
       </p>
 
       <div className="mt-6 space-y-4">
         <label className="block">
-          <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+          <span className="text-xs font-medium text-[var(--color-muted)]">
             Seu nome
           </span>
           <input
@@ -81,43 +81,43 @@ export function ContactQuoteForm() {
             placeholder="Ex.: Mariana Oliveira"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="mt-2 h-11 w-full rounded-[8px] border border-[var(--color-border-strong)] bg-[var(--color-bg-canvas)] px-3 text-sm font-medium text-[var(--color-text-primary)]"
+            className="mt-2 h-11 w-full rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
           />
         </label>
 
         <label className="block">
-          <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+          <span className="text-xs font-medium text-[var(--color-muted)]">
             Imóvel de interesse
           </span>
           <select
             value={propertySlug}
             onChange={(e) => setPropertySlug(e.target.value)}
-            className="mt-2 h-11 w-full rounded-[8px] border border-[var(--color-border-strong)] bg-[var(--color-bg-canvas)] px-3 text-sm font-medium text-[var(--color-text-primary)]"
+            className="mt-2 h-11 w-full rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
           >
             {PROPERTIES.map((p) => (
               <option key={p.slug} value={p.slug}>
-                {p.title} ({p.neighborhood} · até {p.maxGuests} pessoas)
+                {p.title} ({p.neighborhood}, até {p.maxGuests} pessoas)
               </option>
             ))}
-            <option value="indefinido">Ainda não decidi — quero recomendação da Jôsy</option>
+            <option value="indefinido">Ainda não decidi, quero recomendação da Jôsy</option>
           </select>
         </label>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <label className="block">
-            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+            <span className="text-xs font-medium text-[var(--color-muted)]">
               Check-in
             </span>
             <input
               type="date"
               value={checkIn}
               onChange={(e) => setCheckIn(e.target.value)}
-              className="mt-2 h-11 w-full rounded-[8px] border border-[var(--color-border-strong)] bg-[var(--color-bg-canvas)] px-3 text-sm font-medium text-[var(--color-text-primary)]"
+              className="mt-2 h-11 w-full rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
             />
           </label>
 
           <label className="block">
-            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+            <span className="text-xs font-medium text-[var(--color-muted)]">
               Check-out
             </span>
             <input
@@ -125,18 +125,18 @@ export function ContactQuoteForm() {
               value={checkOut}
               min={checkIn || undefined}
               onChange={(e) => setCheckOut(e.target.value)}
-              className="mt-2 h-11 w-full rounded-[8px] border border-[var(--color-border-strong)] bg-[var(--color-bg-canvas)] px-3 text-sm font-medium text-[var(--color-text-primary)]"
+              className="mt-2 h-11 w-full rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
             />
           </label>
 
           <label className="block">
-            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+            <span className="text-xs font-medium text-[var(--color-muted)]">
               Hóspedes
             </span>
             <select
               value={guests}
               onChange={(e) => setGuests(e.target.value)}
-              className="mt-2 h-11 w-full rounded-[8px] border border-[var(--color-border-strong)] bg-[var(--color-bg-canvas)] px-3 text-sm font-medium text-[var(--color-text-primary)]"
+              className="mt-2 h-11 w-full rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
             >
               {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
                 <option key={num} value={String(num)}>
@@ -148,15 +148,15 @@ export function ContactQuoteForm() {
         </div>
 
         <label className="block">
-          <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
-            Observações (crianças, pet, vagas extras...)
+          <span className="text-xs font-medium text-[var(--color-muted)]">
+            Observações (crianças, pet, vagas extras)
           </span>
           <textarea
             rows={3}
-            placeholder="Conte rapidamente quantas famílias vão, se há crianças pequenas ou alguma preferência..."
+            placeholder="Conte quantas famílias vão, se há crianças pequenas ou alguma preferência."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="mt-2 w-full rounded-[8px] border border-[var(--color-border-strong)] bg-[var(--color-bg-canvas)] p-3 text-sm font-medium text-[var(--color-text-primary)]"
+            className="mt-2 w-full rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] p-3 text-sm font-medium text-[var(--color-ink)]"
           />
         </label>
       </div>
@@ -164,19 +164,19 @@ export function ContactQuoteForm() {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <button
           type="submit"
-          className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[var(--color-whatsapp)] px-6 text-sm font-semibold text-white transition-opacity hover:opacity-92"
+          className="btn-nowrap inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-6 text-sm font-semibold text-[var(--color-accent-ink)] transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-accent-hover)]"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          <span>Enviar pedido pelo WhatsApp</span>
+          <span>Enviar pelo WhatsApp</span>
         </button>
 
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[8px] border border-[var(--color-border-strong)] bg-white px-6 text-sm font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-bg-subtle)]"
+          className="btn-nowrap inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper-2)] px-6 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-paper-3)]"
         >
           {copied ? <Check className="h-4 w-4 text-[var(--color-success)]" /> : <Copy className="h-4 w-4" />}
-          <span>{copied ? "Resumo copiado!" : "Copiar resumo"}</span>
+          <span>{copied ? "Resumo copiado" : "Copiar resumo"}</span>
         </button>
       </div>
     </form>

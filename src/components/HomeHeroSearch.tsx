@@ -32,22 +32,22 @@ export function HomeHeroSearch() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-6 grid grid-cols-1 gap-3 rounded-[16px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4 shadow-[var(--shadow-lg)] sm:grid-cols-2 lg:grid-cols-[1fr_1fr_152px_192px_auto] lg:items-end lg:gap-3 lg:p-4"
+      className="mt-6 grid grid-cols-1 gap-3 rounded-[var(--radius-lg)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-4 shadow-[var(--shadow-card)] sm:grid-cols-2 lg:grid-cols-[1fr_1fr_152px_192px_auto] lg:items-end lg:gap-3 lg:p-4"
     >
-      <label className="flex flex-col gap-1 px-2 py-1 text-left">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
+      <label className="flex flex-col gap-1 px-1 text-left">
+        <span className="text-xs font-medium text-[var(--color-muted)]">
           Check-in
         </span>
         <input
           type="date"
           value={checkIn}
           onChange={(e) => setCheckIn(e.target.value)}
-          className="h-11 w-full rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)] px-3 text-sm font-medium text-[var(--color-text-primary)]"
+          className="h-12 w-full rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
         />
       </label>
 
-      <label className="flex flex-col gap-1 px-2 py-1 text-left">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
+      <label className="flex flex-col gap-1 px-1 text-left">
+        <span className="text-xs font-medium text-[var(--color-muted)]">
           Check-out
         </span>
         <input
@@ -55,18 +55,18 @@ export function HomeHeroSearch() {
           value={checkOut}
           min={checkIn || undefined}
           onChange={(e) => setCheckOut(e.target.value)}
-          className="h-11 w-full rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)] px-3 text-sm font-medium text-[var(--color-text-primary)]"
+          className="h-12 w-full rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
         />
       </label>
 
-      <label className="flex flex-col gap-1 px-2 py-1 text-left">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
+      <label className="flex flex-col gap-1 px-1 text-left">
+        <span className="text-xs font-medium text-[var(--color-muted)]">
           Hóspedes
         </span>
         <select
           value={guests}
           onChange={(e) => setGuests(e.target.value)}
-          className="h-11 w-full rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)] px-3 text-sm font-medium text-[var(--color-text-primary)]"
+          className="h-12 w-full rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
         >
           <option value="2">2+ hóspedes</option>
           <option value="4">4+ hóspedes</option>
@@ -76,29 +76,29 @@ export function HomeHeroSearch() {
         </select>
       </label>
 
-      <label className="flex flex-col gap-1 px-2 py-1 text-left">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
-          Bairro ou Perfil
+      <label className="flex flex-col gap-1 px-1 text-left">
+        <span className="text-xs font-medium text-[var(--color-muted)]">
+          Bairro ou perfil
         </span>
         <select
           value={filterChoice}
           onChange={(e) => setFilterChoice(e.target.value)}
-          className="h-11 w-full rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)] px-3 text-sm font-medium text-[var(--color-text-primary)]"
+          className="h-12 w-full rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
         >
           <option value="todos">Todos os bairros</option>
-          <option value="frente-mar">Pé na Areia / Frente Mar</option>
+          <option value="frente-mar">Pé na areia / frente mar</option>
           <option value="aviacao">Aviação</option>
           <option value="tupi">Tupi</option>
-          <option value="caicara">Caiçara (Casa c/ Piscina)</option>
+          <option value="caicara">Caiçara (casa com piscina)</option>
           <option value="guilhermina">Guilhermina</option>
         </select>
       </label>
 
       <button
         type="submit"
-        className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[var(--color-brand-primary)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-brand-primary-hover)] sm:col-span-2 lg:col-span-1"
+        className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-6 text-sm font-semibold text-[var(--color-accent-ink)] transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-accent-hover)] sm:col-span-2 lg:col-span-1"
       >
-        <Search className="h-4 w-4" aria-hidden="true" />
+        <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span>Buscar imóveis</span>
       </button>
     </form>
