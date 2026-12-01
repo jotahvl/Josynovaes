@@ -18,14 +18,14 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Hero Ledge: video da orla em loop pausavel com busca direta ancorada na base */}
+      {/* Hero Ledge: vídeo nativo da orla em loop contínuo com busca direta ancorada na base */}
       <section className="relative flex min-h-[calc(100svh-72px)] items-end overflow-hidden bg-[var(--color-field)] md:h-[min(calc(100dvh-72px),820px)]">
         <HeroVideoBackground
-          videoId="pvN7s75fi9k"
-          posterSrc="/images/demo/hero-balcony.webp"
-          posterAlt="Varanda com vista para o mar em Praia Grande, Jôsy Novaes Temporada"
-          startSeconds={6}
-          endSeconds={100}
+          desktopSrc="/videos/hero-praia-grande-desktop.mp4"
+          mobileSrc="/videos/hero-praia-grande-mobile.mp4"
+          desktopPosterSrc="/images/hero-poster-desktop.webp"
+          mobilePosterSrc="/images/hero-poster-mobile.webp"
+          posterAlt="Orla e mar de Praia Grande em vista aérea, Jôsy Novaes Temporada"
         />
         <div aria-hidden="true" className="hero-scrim pointer-events-none absolute inset-0" />
 
