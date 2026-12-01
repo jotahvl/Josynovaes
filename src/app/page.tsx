@@ -84,8 +84,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Indice costeiro dos 4 bairros (composicao Index sem repeticao de cards/fotos) */}
-      <section className="mx-auto max-w-[var(--container)] px-4 py-24 md:px-8 lg:px-12 lg:py-32">
+      {/* Indice costeiro dos 4 bairros com fotografia da praia e leitura espacada */}
+      <section className="mx-auto max-w-[var(--container)] px-4 py-24 md:px-8 lg:px-12 lg:py-36">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <h2 className="font-display text-[length:var(--text-section)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-ink)]">
@@ -104,34 +104,53 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-12 divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)]">
+        <div className="mt-14 divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)] md:mt-16">
           {NEIGHBORHOODS.map((n) => (
             <Link
               key={n.slug}
               href={`/imoveis?bairro=${n.slug}`}
-              className="group grid grid-cols-1 gap-3 py-6 transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-paper-3)] md:grid-cols-12 md:items-baseline md:gap-6 md:px-4"
+              className="group grid grid-cols-1 items-center gap-6 py-10 transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-paper-3)] md:grid-cols-12 md:gap-10 md:px-6 md:py-12 lg:gap-12 lg:py-14"
             >
-              <div className="md:col-span-3">
-                <h3 className="font-display text-2xl font-medium text-[var(--color-ink)] transition-colors duration-[var(--dur-micro)] group-hover:text-[var(--color-accent)]">
-                  {n.name}
-                </h3>
-                <p className="mt-1 text-xs font-medium text-[var(--color-muted)]">
-                  {n.propertyCountLabel}
+              <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-3)] md:col-span-5">
+                <img
+                  src={n.image}
+                  alt={n.imageAlt}
+                  width={1200}
+                  height={750}
+                  loading="lazy"
+                  className="aspect-[16/10] h-full w-full object-cover"
+                />
+              </div>
+
+              <div className="flex flex-col justify-center md:col-span-7 md:py-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="font-display text-2xl font-medium leading-tight tracking-[-0.015em] text-[var(--color-ink)] transition-colors duration-[var(--dur-micro)] group-hover:text-[var(--color-accent)] md:text-3xl">
+                    {n.name}
+                  </h3>
+                  <span className="text-sm font-medium text-[var(--color-muted)]">
+                    {n.propertyCountLabel}
+                  </span>
+                </div>
+
+                <p className="mt-4 text-base font-semibold leading-snug text-[var(--color-ink)] md:text-lg">
+                  {n.headline}
                 </p>
+
+                <p className="mt-3 max-w-[56ch] text-base leading-[1.7] text-[var(--color-ink-2)]">
+                  {n.description}
+                </p>
+
+                <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-[var(--color-muted)]">
+                  <span className="font-medium text-[var(--color-ink)]">Ideal para:</span>{" "}
+                  {n.idealFor}
+                </p>
+
+                <div className="mt-6">
+                  <span className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--color-accent)] underline underline-offset-4 transition-colors duration-[var(--dur-micro)] group-hover:text-[var(--color-accent-hover)]">
+                    Ver opções do bairro
+                  </span>
+                </div>
               </div>
-
-              <div className="md:col-span-4">
-                <p className="text-sm font-semibold text-[var(--color-ink)]">{n.headline}</p>
-                <p className="mt-1 text-xs text-[var(--color-muted)]">{n.idealFor}</p>
-              </div>
-
-              <p className="text-sm leading-relaxed text-[var(--color-ink-2)] md:col-span-4">
-                {n.description}
-              </p>
-
-              <span className="text-sm font-medium text-[var(--color-accent)] underline underline-offset-4 md:col-span-1 md:text-right">
-                Ver opções
-              </span>
             </Link>
           ))}
         </div>

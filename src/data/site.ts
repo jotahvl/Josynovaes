@@ -36,6 +36,7 @@ export interface NeighborhoodInfo {
   idealFor: string;
   propertyCountLabel: string;
   image: string;
+  imageAlt: string;
 }
 
 export const NEIGHBORHOODS: NeighborhoodInfo[] = [
@@ -47,7 +48,9 @@ export const NEIGHBORHOODS: NeighborhoodInfo[] = [
       "Bairro clássico de Praia Grande com calçadão largo, ciclovia, quiosques arborizados, padarias tradicionais e fácil acesso às avenidas principais.",
     idealFor: "Famílias que gostam de caminhar na orla com tudo por perto.",
     propertyCountLabel: "2 apartamentos",
-    image: "/images/demo/hero-balcony.webp",
+    image: "/images/bairros/aviacao.webp",
+    imageAlt:
+      "Faixa de areia larga na praia com coqueiros no calçadão, rede de vôlei, quiosques e famílias caminhando em Praia Grande",
   },
   {
     slug: "tupi",
@@ -57,7 +60,9 @@ export const NEIGHBORHOODS: NeighborhoodInfo[] = [
       "Faixa de areia ampla e agradável, mercados próximos e ruas bem iluminadas para sair com as crianças no fim da tarde.",
     idealFor: "Casais e famílias em busca de conforto perto de supermercados e restaurantes.",
     propertyCountLabel: "1 apartamento",
-    image: "/images/demo/praia-aerial.webp",
+    image: "/images/bairros/tupi.webp",
+    imageAlt:
+      "Vista aérea de fim de tarde sobre o calçadão com coqueiros, faixa de areia ampla e prédios residenciais da orla",
   },
   {
     slug: "caicara",
@@ -67,7 +72,9 @@ export const NEIGHBORHOODS: NeighborhoodInfo[] = [
       "Conhecido pelas casas amplas, feirinha de artesanato à noite e faixa de praia espaçosa mesmo em feriados prolongados.",
     idealFor: "Grupos maiores e famílias com crianças ou pet buscando quintal e privacidade.",
     propertyCountLabel: "1 casa com piscina",
-    image: "/images/demo/casa-piscina-1.webp",
+    image: "/images/bairros/caicara.webp",
+    imageAlt:
+      "Ciclovia e calçadão da Praia do Caiçara em Praia Grande com coqueiros, ciclista e mar calmo sob céu azul",
   },
   {
     slug: "guilhermina",
@@ -77,7 +84,9 @@ export const NEIGHBORHOODS: NeighborhoodInfo[] = [
       "Um dos trechos mais procurados da cidade, próximo ao boqueirão e à tradicional Praça da Guilhermina, ótimo para resolver tudo a pé.",
     idealFor: "Casais e pequenas famílias buscando praticidade e pé na areia.",
     propertyCountLabel: "2 kitnets",
-    image: "/images/demo/mar-sol.jpg",
+    image: "/images/bairros/guilhermina.webp",
+    imageAlt:
+      "Mar verde-esmeralda com ondas suaves, faixa de areia movimentada e edifícios à beira-mar na região da Guilhermina",
   },
 ];
 
