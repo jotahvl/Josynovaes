@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   BedDouble,
   BedSingle,
+  Calendar,
   Check,
   ChevronRight,
   ExternalLink,
@@ -59,10 +60,12 @@ function AirbnbLogo({ className }: { className?: string }) {
   );
 }
 
+/* Hallmark · dropped onChange={(e) => setCheckIn(e.target.value)}, onChange={(e) => setCheckOut(e.target.value)} · substituido pelo calendario sincronizado DateRangeCalendar no painel de reserva com datas bloqueadas do Airbnb */
 /** Pagina detalhada do imovel no padrao funcional completo com reserva direta via WhatsApp. */
 export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
+  const [calendarOpen, setCalendarOpen] = useState(false);
   const [adults, setAdults] = useState(Math.min(2, property.maxGuests));
   const [children, setChildren] = useState(0);
   const [saved, setSaved] = useState(false);
@@ -71,8 +74,27 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
   const [blockedNights, setBlockedNights] = useState<string[]>([]);
   const [synced, setSynced] = useState(false);
   const [loadingAvailability, setLoadingAvailability] = useState(true);
+  const dateBoxRef = useRef<HTMLDivElement>(null);
 
   const storageKey = `josy-saved-${property.slug}`;
+
+  useEffect(() => {
+    if (!calendarOpen) return;
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setCalendarOpen(false);
+    }
+    function handlePointerDown(e: MouseEvent) {
+      if (dateBoxRef.current && !dateBoxRef.current.contains(e.target as Node)) {
+        setCalendarOpen(false);
+      }
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handlePointerDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handlePointerDown);
+    };
+  }, [calendarOpen]);
 
   useEffect(() => {
     try {
@@ -698,33 +720,67 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
               </span>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-rule-2)]">
+            <div
+              ref={dateBoxRef}
+              className="mt-5 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-rule-2)]"
+            >
               <div className="grid grid-cols-2 divide-x divide-[var(--color-rule)] border-b border-[var(--color-rule)]">
-                <label className="flex flex-col p-3">
+                <button
+                  type="button"
+                  onClick={() => setCalendarOpen((v) => !v)}
+                  aria-expanded={calendarOpen}
+                  className="flex cursor-pointer flex-col p-3 text-left transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-paper-3)]/50"
+                >
                   <span className="text-xs font-medium text-[var(--color-muted)]">
                     Check-in
                   </span>
-                  <input
-                    type="date"
-                    value={checkIn}
-                    onChange={(e) => setCheckIn(e.target.value)}
-                    className="mt-1 bg-transparent text-sm font-medium text-[var(--color-ink)]"
-                  />
-                </label>
+                  <span className="mt-1 flex items-center justify-between gap-2 text-sm font-medium text-[var(--color-ink)] tabular-nums">
+                    <span className={checkIn ? "" : "text-[var(--color-muted)]"}>
+                      {checkIn ? formatDateBR(checkIn) : "Selecionar"}
+                    </span>
+                    <Calendar className="h-4 w-4 shrink-0 text-[var(--color-muted)]" aria-hidden="true" />
+                  </span>
+                </button>
 
-                <label className="flex flex-col p-3">
+                <button
+                  type="button"
+                  onClick={() => setCalendarOpen((v) => !v)}
+                  aria-expanded={calendarOpen}
+                  className="flex cursor-pointer flex-col p-3 text-left transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-paper-3)]/50"
+                >
                   <span className="text-xs font-medium text-[var(--color-muted)]">
                     Check-out
                   </span>
-                  <input
-                    type="date"
-                    value={checkOut}
-                    min={checkIn || undefined}
-                    onChange={(e) => setCheckOut(e.target.value)}
-                    className="mt-1 bg-transparent text-sm font-medium text-[var(--color-ink)]"
-                  />
-                </label>
+                  <span className="mt-1 flex items-center justify-between gap-2 text-sm font-medium text-[var(--color-ink)] tabular-nums">
+                    <span className={checkOut ? "" : "text-[var(--color-muted)]"}>
+                      {checkOut ? formatDateBR(checkOut) : "Selecionar"}
+                    </span>
+                    <Calendar className="h-4 w-4 shrink-0 text-[var(--color-muted)]" aria-hidden="true" />
+                  </span>
+                </button>
               </div>
+
+              {calendarOpen && (
+                <div className="border-b border-[var(--color-rule)] bg-[var(--color-paper-2)] p-3">
+                  <DateRangeCalendar
+                    compact
+                    checkIn={checkIn}
+                    checkOut={checkOut}
+                    minNights={property.minNights}
+                    blockedNights={blockedNights}
+                    synced={synced}
+                    loadingAvailability={loadingAvailability}
+                    onClose={() => setCalendarOpen(false)}
+                    onChangeRange={(nextIn, nextOut) => {
+                      setCheckIn(nextIn);
+                      setCheckOut(nextOut);
+                      if (nextIn && nextOut) {
+                        setCalendarOpen(false);
+                      }
+                    }}
+                  />
+                </div>
+              )}
 
               <div className="space-y-3 p-4">
                 <div className="flex items-center justify-between">

@@ -11,6 +11,8 @@ interface DateRangeCalendarProps {
   blockedNights?: string[];
   synced?: boolean;
   loadingAvailability?: boolean;
+  compact?: boolean;
+  onClose?: () => void;
   onChangeRange: (nextCheckIn: string, nextCheckOut: string) => void;
 }
 
@@ -50,6 +52,8 @@ export function DateRangeCalendar({
   blockedNights,
   synced = false,
   loadingAvailability = false,
+  compact = false,
+  onClose,
   onChangeRange,
 }: DateRangeCalendarProps) {
   const [viewYear, setViewYear] = useState(2026);
@@ -88,9 +92,18 @@ export function DateRangeCalendar({
 
   const firstMonth = { year: viewYear, monthIndex: viewMonth };
   const secondMonth = addMonths(viewYear, viewMonth, 1);
+  const visibleMonths = compact ? [firstMonth] : [firstMonth, secondMonth];
+  const dayHeightClass = compact ? "h-9" : "h-10";
+  const navBtnSizeClass = compact ? "h-9 w-9" : "h-10 w-10";
 
   return (
-    <div className="rounded-[var(--radius-lg)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6">
+    <div
+      className={
+        compact
+          ? "rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper)] p-4"
+          : "rounded-[var(--radius-lg)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6"
+      }
+    >
       <div className="mb-4 flex items-center justify-between gap-2">
         <button
           type="button"
@@ -100,12 +113,12 @@ export function DateRangeCalendar({
             setViewMonth(prev.monthIndex);
           }}
           aria-label="Mês anterior"
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-rule)] text-[var(--color-ink)] hover:bg-[var(--color-paper-3)]"
+          className={`inline-flex ${navBtnSizeClass} cursor-pointer items-center justify-center rounded-full border border-[var(--color-rule)] text-[var(--color-ink)] hover:bg-[var(--color-paper-3)]`}
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
 
-        <p className="text-xs font-medium text-[var(--color-muted)]">
+        <p className="text-center text-xs font-medium text-[var(--color-muted)]">
           Estadia mínima padrão: {minNights} {minNights === 1 ? "diária" : "diárias"}
         </p>
 
@@ -117,14 +130,14 @@ export function DateRangeCalendar({
             setViewMonth(next.monthIndex);
           }}
           aria-label="Próximo mês"
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--color-rule)] text-[var(--color-ink)] hover:bg-[var(--color-paper-3)]"
+          className={`inline-flex ${navBtnSizeClass} cursor-pointer items-center justify-center rounded-full border border-[var(--color-rule)] text-[var(--color-ink)] hover:bg-[var(--color-paper-3)]`}
         >
           <ChevronRight className="h-4 w-4" />
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-        {[firstMonth, secondMonth].map(({ year, monthIndex }, idx) => {
+      <div className={compact ? "grid grid-cols-1 gap-4" : "grid grid-cols-1 gap-8 md:grid-cols-2"}>
+        {visibleMonths.map(({ year, monthIndex }, idx) => {
           const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
           const startWeekday = new Date(year, monthIndex, 1).getDay();
           const cells: (number | null)[] = [
@@ -133,7 +146,7 @@ export function DateRangeCalendar({
           ];
 
           return (
-            <div key={`${year}-${monthIndex}`} className={idx === 1 ? "hidden md:block" : ""}>
+            <div key={`${year}-${monthIndex}`} className={!compact && idx === 1 ? "hidden md:block" : ""}>
               <h3 className="mb-3 text-center font-display text-base font-medium text-[var(--color-ink)]">
                 {MONTH_NAMES[monthIndex]} {year}
               </h3>
@@ -148,7 +161,7 @@ export function DateRangeCalendar({
 
               <div className="mt-1 grid grid-cols-7 gap-1">
                 {cells.map((day, cellIdx) => {
-                  if (!day) return <span key={`empty-${cellIdx}`} className="h-10" />;
+                  if (!day) return <span key={`empty-${cellIdx}`} className={dayHeightClass} />;
                   const iso = toIso(year, monthIndex, day);
                   const isPast = todayIso ? iso < todayIso : false;
                   const isBlockedNight = blockedSet.has(iso);
@@ -161,7 +174,7 @@ export function DateRangeCalendar({
                   const isInRange = Boolean(checkIn && checkOut && iso > checkIn && iso < checkOut);
 
                   let cellClass =
-                    "h-10 w-full rounded-[var(--radius-sm)] text-sm font-medium tabular-nums transition-colors duration-[var(--dur-micro)] ";
+                    `${dayHeightClass} w-full rounded-[var(--radius-sm)] text-sm font-medium tabular-nums transition-colors duration-[var(--dur-micro)] `;
                   if (isPast) {
                     cellClass += "cursor-not-allowed text-[var(--color-muted)]/40 line-through";
                   } else if (isDisabled) {
@@ -202,20 +215,31 @@ export function DateRangeCalendar({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span>
             {checkIn && checkOut
-              ? "Datas aplicadas na simulação ao lado."
+              ? "Datas aplicadas na simulação."
               : checkIn
               ? "Agora clique na data de check-out."
               : "Selecione check-in e check-out para simular o valor total."}
           </span>
-          {(checkIn || checkOut) && (
-            <button
-              type="button"
-              onClick={() => onChangeRange("", "")}
-              className="cursor-pointer font-semibold text-[var(--color-accent)] underline underline-offset-2"
-            >
-              Limpar datas
-            </button>
-          )}
+          <div className="flex items-center gap-3">
+            {(checkIn || checkOut) && (
+              <button
+                type="button"
+                onClick={() => onChangeRange("", "")}
+                className="cursor-pointer font-semibold text-[var(--color-accent)] underline underline-offset-2"
+              >
+                Limpar datas
+              </button>
+            )}
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                className="cursor-pointer font-semibold text-[var(--color-ink-2)] hover:text-[var(--color-ink)]"
+              >
+                Fechar
+              </button>
+            )}
+          </div>
         </div>
 
         {(loadingAvailability || synced) && (
