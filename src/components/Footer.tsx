@@ -21,8 +21,8 @@ export function Footer() {
             </p>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[var(--color-on-dark-muted)]">
-            Casas, apartamentos e kitnets selecionados para famílias e grupos na Aviação,
-            Tupi, Caiçara e Guilhermina, com reserva direta sem taxas de plataforma.
+            Apartamentos e suíte vista mar selecionados para famílias e grupos na Aviação e
+            na Tupi, com reserva direta sem taxas de plataforma.
           </p>
         </div>
 
@@ -122,7 +122,7 @@ export function Footer() {
             © {new Date().getFullYear()} {SITE.brandName}, locação direta de temporada em Praia Grande (SP).
           </p>
           <p>
-            Versão demonstrativa com fotos e tarifas ilustrativas para validação do catálogo oficial.
+            Anfitriã Superhost no Airbnb (4 anos hospedando) · Reserva direta com fotos e dados reais.
           </p>
         </div>
       </div>

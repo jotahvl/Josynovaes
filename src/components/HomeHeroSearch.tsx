@@ -70,9 +70,9 @@ export function HomeHeroSearch() {
         >
           <option value="2">2+ hóspedes</option>
           <option value="4">4+ hóspedes</option>
+          <option value="5">5+ hóspedes</option>
           <option value="6">6+ hóspedes</option>
-          <option value="8">8+ hóspedes</option>
-          <option value="10">Até 10 hóspedes</option>
+          <option value="8">Até 8 hóspedes</option>
         </select>
       </label>
 
@@ -86,11 +86,9 @@ export function HomeHeroSearch() {
           className="h-12 w-full rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
         >
           <option value="todos">Todos os bairros</option>
-          <option value="frente-mar">Pé na areia / frente mar</option>
+          <option value="frente-mar">Pé na areia / vista mar</option>
           <option value="aviacao">Aviação</option>
           <option value="tupi">Tupi</option>
-          <option value="caicara">Caiçara (casa com piscina)</option>
-          <option value="guilhermina">Guilhermina</option>
         </select>
       </label>
 

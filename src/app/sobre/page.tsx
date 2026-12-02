@@ -46,7 +46,7 @@ const MANAGEMENT_PILLARS = [
   {
     title: "Orientação honesta de escolha",
     description:
-      "Tem idoso que precisa de elevador? Vai levar um cachorro? Quer piscina privativa? A Jôsy ajuda você a escolher a unidade certa do nosso portfólio.",
+      "Precisa ficar pé na areia com a família na Tupi, de espaço para 8 pessoas na Aviação ou de uma suíte prática para casal? A Jôsy (Superhost há 4 anos) indica a unidade certa.",
   },
 ];
 
@@ -65,7 +65,7 @@ export default function SobrePage() {
               Hospitalidade direta para famílias no litoral
             </h1>
             <p className="mt-4 max-w-[54ch] text-[length:var(--text-lead)] leading-relaxed text-[var(--color-ink-2)]">
-              Seis imóveis com camas detalhadas, distância da praia e atendimento direto.
+              Apartamentos e suíte na Aviação e Tupi, sem taxas de aplicativo.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -89,15 +89,15 @@ export default function SobrePage() {
 
           <figure className="lg:col-span-6">
             <img
-              src="/images/demo/sala-2.webp"
-              alt="Sala clara e acolhedora de apartamento de praia administrado por Jôsy Novaes"
-              width={1000}
-              height={750}
+              src="/images/imoveis/apto-tupi-pe-na-areia/01.webp"
+              alt="Sala clara e acolhedora de apartamento pé na areia administrado por Jôsy Novaes em Praia Grande"
+              width={1280}
+              height={960}
               fetchPriority="high"
               className="aspect-[4/3] w-full rounded-[var(--radius-lg)] border border-[var(--color-rule)] object-cover"
             />
             <figcaption className="mt-2 text-xs text-[var(--color-muted)]">
-              Unidades nos bairros Aviação, Tupi, Caiçara e Guilhermina em Praia Grande, SP.
+              Unidades nos bairros Aviação e Tupi em Praia Grande, SP · Superhost no Airbnb.
             </figcaption>
           </figure>
         </div>
@@ -114,7 +114,7 @@ export default function SobrePage() {
               A proposta da <strong>{SITE.brandName}</strong> nasceu de algo simples: quem viaja com filhos, pais ou grupo de amigos precisa chegar à praia sabendo quantas camas existem de verdade, qual a distância até a areia e com quem contar durante a estadia.
             </p>
             <p className="max-w-[55ch] text-base leading-relaxed text-[var(--color-ink-2)]">
-              Por isso cuidamos pessoalmente de unidades na Aviação, Tupi, Caiçara e Guilhermina, atendendo do primeiro contato até a entrega das chaves.
+              Por isso cuidamos pessoalmente das unidades na Aviação e na Tupi, atendendo do primeiro contato até a entrega das chaves.
             </p>
           </div>
 
@@ -187,7 +187,7 @@ export default function SobrePage() {
           Onde estão nossos imóveis em Praia Grande
         </h2>
         <p className="mt-2 max-w-[65ch] text-base text-[var(--color-ink-2)]">
-          Todos os imóveis ficam no trecho residencial e familiar entre a Guilhermina e o Caiçara, com calçadão renovado, ciclovia segura e acesso simples pela Rodovia Padre Manoel da Nóbrega.
+          Todos os imóveis ficam entre os bairros Aviação e Tupi, perto da praia, com calçadão renovado, ciclovia segura e acesso simples pela Rodovia Padre Manoel da Nóbrega.
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">

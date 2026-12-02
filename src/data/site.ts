@@ -46,8 +46,8 @@ export const NEIGHBORHOODS: NeighborhoodInfo[] = [
     headline: "Orla movimentada e lazer para toda a família",
     description:
       "Bairro clássico de Praia Grande com calçadão largo, ciclovia, quiosques arborizados, padarias tradicionais e fácil acesso às avenidas principais.",
-    idealFor: "Famílias que gostam de caminhar na orla com tudo por perto.",
-    propertyCountLabel: "2 apartamentos",
+    idealFor: "Famílias e casais que gostam de caminhar na orla com tudo por perto.",
+    propertyCountLabel: "3 opções (2 aptos e 1 suíte)",
     image: "/images/bairros/aviacao.webp",
     imageAlt:
       "Faixa de areia larga na praia com coqueiros no calçadão, rede de vôlei, quiosques e famílias caminhando em Praia Grande",
@@ -55,38 +55,14 @@ export const NEIGHBORHOODS: NeighborhoodInfo[] = [
   {
     slug: "tupi",
     name: "Tupi",
-    headline: "Equilíbrio entre tranquilidade e comércio prático",
+    headline: "Equilíbrio entre tranquilidade e pé na areia",
     description:
       "Faixa de areia ampla e agradável, mercados próximos e ruas bem iluminadas para sair com as crianças no fim da tarde.",
-    idealFor: "Casais e famílias em busca de conforto perto de supermercados e restaurantes.",
-    propertyCountLabel: "1 apartamento",
+    idealFor: "Famílias em busca de apartamento frente-mar perto de supermercados e restaurantes.",
+    propertyCountLabel: "1 apartamento pé na areia",
     image: "/images/bairros/tupi.webp",
     imageAlt:
       "Vista aérea de fim de tarde sobre o calçadão com coqueiros, faixa de areia ampla e prédios residenciais da orla",
-  },
-  {
-    slug: "caicara",
-    name: "Caiçara",
-    headline: "Clima residencial e espaço para reunir o grupo",
-    description:
-      "Conhecido pelas casas amplas, feirinha de artesanato à noite e faixa de praia espaçosa mesmo em feriados prolongados.",
-    idealFor: "Grupos maiores e famílias com crianças ou pet buscando quintal e privacidade.",
-    propertyCountLabel: "1 casa com piscina",
-    image: "/images/bairros/caicara.webp",
-    imageAlt:
-      "Ciclovia e calçadão da Praia do Caiçara em Praia Grande com coqueiros, ciclista e mar calmo sob céu azul",
-  },
-  {
-    slug: "guilhermina",
-    name: "Guilhermina",
-    headline: "Coração turístico com feirinha e mar na porta",
-    description:
-      "Um dos trechos mais procurados da cidade, próximo ao boqueirão e à tradicional Praça da Guilhermina, ótimo para resolver tudo a pé.",
-    idealFor: "Casais e pequenas famílias buscando praticidade e pé na areia.",
-    propertyCountLabel: "2 kitnets",
-    image: "/images/bairros/guilhermina.webp",
-    imageAlt:
-      "Mar verde-esmeralda com ondas suaves, faixa de areia movimentada e edifícios à beira-mar na região da Guilhermina",
   },
 ];
 
@@ -133,28 +109,28 @@ export interface HomeTestimonial {
 
 export const HOME_TESTIMONIALS: HomeTestimonial[] = [
   {
-    name: "Camila e Rodrigo Ferreira",
-    origin: "Santo André, SP",
-    propertyTitle: "Apartamento Brisa da Aviação",
-    stayLabel: "Hospedagem de família, 5 diárias",
+    name: "Adriano",
+    origin: "Avaliação 5,0 no Airbnb",
+    propertyTitle: "Apto Pé na Areia, Vista Mar (Tupi)",
+    stayLabel: "Novembro de 2026",
     quote:
-      "Fomos com nossos dois filhos e meus pais. A divisão das camas era exatamente como estava explicada no site, atravessávamos a rua e já estávamos na areia. Falar direto com a Jôsy facilitou muito a chegada.",
+      "Apartamento muito aconchegante, idêntico às fotos. Tudo perto, pé na areia. Ar-condicionado traz conforto e fica muito bom na hora de dormir. A anfitriã respondia muito rápido.",
   },
   {
-    name: "Marcos Vinícius & Turma",
-    origin: "Campinas, SP",
-    propertyTitle: "Casa Aconchego Caiçara",
-    stayLabel: "Grupo de 9 pessoas, feriado",
+    name: "Ana Paula",
+    origin: "Avaliação 5,0 no Airbnb",
+    propertyTitle: "Suíte Privativa Vista Mar (Aviação)",
+    stayLabel: "Abril de 2026",
     quote:
-      "A área da piscina e churrasqueira salvou o nosso feriado. Tudo limpo, ventiladores e ar-condicionado funcionando super bem, e fechamos sem nenhuma taxa escondida de aplicativo.",
+      "A Jôsy foi uma anfitriã muito educada e prestativa. O quarto é bem privativo, limpo e cheiroso, e a vista da sacada é excepcional — meu café da manhã foi olhando o mar.",
   },
   {
-    name: "Patricia Mendes",
-    origin: "São Paulo, SP",
-    propertyTitle: "Kitnet Frente Mar Guilhermina",
-    stayLabel: "Casal com criança, fim de semana",
+    name: "Marcela",
+    origin: "Avaliação 5,0 no Airbnb",
+    propertyTitle: "Apto Pé na Areia, Vista Mar (Tupi)",
+    stayLabel: "Novembro de 2026",
     quote:
-      "Acordar olhando o mar pela janela e descer de chinelo para a praia não tem preço. Para quem viaja de carro com criança pequena, ter vaga no prédio fez toda a diferença.",
+      "Gostamos muito do espaço aconchegante e confortável da Jôsy. Tudo bastante prático e a localização é excelente. Desejamos voltar.",
   },
 ];
 
@@ -177,21 +153,21 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Preciso levar roupa de cama, toalhas e travesseiros?",
     answer:
-      "Para higiene e conforto das famílias na praia, os imóveis contam com travesseiros com capa protetora, enquanto lençóis, fronhas e toalhas pessoais ficam por conta dos hóspedes (algumas unidades oferecem enxoval opcional mediante aviso prévio).",
+      "Nos apartamentos inteiros (Tupi e Aviação), cada família deve levar suas próprias roupas de cama e toalhas pessoais por questão de higiene. Apenas na Suíte Privativa com Sacada Vista Mar o enxoval completo (lençóis e toalhas) já está incluso sem taxa extra.",
   },
   {
     question: "Como funciona a autorização na portaria dos condomínios?",
     answer:
-      "Seguindo as normas condominiais de Praia Grande e a LGPD, enviamos uma ficha simples 48h antes do check-in solicitando apenas nome completo e documento dos adultos hospedados e placa do veículo para liberar sua entrada sem demora.",
+      "Seguindo as normas condominiais de Praia Grande e a LGPD, enviamos uma ficha simples 48h antes do check-in solicitando nome completo e documento dos adultos hospedados e placa do veículo para liberar a entrada sem demora.",
   },
   {
     question: "Aceitam animais de estimação (pets)?",
     answer:
-      "A Casa Aconchego Caiçara aceita pets de pequeno e médio porte mediante aviso na reserva. Nos apartamentos, a permissão depende do regimento do condomínio e do porte do animal: consulte diretamente no card do imóvel ou pelo WhatsApp.",
+      "Atualmente nossas unidades em Praia Grande não aceitam animais de estimação de hóspedes por norma dos condomínios. Vale também observar que, especificamente na Suíte Privativa (quarto dentro do apartamento residencial), a Jôsy possui dois cães pequenos.",
   },
   {
     question: "Qual a distância real até a faixa de areia?",
     answer:
-      "Todos os nossos 6 imóveis ficam entre 30 metros (frente-mar na Guilhermina) e 250 metros da praia (casa no Caiçara), entre 1 e 4 minutos de caminhada tranquila a pé.",
+      "Todas as 4 acomodações ficam muito próximas da praia: desde o apartamento literalmente pé na areia na Tupi (em frente ao calçadão) até os imóveis na Aviação, entre 120 m e 180 m do mar (1 a 3 minutos a pé).",
   },
 ];

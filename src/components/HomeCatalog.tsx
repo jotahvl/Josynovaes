@@ -5,14 +5,13 @@ import Link from "next/link";
 import { PROPERTIES } from "@/data/properties";
 import { PropertyCard } from "./PropertyCard";
 
-type QuickFilter = "todos" | "frente-mar" | "apartamento" | "casa" | "kitnet";
+type QuickFilter = "todos" | "frente-mar" | "apartamento" | "suite";
 
 const PILLS: { id: QuickFilter; label: string }[] = [
   { id: "todos", label: "Todos" },
-  { id: "frente-mar", label: "Frente Mar" },
+  { id: "frente-mar", label: "Pé na Areia" },
   { id: "apartamento", label: "Apartamentos" },
-  { id: "casa", label: "Casa com Piscina" },
-  { id: "kitnet", label: "Kitnets e Kitão" },
+  { id: "suite", label: "Suíte Vista Mar" },
 ];
 
 /** Vitrine da Home com filtro por estilo, seletor de bairro e contador transparente. */
@@ -24,9 +23,7 @@ export function HomeCatalog() {
     return PROPERTIES.filter((item) => {
       if (quickFilter === "frente-mar" && !item.isBeachfront) return false;
       if (
-        (quickFilter === "apartamento" ||
-          quickFilter === "casa" ||
-          quickFilter === "kitnet") &&
+        (quickFilter === "apartamento" || quickFilter === "suite") &&
         item.type !== quickFilter
       ) {
         return false;
@@ -46,7 +43,7 @@ export function HomeCatalog() {
             Escolha seu imóvel na praia
           </h2>
           <p className="mt-3 max-w-[60ch] text-[length:var(--text-lead)] text-[var(--color-ink-2)]">
-            Apartamentos, casa com piscina e kitnets a poucos passos da areia nos bairros Aviação, Tupi, Caiçara e Guilhermina.
+            Três apartamentos completos e uma suíte privativa com vista mar a poucos passos da areia nos bairros Aviação e Tupi.
           </p>
         </div>
 
@@ -95,8 +92,6 @@ export function HomeCatalog() {
               <option value="todos">Todos os bairros</option>
               <option value="aviacao">Aviação</option>
               <option value="tupi">Tupi</option>
-              <option value="caicara">Caiçara</option>
-              <option value="guilhermina">Guilhermina</option>
             </select>
           </label>
 
@@ -107,9 +102,9 @@ export function HomeCatalog() {
       </div>
 
       {filtered.length > 0 ? (
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
           {filtered.map((property, idx) => (
-            <PropertyCard key={property.slug} property={property} priority={idx < 3} />
+            <PropertyCard key={property.slug} property={property} priority={idx < 2} />
           ))}
         </div>
       ) : (
@@ -118,7 +113,7 @@ export function HomeCatalog() {
             Nenhum imóvel combina esses dois filtros ao mesmo tempo
           </p>
           <p className="mt-2 text-sm text-[var(--color-ink-2)]">
-            Limpe a seleção para visualizar todas as 6 opções disponíveis em Praia Grande.
+            Limpe a seleção para visualizar todas as {PROPERTIES.length} opções disponíveis em Praia Grande.
           </p>
           <button
             type="button"

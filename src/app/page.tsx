@@ -36,7 +36,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-3 max-w-[52ch] text-[length:var(--text-lead)] leading-relaxed text-[var(--color-on-dark-muted)]">
-              Seis imóveis para famílias na Aviação, Tupi, Caiçara e Guilhermina.
+              Apartamentos e suíte na Aviação e Tupi, com reserva direta.
             </p>
           </div>
 
@@ -84,15 +84,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Indice costeiro dos 4 bairros com fotografia da praia e leitura espacada */}
+      {/* Indice costeiro dos 2 bairros com fotografia da praia e leitura espacada */}
       <section className="mx-auto max-w-[var(--container)] px-4 py-24 md:px-8 lg:px-12 lg:py-36">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <h2 className="font-display text-[length:var(--text-section)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-ink)]">
-              Quatro bairros em Praia Grande
+              Dois bairros em Praia Grande
             </h2>
             <p className="mt-3 max-w-[58ch] text-base text-[var(--color-ink-2)]">
-              Cada trecho da orla atende melhor um estilo de viagem em família ou em grupo.
+              Cada trecho da orla atende melhor um estilo de viagem em família, casal ou em grupo.
             </p>
           </div>
 
@@ -156,7 +156,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Relatos demonstrativos em colunas tipograficas + fechamento com fotografia da orla */}
+      {/* Relatos reais do Airbnb em colunas tipograficas + fechamento com fotografia da orla */}
       <section className="bg-[var(--color-paper-3)] py-24 lg:py-32">
         <div className="mx-auto max-w-[var(--container)] px-4 md:px-8 lg:px-12">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -165,7 +165,7 @@ export default function HomePage() {
                 Estadias de famílias em Praia Grande
               </h2>
               <p className="mt-2 max-w-[58ch] text-sm text-[var(--color-muted)]">
-                Relatos demonstrativos de layout, prontos para receber os depoimentos oficiais da Jôsy.
+                Avaliações reais de hóspedes que já se hospedaram com a Jôsy Novaes (Superhost há 4 anos no Airbnb).
               </p>
             </div>
 
@@ -205,7 +205,7 @@ export default function HomePage() {
                 Quer indicação rápida para sua data e grupo?
               </h3>
               <p className="mt-3 max-w-[54ch] text-base leading-relaxed text-[var(--color-ink-2)]">
-                Mande as datas e quantas pessoas vão viajar que indicamos o apartamento, kitnet ou casa que melhor encaixa no seu roteiro.
+                Mande as datas e quantas pessoas vão viajar que indicamos o apartamento ou a suíte que melhor encaixa no seu roteiro.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -237,7 +237,7 @@ export default function HomePage() {
                 className="aspect-[4/3] w-full rounded-[var(--radius-md)] border border-[var(--color-rule)] object-cover"
               />
               <figcaption className="mt-2 text-xs text-[var(--color-muted)]">
-                Orla de Praia Grande, entre a Guilhermina e o Caiçara.
+                Orla de Praia Grande, entre a Aviação e a Praia da Tupi.
               </figcaption>
             </figure>
           </div>

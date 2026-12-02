@@ -125,17 +125,19 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
     { label: "Custo-benefício", score: property.ratingBreakdown.custoBeneficio },
   ];
 
-  const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    property.mapQuery
-  )}`;
+  const mapsLink = `https://www.google.com/maps/search/?api=1&query=${property.lat},${property.lng}`;
 
   const quickSpecs = [
     `Até ${property.maxGuests} hóspedes`,
-    property.bedrooms === 1 ? "1 ambiente" : `${property.bedrooms} quartos`,
-    `${property.beds} camas`,
+    property.type === "suite"
+      ? "1 suíte privativa"
+      : property.bedrooms === 1
+        ? "1 quarto"
+        : `${property.bedrooms} quartos`,
+    `${property.beds} acomodações`,
     `${property.bathrooms} ${property.bathrooms === 1 ? "banheiro" : "banheiros"}`,
     `${property.parkingSpaces} ${property.parkingSpaces === 1 ? "vaga" : "vagas"}`,
-    `${property.areaSqm} m²`,
+    ...(property.areaSqm ? [`${property.areaSqm} m²`] : []),
   ];
 
   return (
@@ -165,14 +167,22 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
               {property.distanceLabel}, {property.neighborhood} (Praia Grande, SP)
             </span>
             <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--color-ink)] tabular-nums">
-              <Star
-                className="h-4 w-4 fill-[var(--color-brand-sun)] text-[var(--color-brand-sun)]"
-                aria-hidden="true"
-              />
-              {property.rating.toFixed(2).replace(".", ",")}
-              <a href="#avaliacoes" className="ml-1 font-normal text-[var(--color-muted)] underline underline-offset-2">
-                ({property.reviewCount} avaliações ilustrativas)
-              </a>
+              {property.reviewCount > 0 ? (
+                <>
+                  <Star
+                    className="h-4 w-4 fill-[var(--color-brand-sun)] text-[var(--color-brand-sun)]"
+                    aria-hidden="true"
+                  />
+                  {property.rating.toFixed(2).replace(".", ",")}
+                  <a href="#avaliacoes" className="ml-1 font-normal text-[var(--color-muted)] underline underline-offset-2">
+                    ({property.reviewCount} {property.reviewCount === 1 ? "avaliação no Airbnb" : "avaliações no Airbnb"})
+                  </a>
+                </>
+              ) : (
+                <a href="#avaliacoes" className="font-medium text-[var(--color-accent)] underline underline-offset-2">
+                  Anúncio recente · Anfitriã Superhost
+                </a>
+              )}
             </span>
           </div>
         </div>
@@ -213,7 +223,9 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
           <section className="flex flex-col justify-between gap-4 border-b border-[var(--color-rule)] pb-8 sm:flex-row sm:items-center">
             <div>
               <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
-                {property.typeLabel} inteiro, anfitriã {SITE.brandName}
+                {property.type === "suite"
+                  ? "Suíte privativa em apartamento"
+                  : `${property.typeLabel} inteiro`}, anfitriã {SITE.brandName}
               </h2>
               <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px] font-medium text-[var(--color-ink-2)]">
                 {quickSpecs.map((spec) => (
@@ -356,69 +368,90 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
 
           {/* Avaliacoes */}
           <section id="avaliacoes" className="border-b border-[var(--color-rule)] pb-8">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-brand-sun-soft)] px-3 py-1 font-display text-xl font-semibold text-[var(--color-ink)] tabular-nums">
-                <Star
-                  className="h-5 w-5 fill-[var(--color-brand-sun)] text-[var(--color-brand-sun)]"
-                  aria-hidden="true"
-                />
-                {property.rating.toFixed(2).replace(".", ",")}
-              </span>
-              <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
-                {property.reviewCount} avaliações de hóspedes
-              </h2>
-            </div>
-            <p className="mt-2 text-xs text-[var(--color-muted)]">
-              Avaliações ilustrativas de layout para referência antes da publicação final.
-            </p>
-
-            <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-              {ratingEntries.map((item) => (
-                <div key={item.label} className="flex items-center justify-between gap-4 text-sm">
-                  <span className="text-[var(--color-ink-2)]">{item.label}</span>
-                  <div className="flex items-center gap-3">
-                    <div className="h-1 w-28 overflow-hidden rounded-full bg-[var(--color-paper-3)]">
-                      <div
-                        className="h-full rounded-full bg-[var(--color-accent)]"
-                        style={{ width: `${Math.min(100, (item.score / 5) * 100)}%` }}
-                      />
-                    </div>
-                    <span className="w-8 text-right font-semibold text-[var(--color-ink)] tabular-nums">
-                      {item.score.toFixed(1).replace(".", ",")}
-                    </span>
-                  </div>
+            {property.reviewCount > 0 ? (
+              <>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-brand-sun-soft)] px-3 py-1 font-display text-xl font-semibold text-[var(--color-ink)] tabular-nums">
+                    <Star
+                      className="h-5 w-5 fill-[var(--color-brand-sun)] text-[var(--color-brand-sun)]"
+                      aria-hidden="true"
+                    />
+                    {property.rating.toFixed(2).replace(".", ",")}
+                  </span>
+                  <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
+                    {property.reviewCount}{" "}
+                    {property.reviewCount === 1 ? "avaliação real no Airbnb" : "avaliações reais no Airbnb"}
+                  </h2>
                 </div>
-              ))}
-            </div>
+                <p className="mt-2 text-xs text-[var(--color-muted)]">
+                  Avaliações verificadas de hóspedes no Airbnb · Anfitriã Superhost há 4 anos.
+                </p>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-              {property.reviews.map((rev) => (
-                <article
-                  key={`${rev.author}-${rev.dateLabel}`}
-                  className="rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="font-semibold text-[var(--color-ink)]">{rev.author}</p>
-                      <p className="text-xs text-[var(--color-muted)]">
-                        {rev.origin}, {rev.stayType}
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-ink)] tabular-nums">
-                      <Star
-                        className="h-3.5 w-3.5 fill-[var(--color-brand-sun)] text-[var(--color-brand-sun)]"
-                        aria-hidden="true"
-                      />
-                      {rev.rating.toFixed(1).replace(".", ",")}
-                    </span>
+                {property.reviewCount >= 3 && (
+                  <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+                    {ratingEntries.map((item) => (
+                      <div key={item.label} className="flex items-center justify-between gap-4 text-sm">
+                        <span className="text-[var(--color-ink-2)]">{item.label}</span>
+                        <div className="flex items-center gap-3">
+                          <div className="h-1 w-28 overflow-hidden rounded-full bg-[var(--color-paper-3)]">
+                            <div
+                              className="h-full rounded-full bg-[var(--color-accent)]"
+                              style={{ width: `${Math.min(100, (item.score / 5) * 100)}%` }}
+                            />
+                          </div>
+                          <span className="w-8 text-right font-semibold text-[var(--color-ink)] tabular-nums">
+                            {item.score.toFixed(1).replace(".", ",")}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-2)]">
-                    “{rev.comment}”
+                )}
+
+                <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {property.reviews.map((rev) => (
+                    <article
+                      key={`${rev.author}-${rev.dateLabel}`}
+                      className="rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="font-semibold text-[var(--color-ink)]">{rev.author}</p>
+                          <p className="text-xs text-[var(--color-muted)]">
+                            {rev.origin}, {rev.stayType}
+                          </p>
+                        </div>
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-ink)] tabular-nums">
+                          <Star
+                            className="h-3.5 w-3.5 fill-[var(--color-brand-sun)] text-[var(--color-brand-sun)]"
+                            aria-hidden="true"
+                          />
+                          {rev.rating.toFixed(1).replace(".", ",")}
+                        </span>
+                      </div>
+                      <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-2)]">
+                        “{rev.comment}”
+                      </p>
+                      <p className="mt-2 text-xs text-[var(--color-muted)]">{rev.dateLabel}</p>
+                    </article>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div>
+                <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
+                  Avaliações de hóspedes
+                </h2>
+                <div className="mt-4 rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6 text-sm leading-relaxed text-[var(--color-ink-2)]">
+                  <p className="font-semibold text-[var(--color-ink)]">
+                    Anúncio recente da Jôsy Novaes
                   </p>
-                  <p className="mt-2 text-xs text-[var(--color-muted)]">{rev.dateLabel}</p>
-                </article>
-              ))}
-            </div>
+                  <p className="mt-1">
+                    Este apartamento ainda está recebendo suas primeiras avaliações individuais, sob a gestão da Jôsy Novaes, Superhost há 4 anos no Airbnb com nota média 4,97 em mais de 120 estadias em Praia Grande.
+                  </p>
+                </div>
+              </div>
+            )}
           </section>
 
           {/* Onde voce vai estar */}
@@ -429,7 +462,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                   Onde você vai estar
                 </h2>
                 <p className="mt-1 text-sm text-[var(--color-ink-2)]">
-                  Bairro {property.neighborhood}, Praia Grande, São Paulo (endereço exato enviado após confirmação).
+                  Bairro {property.neighborhood}, Praia Grande, São Paulo (localização aproximada; endereço exato enviado após confirmação).
                 </p>
               </div>
               <a
@@ -464,70 +497,19 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
               ))}
             </div>
 
-            {/* Mapa Esquematico Litoraneo de Praia Grande */}
-            <div className="mt-6 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper)]">
-              <div className="p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--color-muted)]">
-                  <span>Orla de Praia Grande, linha costeira</span>
-                  <span className="rounded-[var(--radius-sm)] bg-[var(--color-brand-sun-soft)] px-3 py-1 text-[var(--color-ink)]">
-                    Rota até a praia: {property.distanceLabel}
-                  </span>
-                </div>
-
-                {/* Quadras e bairros em ordem geografica da costa */}
-                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {(["Guilhermina", "Aviação", "Tupi", "Caiçara"] as const).map((bairro) => {
-                    const isCurrent = bairro === property.neighborhood;
-                    return (
-                      <div
-                        key={bairro}
-                        className={`rounded-[var(--radius-sm)] border p-3 transition-colors duration-[var(--dur-micro)] ${
-                          isCurrent
-                            ? "border-[var(--color-field)] bg-[var(--color-field)] text-[var(--color-on-dark)]"
-                            : "border-[var(--color-rule)] bg-[var(--color-paper-2)] text-[var(--color-ink-2)]"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-display text-sm font-medium">{bairro}</span>
-                          {isCurrent && (
-                            <MapPin
-                              className="h-4 w-4 shrink-0 text-[var(--color-brand-sun-soft)]"
-                              aria-hidden="true"
-                            />
-                          )}
-                        </div>
-                        <p
-                          className={`mt-1 text-xs font-medium ${
-                            isCurrent
-                              ? "text-[var(--color-brand-cyan-soft)]"
-                              : "text-[var(--color-muted)]"
-                          }`}
-                        >
-                          {isCurrent ? "Você está aqui" : "Bairro atendido"}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* Rota ate a praia */}
-                <div className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-[var(--color-accent)]">
-                  <span className="h-px flex-1 bg-[var(--color-rule-2)]/60" />
-                  <span className="rounded-full border border-[var(--color-focus)]/50 bg-[var(--color-brand-cyan-soft)] px-3 py-1 text-[var(--color-accent)]">
-                    Av. Pres. Castelo Branco (Orla): {property.distanceLabel}
-                  </span>
-                  <span className="h-px flex-1 bg-[var(--color-rule-2)]/60" />
-                </div>
-              </div>
-
-              {/* Faixa de Areia e Mar */}
-              <div className="border-t border-[var(--color-rule)] bg-[var(--color-paper-3)] px-4 py-2 text-center text-xs font-medium text-[var(--color-ink-2)]">
-                Faixa de Areia, Calçadão e Ciclovia
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--color-brand-cyan-soft)] px-4 py-3 text-xs font-semibold text-[var(--color-ink)]">
+            {/* Mapa interativo real incorporado via Google Maps com coordenadas do anuncio */}
+            <div className="mt-6 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)]">
+              <iframe
+                src={`https://maps.google.com/maps?q=${property.lat},${property.lng}&z=16&output=embed&hl=pt-BR`}
+                title={`Mapa aproximado de ${property.title} em ${property.neighborhood}, Praia Grande`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-[360px] w-full border-0 md:h-[420px]"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-rule)] bg-[var(--color-brand-cyan-soft)] px-4 py-3 text-xs font-semibold text-[var(--color-ink)]">
                 <span className="inline-flex items-center gap-2">
                   <Waves className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
-                  Oceano Atlântico, Praia Grande (SP)
+                  {property.neighborhood}, Praia Grande (SP) · {property.distanceLabel}
                 </span>
                 <a
                   href={mapsLink}
@@ -635,7 +617,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                 <span className="text-sm text-[var(--color-ink-2)]"> / noite</span>
               </div>
               <span className="text-xs font-medium text-[var(--color-muted)] tabular-nums">
-                Estadia mín. {property.minNights} diárias
+                Estadia mín. {property.minNights} {property.minNights === 1 ? "diária" : "diárias"}
               </span>
             </div>
 
@@ -731,9 +713,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                 </div>
 
                 <p className="border-t border-[var(--color-rule)] pt-2 text-xs text-[var(--color-muted)]">
-                  {property.acceptsPets
-                    ? "Aceita até 2 pets de pequeno/médio porte."
-                    : "Condomínio não permite animais de estimação."}
+                  {property.houseRules.pets}
                 </p>
               </div>
             </div>
@@ -774,7 +754,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
               ) : (
                 <div className="rounded-[var(--radius-sm)] bg-[var(--color-paper)] p-3 text-xs leading-relaxed text-[var(--color-ink-2)]">
                   <p className="font-semibold text-[var(--color-ink)]">
-                    Exemplo para {property.minNights} diárias:
+                    Exemplo para {property.minNights} {property.minNights === 1 ? "diária" : "diárias"}:
                   </p>
                   <p className="mt-1 tabular-nums">
                     {formatBRL(property.nightlyRate * property.minNights)} +{" "}

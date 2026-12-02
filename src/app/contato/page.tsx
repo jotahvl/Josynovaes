@@ -19,8 +19,8 @@ const QUICK_TOPICS = [
     msg: "Olá Jôsy! Gostaria de receber os pacotes disponíveis para feriado / temporada de verão.",
   },
   {
-    label: "Casa com piscina e pet (Caiçara)",
-    msg: "Olá Jôsy! Tenho interesse na Casa Aconchego Caiçara com piscina e queria ver datas livres.",
+    label: "Apto pé na areia vista mar (Tupi)",
+    msg: "Olá Jôsy! Tenho interesse no Apto Pé na Areia, Vista Mar na Tupi e queria ver datas livres.",
   },
 ];
 
@@ -83,7 +83,7 @@ export default function ContatoPage() {
                 </li>
                 <li className="flex items-center gap-3">
                   <MapPin className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
-                  <span>Aviação, Tupi, Caiçara e Guilhermina, {SITE.city}</span>
+                  <span>Aviação e Tupi, {SITE.city}</span>
                 </li>
               </ul>
 

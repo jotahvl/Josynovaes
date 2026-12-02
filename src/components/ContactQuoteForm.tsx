@@ -138,7 +138,7 @@ export function ContactQuoteForm() {
               onChange={(e) => setGuests(e.target.value)}
               className="mt-2 h-11 w-full rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
             >
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
                 <option key={num} value={String(num)}>
                   {num} {num === 1 ? "pessoa" : "pessoas"}
                 </option>

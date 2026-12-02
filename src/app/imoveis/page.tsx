@@ -5,7 +5,7 @@ import { CatalogExplorer, type InitialCatalogFilters } from "@/components/Catalo
 export const metadata: Metadata = {
   title: "Imóveis para Temporada em Praia Grande",
   description:
-    "Explore apartamentos, casa com piscina e kitnets frente-mar na Aviação, Tupi, Caiçara e Guilhermina com reserva direta.",
+    "Explore apartamentos na Aviação e pé na areia na Tupi, além de suíte com vista mar e reserva direta com Jôsy Novaes.",
 };
 
 function readParam(val: string | string[] | undefined): string | undefined {

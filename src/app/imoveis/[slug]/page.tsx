@@ -57,7 +57,7 @@ export default async function PropertyDetailPage({
               href="/imoveis"
               className="text-sm font-semibold text-[var(--color-accent)] underline underline-offset-4 hover:text-[var(--color-accent-hover)]"
             >
-              Ver todos os 6 imóveis
+              Ver todos os imóveis
             </Link>
           </div>
 

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Jôsy Novaes Temporada",
   },
   description:
-    "Casas, apartamentos e kitnets para temporada em Praia Grande (Aviação, Tupi, Caiçara e Guilhermina). Reserva direta sem taxas de aplicativo.",
+    "Apartamentos e suíte com vista mar para temporada em Praia Grande (Aviação e Tupi). Reserva direta com Superhost sem taxas de aplicativo.",
   openGraph: {
     title: "Jôsy Novaes | Imóveis para Temporada em Praia Grande, SP",
     description:

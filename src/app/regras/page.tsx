@@ -14,12 +14,12 @@ const POLICY_CARDS = [
   {
     icon: Clock,
     title: "Check-in e Check-out",
-    text: "Entrada padrão a partir das 14h e saída até às 11h. Fora da alta temporada e feriados, combinamos horários flexíveis sempre que não houver reserva no mesmo dia.",
+    text: "Check-in padrão entre 17h e 18h (com self check-in com apoio do edifício na Tupi) e check-out entre 15h e 16h, conforme o anúncio. Confirme flexibilidade direto no WhatsApp.",
   },
   {
     icon: Calendar,
     title: "Reserva, Sinal e Cancelamento",
-    text: "Confirmamos sua data após sinal via PIX e contrato simples. Troca de datas gratuita com até 15 dias de antecedência (20 dias para a Casa no Caiçara).",
+    text: "Confirmamos sua data após sinal via PIX e contrato simples. Troca de datas e regras de cancelamento são combinadas de forma transparente antes do pagamento.",
   },
   {
     icon: ShieldCheck,
@@ -29,12 +29,12 @@ const POLICY_CARDS = [
   {
     icon: PawPrint,
     title: "Política para Pets e Silêncio",
-    text: "A Casa Aconchego Caiçara recebe pets de pequeno/médio porte sem taxa extra. Apartamentos seguem o regimento do prédio. Lei do silêncio: 22h às 8h.",
+    text: "Atualmente os condomínios não permitem animais de estimação de hóspedes. Lei do silêncio: 22h às 8h para boa convivência com os moradores.",
   },
   {
     icon: BedDouble,
     title: "Roupas de Cama e Banho",
-    text: "Todos os imóveis têm travesseiros com capa protetora. Por higiene, cada família leva seus lençóis, fronhas, cobertas leves e toalhas de banho e praia.",
+    text: "Nos apartamentos inteiros (Aviação e Tupi), cada hóspede leva suas próprias roupas de cama e banho. Na Suíte Vista Mar, lençóis e toalhas já estão inclusos.",
   },
   {
     icon: Zap,

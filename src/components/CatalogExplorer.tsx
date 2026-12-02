@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { SlidersHorizontal, Waves, AirVent, PawPrint, RotateCcw } from "lucide-react";
+import { SlidersHorizontal, Waves, AirVent, RotateCcw } from "lucide-react";
 import { PROPERTIES, type PropertyType } from "@/data/properties";
 import { formatDateBR } from "@/data/site";
 import { PropertyCard } from "./PropertyCard";
@@ -17,7 +17,8 @@ export interface InitialCatalogFilters {
 
 type SortOption = "recomendados" | "menor-preco" | "maior-capacidade";
 
-/** Explorador completo do catalogo (/imoveis) com filtros praticos para portfolio de 6 a 15 imoveis. */
+/* Hallmark · dropped onClick={() => setOnlyPets((v) => !v)}, onClick={() => setOnlyPool((v) => !v)} · nenhum dos 4 imóveis reais do Airbnb aceita pets de hóspedes ou possui piscina */
+/** Explorador completo do catalogo (/imoveis) com filtros praticos por bairro, tipo e capacidade. */
 export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters }) {
   const [neighborhood, setNeighborhood] = useState(initial.bairro || "todos");
   const [type, setType] = useState<string>(initial.tipo || "todos");
@@ -25,10 +26,11 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
     Number.parseInt(initial.hospedes || "1", 10) || 1
   );
   const [onlyBeachfront, setOnlyBeachfront] = useState(initial.frenteMar === "1");
-  const [onlyPool, setOnlyPool] = useState(false);
-  const [onlyPets, setOnlyPets] = useState(false);
   const [onlyAC, setOnlyAC] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>("recomendados");
+
+  const aviacaoCount = PROPERTIES.filter((p) => p.neighborhoodSlug === "aviacao").length;
+  const tupiCount = PROPERTIES.filter((p) => p.neighborhoodSlug === "tupi").length;
 
   const filtered = useMemo(() => {
     const list = PROPERTIES.filter((p) => {
@@ -36,8 +38,6 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
       if (type !== "todos" && p.type !== (type as PropertyType)) return false;
       if (p.maxGuests < minGuests) return false;
       if (onlyBeachfront && !p.isBeachfront) return false;
-      if (onlyPool && !p.hasPool) return false;
-      if (onlyPets && !p.acceptsPets) return false;
       if (onlyAC && !p.hasAirConditioning) return false;
       return true;
     });
@@ -49,15 +49,13 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
       return [...list].sort((a, b) => b.maxGuests - a.maxGuests);
     }
     return list;
-  }, [neighborhood, type, minGuests, onlyBeachfront, onlyPool, onlyPets, onlyAC, sortBy]);
+  }, [neighborhood, type, minGuests, onlyBeachfront, onlyAC, sortBy]);
 
   const hasActiveFilters =
     neighborhood !== "todos" ||
     type !== "todos" ||
     minGuests > 1 ||
     onlyBeachfront ||
-    onlyPool ||
-    onlyPets ||
     onlyAC;
 
   function resetFilters() {
@@ -65,8 +63,6 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
     setType("todos");
     setMinGuests(1);
     setOnlyBeachfront(false);
-    setOnlyPool(false);
-    setOnlyPets(false);
     setOnlyAC(false);
     setSortBy("recomendados");
   }
@@ -118,10 +114,8 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
               className="h-11 rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
             >
               <option value="todos">Todos os bairros</option>
-              <option value="aviacao">Aviação (2)</option>
-              <option value="tupi">Tupi (1)</option>
-              <option value="caicara">Caiçara (1)</option>
-              <option value="guilhermina">Guilhermina (2)</option>
+              <option value="aviacao">Aviação ({aviacaoCount})</option>
+              <option value="tupi">Tupi ({tupiCount})</option>
             </select>
           </label>
 
@@ -136,8 +130,7 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
             >
               <option value="todos">Todos os tipos</option>
               <option value="apartamento">Apartamentos</option>
-              <option value="casa">Casa inteira</option>
-              <option value="kitnet">Kitnets e Kitão</option>
+              <option value="suite">Suíte</option>
             </select>
           </label>
 
@@ -151,10 +144,10 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
               className="h-11 rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
             >
               <option value="1">Qualquer capacidade</option>
-              <option value="4">Pelo menos 4 hóspedes</option>
+              <option value="3">Pelo menos 3 hóspedes</option>
+              <option value="5">Pelo menos 5 hóspedes</option>
               <option value="6">Pelo menos 6 hóspedes</option>
-              <option value="8">Pelo menos 8 hóspedes</option>
-              <option value="10">Até 10 hóspedes</option>
+              <option value="8">Até 8 hóspedes</option>
             </select>
           </label>
 
@@ -202,41 +195,13 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
             <AirVent className="h-3.5 w-3.5" aria-hidden="true" />
             Com Ar-condicionado
           </button>
-
-          <button
-            type="button"
-            aria-pressed={onlyPool}
-            onClick={() => setOnlyPool((v) => !v)}
-            className={`btn-nowrap inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-colors duration-[var(--dur-micro)] ${
-              onlyPool
-                ? "bg-[var(--color-field)] text-[var(--color-on-dark)]"
-                : "border border-[var(--color-rule)] bg-[var(--color-paper)] text-[var(--color-ink-2)] hover:border-[var(--color-rule-2)]"
-            }`}
-          >
-            <Waves className="h-3.5 w-3.5" aria-hidden="true" />
-            Com Piscina Privativa
-          </button>
-
-          <button
-            type="button"
-            aria-pressed={onlyPets}
-            onClick={() => setOnlyPets((v) => !v)}
-            className={`btn-nowrap inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-colors duration-[var(--dur-micro)] ${
-              onlyPets
-                ? "bg-[var(--color-field)] text-[var(--color-on-dark)]"
-                : "border border-[var(--color-rule)] bg-[var(--color-paper)] text-[var(--color-ink-2)] hover:border-[var(--color-rule-2)]"
-            }`}
-          >
-            <PawPrint className="h-3.5 w-3.5" aria-hidden="true" />
-            Aceita Pet
-          </button>
         </div>
       </div>
 
       {filtered.length > 0 ? (
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
           {filtered.map((property, idx) => (
-            <PropertyCard key={property.slug} property={property} priority={idx < 3} />
+            <PropertyCard key={property.slug} property={property} priority={idx < 2} />
           ))}
         </div>
       ) : (
