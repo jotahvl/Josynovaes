@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, MessageCircle, X } from "lucide-react";
@@ -18,6 +18,19 @@ export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (typeof window !== "undefined" && !window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [pathname]);
+
+  function handleLogoClick() {
+    setMobileOpen(false);
+    if (pathname === "/" && typeof window !== "undefined") {
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    }
+  }
+
   const whatsappHref = buildWhatsAppUrl(
     "Olá Jôsy! Vi o site e gostaria de consultar disponibilidade de imóveis em Praia Grande."
   );
@@ -28,7 +41,7 @@ export function Header() {
         <Link
           href="/"
           className="flex flex-col leading-tight transition-opacity duration-[var(--dur-micro)] hover:opacity-85"
-          onClick={() => setMobileOpen(false)}
+          onClick={handleLogoClick}
         >
           <span className="font-display text-[22px] font-medium tracking-tight text-[var(--color-ink)] whitespace-nowrap">
             {SITE.brandName}
