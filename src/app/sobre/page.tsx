@@ -46,7 +46,7 @@ const MANAGEMENT_PILLARS = [
   {
     title: "Orientação honesta de escolha",
     description:
-      "Precisa ficar pé na areia com a família na Tupi, de espaço para 8 pessoas na Aviação ou de uma suíte prática para casal? A Jôsy (Superhost há 4 anos) indica a unidade certa.",
+      "Precisa ficar pé na areia com a família na Tupi ou de apartamento amplo para até 8 pessoas na Aviação? A Jôsy (Superhost há 4 anos) indica a unidade certa.",
   },
 ];
 
@@ -65,7 +65,7 @@ export default function SobrePage() {
               Hospitalidade direta para famílias no litoral
             </h1>
             <p className="mt-4 max-w-[54ch] text-[length:var(--text-lead)] leading-relaxed text-[var(--color-ink-2)]">
-              Apartamentos e suíte na Aviação e Tupi, sem taxas de aplicativo.
+              Apartamentos na Aviação e Tupi, sem taxas de aplicativo.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
