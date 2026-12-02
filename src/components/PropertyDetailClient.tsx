@@ -162,11 +162,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
 
   const quickSpecs = [
     `Até ${property.maxGuests} hóspedes`,
-    property.type === "suite"
-      ? "1 suíte privativa"
-      : property.bedrooms === 1
-        ? "1 quarto"
-        : `${property.bedrooms} quartos`,
+    property.bedrooms === 1 ? "1 quarto" : `${property.bedrooms} quartos`,
     `${property.beds} acomodações`,
     `${property.bathrooms} ${property.bathrooms === 1 ? "banheiro" : "banheiros"}`,
     `${property.parkingSpaces} ${property.parkingSpaces === 1 ? "vaga" : "vagas"}`,
@@ -256,9 +252,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
           <section className="flex flex-col justify-between gap-4 border-b border-[var(--color-rule)] pb-8 sm:flex-row sm:items-center">
             <div>
               <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
-                {property.type === "suite"
-                  ? "Suíte privativa em apartamento"
-                  : `${property.typeLabel} inteiro`}, anfitriã {SITE.brandName}
+                {`${property.typeLabel} inteiro`}, anfitriã {SITE.brandName}
               </h2>
               <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px] font-medium text-[var(--color-ink-2)]">
                 {quickSpecs.map((spec) => (

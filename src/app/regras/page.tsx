@@ -34,7 +34,7 @@ const POLICY_CARDS = [
   {
     icon: BedDouble,
     title: "Roupas de Cama e Banho",
-    text: "Nos apartamentos inteiros (Aviação e Tupi), cada hóspede leva suas próprias roupas de cama e banho. Na Suíte Vista Mar, lençóis e toalhas já estão inclusos.",
+    text: "Nos dois apartamentos (Aviação e Tupi), cada hóspede leva suas próprias roupas de cama, travesseiros pessoais e toalhas.",
   },
   {
     icon: Zap,

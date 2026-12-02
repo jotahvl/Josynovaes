@@ -5,7 +5,7 @@ import { CatalogExplorer, type InitialCatalogFilters } from "@/components/Catalo
 export const metadata: Metadata = {
   title: "Imóveis para Temporada em Praia Grande",
   description:
-    "Explore apartamentos na Aviação e pé na areia na Tupi, além de suíte com vista mar e reserva direta com Jôsy Novaes.",
+    "Explore apartamentos completos na Aviação e pé na areia na Tupi com reserva direta e sem taxas com Jôsy Novaes.",
 };
 
 function readParam(val: string | string[] | undefined): string | undefined {

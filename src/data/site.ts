@@ -47,7 +47,7 @@ export const NEIGHBORHOODS: NeighborhoodInfo[] = [
     description:
       "Bairro clássico de Praia Grande com calçadão largo, ciclovia, quiosques arborizados, padarias tradicionais e fácil acesso às avenidas principais.",
     idealFor: "Famílias e casais que gostam de caminhar na orla com tudo por perto.",
-    propertyCountLabel: "2 opções (1 apto e 1 suíte)",
+    propertyCountLabel: "1 apartamento (2 quartos)",
     image: "/images/bairros/aviacao.webp",
     imageAlt:
       "Faixa de areia larga na praia com coqueiros no calçadão, rede de vôlei, quiosques e famílias caminhando em Praia Grande",
@@ -117,12 +117,11 @@ export const HOME_TESTIMONIALS: HomeTestimonial[] = [
       "Apartamento muito aconchegante, idêntico às fotos. Tudo perto, pé na areia. Ar-condicionado traz conforto e fica muito bom na hora de dormir. A anfitriã respondia muito rápido.",
   },
   {
-    name: "Ana Paula",
+    name: "André",
     origin: "Avaliação 5,0 no Airbnb",
-    propertyTitle: "Suíte Privativa Vista Mar (Aviação)",
-    stayLabel: "Abril de 2026",
-    quote:
-      "A Jôsy foi uma anfitriã muito educada e prestativa. O quarto é bem privativo, limpo e cheiroso, e a vista da sacada é excepcional, meu café da manhã foi olhando o mar.",
+    propertyTitle: "Apartamento Aviação para Famílias (2 Quartos)",
+    stayLabel: "Dezembro de 2025",
+    quote: "Tudo ótimo, voltaremos mais vezes!",
   },
   {
     name: "Marcela",
@@ -153,7 +152,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Preciso levar roupa de cama, toalhas e travesseiros?",
     answer:
-      "Nos apartamentos inteiros (Tupi e Aviação), cada família deve levar suas próprias roupas de cama e toalhas pessoais por questão de higiene. Apenas na Suíte Privativa com Sacada Vista Mar o enxoval completo (lençóis e toalhas) já está incluso sem taxa extra.",
+      "Sim. Nos dois apartamentos completos (Tupi e Aviação), cada família deve levar suas próprias roupas de cama, travesseiros pessoais e toalhas por questão de higiene.",
   },
   {
     question: "Como funciona a autorização na portaria dos condomínios?",
@@ -163,11 +162,11 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Aceitam animais de estimação (pets)?",
     answer:
-      "Atualmente nossas unidades em Praia Grande não aceitam animais de estimação de hóspedes por norma dos condomínios. Vale também observar que, especificamente na Suíte Privativa (quarto dentro do apartamento residencial), a Jôsy possui dois cães pequenos.",
+      "Atualmente nossas unidades em Praia Grande não aceitam animais de estimação de hóspedes por norma dos condomínios.",
   },
   {
     question: "Qual a distância real até a faixa de areia?",
     answer:
-      "Todas as 3 acomodações ficam muito próximas da praia: desde o apartamento literalmente pé na areia na Tupi (em frente ao calçadão) até os imóveis na Aviação, entre 120 m e 150 m do mar (1 a 2 minutos a pé).",
+      "Os dois apartamentos ficam a poucos passos do mar: pé na areia na Vila Tupi (em frente ao calçadão) e a 1 quadra da praia na Aviação (~120 m, cerca de 2 minutos a pé).",
   },
 ];
