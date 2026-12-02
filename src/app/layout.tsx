@@ -26,12 +26,13 @@ export const metadata: Metadata = {
     template: "%s | Jôsy Novaes",
   },
   description:
-    "Aluguel de temporada direto com Superhost em Praia Grande (Tupi e Aviação). Apartamentos completos pé na areia e a 1 quadra do mar, sem taxas de aplicativo.",
+    "Aluguel de temporada na região de Praia Grande e litoral de São Paulo. Apartamentos completos perto do mar, com reserva direta e sem taxas de aplicativo.",
   keywords: [
     "aluguel de temporada Praia Grande",
     "apartamento Praia Grande",
-    "apartamento pé na areia Tupi",
-    "apartamento Aviação Praia Grande",
+    "aluguel de temporada litoral de São Paulo",
+    "apartamento para temporada litoral paulista",
+    "temporada região de Praia Grande",
     "reserva direta Praia Grande",
     "Jôsy Novaes",
   ],
@@ -57,17 +58,17 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "Jôsy Novaes | Apartamentos para Temporada em Praia Grande",
+    title: "Jôsy Novaes | Temporada em Praia Grande e Litoral de SP",
     description:
-      "Apartamentos na Tupi (pé na areia) e Aviação (2 quartos). Reserva direta sem taxas.",
+      "Apartamentos completos em Praia Grande e litoral de São Paulo. Reserva direta sem taxas.",
     url: "/",
     siteName: "Jôsy Novaes Temporada",
     locale: "pt_BR",
     type: "website",
     images: [
       {
-        url: "/images/og-share.jpg?v=2",
-        secureUrl: `${SITE_URL}/images/og-share.jpg?v=2`,
+        url: "/images/og-share.jpg?v=3",
+        secureUrl: `${SITE_URL}/images/og-share.jpg?v=3`,
         width: 1200,
         height: 630,
         type: "image/jpeg",
@@ -77,10 +78,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jôsy Novaes | Apartamentos para Temporada em Praia Grande",
+    title: "Jôsy Novaes | Temporada em Praia Grande e Litoral de SP",
     description:
-      "Apartamentos na Tupi (pé na areia) e Aviação (2 quartos). Reserva direta sem taxas.",
-    images: ["/images/og-share.jpg?v=2"],
+      "Apartamentos completos em Praia Grande e litoral de São Paulo. Reserva direta sem taxas.",
+    images: ["/images/og-share.jpg?v=3"],
   },
 };
 

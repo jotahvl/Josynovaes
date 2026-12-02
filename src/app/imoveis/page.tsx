@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import { CatalogExplorer, type InitialCatalogFilters } from "@/components/CatalogExplorer";
 
 export const metadata: Metadata = {
-  title: "Imóveis para Temporada em Praia Grande",
+  title: "Imóveis para Temporada em Praia Grande e Litoral de SP",
   description:
-    "Explore apartamentos completos na Aviação e pé na areia na Tupi com reserva direta e sem taxas com Jôsy Novaes.",
+    "Explore apartamentos completos para temporada na região de Praia Grande e litoral de São Paulo com reserva direta e sem taxas.",
 };
 
 function readParam(val: string | string[] | undefined): string | undefined {
