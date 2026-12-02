@@ -23,10 +23,38 @@ export async function generateMetadata({
   return {
     title: `${property.title}, ${property.neighborhood}, Praia Grande`,
     description: property.summary,
+    alternates: {
+      canonical: `/imoveis/${property.slug}`,
+    },
     openGraph: {
+      type: "website",
+      locale: "pt_BR",
+      siteName: "Jôsy Novaes Temporada",
+      url: `/imoveis/${property.slug}`,
       title: `${property.title} | Jôsy Novaes`,
       description: property.shortSubtitle,
-      images: [{ url: property.gallery[0].src, alt: property.gallery[0].alt }],
+      images: [
+        {
+          url: `/images/imoveis/${property.slug}/og.jpg`,
+          width: 1200,
+          height: 630,
+          type: "image/jpeg",
+          alt: property.gallery[0].alt,
+        },
+        {
+          url: "/images/og-share.jpg",
+          width: 1200,
+          height: 630,
+          type: "image/jpeg",
+          alt: "Orla e calçadão da Praia Grande com coqueiros e quiosques à beira-mar",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${property.title} | Jôsy Novaes`,
+      description: property.shortSubtitle,
+      images: [`/images/imoveis/${property.slug}/og.jpg`],
     },
   };
 }

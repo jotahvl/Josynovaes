@@ -18,32 +18,59 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://josynovaes.vercel.app");
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000"
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Jôsy Novaes | Imóveis para Temporada em Praia Grande, SP",
-    template: "%s | Jôsy Novaes Temporada",
+    default: "Jôsy Novaes | Apartamentos para Temporada em Praia Grande, SP",
+    template: "%s | Jôsy Novaes",
   },
   description:
-    "Apartamentos completos para temporada em Praia Grande (Aviação e Tupi). Reserva direta com Superhost sem taxas de aplicativo.",
+    "Aluguel de temporada direto com Superhost em Praia Grande (Tupi e Aviação). Apartamentos completos pé na areia e a 1 quadra do mar, sem taxas de aplicativo.",
+  keywords: [
+    "aluguel de temporada Praia Grande",
+    "apartamento Praia Grande",
+    "apartamento pé na areia Tupi",
+    "apartamento Aviação Praia Grande",
+    "reserva direta Praia Grande",
+    "Jôsy Novaes",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "Jôsy Novaes | Imóveis para Temporada em Praia Grande, SP",
+    title: "Jôsy Novaes | Apartamentos para Temporada em Praia Grande",
     description:
-      "Portfólio selecionado para famílias e grupos a poucos metros da praia, com atendimento direto via WhatsApp.",
+      "Apartamentos completos na Tupi (pé na areia) e na Aviação (2 quartos), com calendário atualizado e reserva direta sem taxas.",
+    url: "/",
+    siteName: "Jôsy Novaes Temporada",
     locale: "pt_BR",
     type: "website",
     images: [
       {
-        url: "/images/demo/hero-balcony.webp",
+        url: "/images/og-share.jpg",
         width: 1200,
         height: 630,
-        alt: "Varanda luminosa de frente para o mar na Praia Grande",
+        type: "image/jpeg",
+        alt: "Orla e calçadão da Praia Grande com coqueiros e quiosques à beira-mar",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Jôsy Novaes | Apartamentos para Temporada em Praia Grande",
+    description:
+      "Apartamentos completos na Tupi e Aviação com calendário atualizado e reserva direta sem taxas.",
+    images: ["/images/og-share.jpg"],
   },
 };
 

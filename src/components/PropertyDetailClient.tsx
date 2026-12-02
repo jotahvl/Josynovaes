@@ -129,8 +129,25 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
 
   async function handleShare() {
     const url = typeof window !== "undefined" ? window.location.href : "";
+    if (!url) return;
+
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: `${property.title} | Jôsy Novaes`,
+          text: property.shortSubtitle,
+          url,
+        });
+        return;
+      } catch (err) {
+        if (err instanceof Error && err.name === "AbortError") {
+          return;
+        }
+      }
+    }
+
     try {
-      if (navigator.clipboard && url) {
+      if (navigator.clipboard) {
         await navigator.clipboard.writeText(url);
       }
       setCopied(true);
