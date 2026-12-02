@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { hasBlockedConflict } from "@/lib/availability";
 
 interface DateRangeCalendarProps {
   checkIn: string;
   checkOut: string;
   minNights: number;
+  blockedNights?: string[];
+  synced?: boolean;
+  loadingAvailability?: boolean;
   onChangeRange: (nextCheckIn: string, nextCheckOut: string) => void;
 }
 
@@ -43,11 +47,15 @@ export function DateRangeCalendar({
   checkIn,
   checkOut,
   minNights,
+  blockedNights,
+  synced = false,
+  loadingAvailability = false,
   onChangeRange,
 }: DateRangeCalendarProps) {
   const [viewYear, setViewYear] = useState(2026);
   const [viewMonth, setViewMonth] = useState(11);
   const [todayIso, setTodayIso] = useState("2026-12-01");
+  const blockedSet = useMemo(() => new Set(blockedNights ?? []), [blockedNights]);
 
   useEffect(() => {
     const now = new Date();
@@ -60,14 +68,22 @@ export function DateRangeCalendar({
   function handleDayClick(iso: string) {
     if (todayIso && iso < todayIso) return;
     if (!checkIn || (checkIn && checkOut)) {
+      if (blockedSet.has(iso)) return;
       onChangeRange(iso, "");
       return;
     }
     if (iso <= checkIn) {
+      if (blockedSet.has(iso)) return;
       onChangeRange(iso, "");
       return;
     }
-    onChangeRange(checkIn, iso);
+    if (!hasBlockedConflict(checkIn, iso, blockedSet)) {
+      onChangeRange(checkIn, iso);
+      return;
+    }
+    if (!blockedSet.has(iso)) {
+      onChangeRange(iso, "");
+    }
   }
 
   const firstMonth = { year: viewYear, monthIndex: viewMonth };
@@ -90,7 +106,7 @@ export function DateRangeCalendar({
         </button>
 
         <p className="text-xs font-medium text-[var(--color-muted)]">
-          Estadia mínima padrão: {minNights} diárias
+          Estadia mínima padrão: {minNights} {minNights === 1 ? "diária" : "diárias"}
         </p>
 
         <button
@@ -135,6 +151,11 @@ export function DateRangeCalendar({
                   if (!day) return <span key={`empty-${cellIdx}`} className="h-10" />;
                   const iso = toIso(year, monthIndex, day);
                   const isPast = todayIso ? iso < todayIso : false;
+                  const isBlockedNight = blockedSet.has(iso);
+                  const canUseAsCheckout = Boolean(
+                    checkIn && !checkOut && iso > checkIn && !hasBlockedConflict(checkIn, iso, blockedSet)
+                  );
+                  const isDisabled = isPast || (isBlockedNight && !canUseAsCheckout);
                   const isStart = iso === checkIn;
                   const isEnd = iso === checkOut;
                   const isInRange = Boolean(checkIn && checkOut && iso > checkIn && iso < checkOut);
@@ -143,6 +164,9 @@ export function DateRangeCalendar({
                     "h-10 w-full rounded-[var(--radius-sm)] text-sm font-medium tabular-nums transition-colors duration-[var(--dur-micro)] ";
                   if (isPast) {
                     cellClass += "cursor-not-allowed text-[var(--color-muted)]/40 line-through";
+                  } else if (isDisabled) {
+                    cellClass +=
+                      "cursor-not-allowed bg-[var(--color-paper-3)]/70 text-[var(--color-muted)]/50 line-through";
                   } else if (isStart || isEnd) {
                     cellClass += "cursor-pointer bg-[var(--color-accent)] font-semibold text-[var(--color-accent-ink)]";
                   } else if (isInRange) {
@@ -156,9 +180,11 @@ export function DateRangeCalendar({
                     <button
                       key={iso}
                       type="button"
-                      disabled={isPast}
+                      disabled={isDisabled}
                       onClick={() => handleDayClick(iso)}
-                      aria-label={`${day} de ${MONTH_NAMES[monthIndex]} de ${year}`}
+                      aria-label={`${day} de ${MONTH_NAMES[monthIndex]} de ${year}${
+                        isDisabled && !isPast ? " (indisponível)" : ""
+                      }`}
                       aria-pressed={isStart || isEnd || isInRange}
                       className={cellClass}
                     >
@@ -172,22 +198,50 @@ export function DateRangeCalendar({
         })}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-rule)] pt-3 text-xs text-[var(--color-ink-2)]">
-        <span>
-          {checkIn && checkOut
-            ? "Datas aplicadas na simulação ao lado."
-            : checkIn
-            ? "Agora clique na data de check-out."
-            : "Selecione check-in e check-out para simular o valor total."}
-        </span>
-        {(checkIn || checkOut) && (
-          <button
-            type="button"
-            onClick={() => onChangeRange("", "")}
-            className="cursor-pointer font-semibold text-[var(--color-accent)] underline underline-offset-2"
-          >
-            Limpar datas
-          </button>
+      <div className="mt-4 space-y-2 border-t border-[var(--color-rule)] pt-3 text-xs text-[var(--color-ink-2)]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span>
+            {checkIn && checkOut
+              ? "Datas aplicadas na simulação ao lado."
+              : checkIn
+              ? "Agora clique na data de check-out."
+              : "Selecione check-in e check-out para simular o valor total."}
+          </span>
+          {(checkIn || checkOut) && (
+            <button
+              type="button"
+              onClick={() => onChangeRange("", "")}
+              className="cursor-pointer font-semibold text-[var(--color-accent)] underline underline-offset-2"
+            >
+              Limpar datas
+            </button>
+          )}
+        </div>
+
+        {(loadingAvailability || synced) && (
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[var(--color-muted)]">
+            <span>
+              {loadingAvailability
+                ? "Atualizando disponibilidade..."
+                : "Sincronizado com o Airbnb · datas riscadas estão ocupadas."}
+            </span>
+            {synced && !loadingAvailability && (
+              <div className="flex items-center gap-3">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-sm border border-[var(--color-rule-2)] bg-[var(--color-paper-2)]" />
+                  Livre
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[var(--color-paper-3)]" />
+                  Ocupado
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[var(--color-accent)]" />
+                  Selecionado
+                </span>
+              </div>
+            )}
+          </div>
         )}
       </div>
     </div>

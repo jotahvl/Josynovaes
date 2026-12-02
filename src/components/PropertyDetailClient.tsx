@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import type { Property } from "@/data/properties";
 import { SITE, buildWhatsAppUrl, formatBRL, formatDateBR } from "@/data/site";
+import { hasBlockedConflict } from "@/lib/availability";
 import { AmenityIcon } from "./AmenityIcon";
 import { AmenitiesModal } from "./AmenitiesModal";
 import { DateRangeCalendar } from "./DateRangeCalendar";
@@ -53,6 +54,9 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
   const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);
   const [expandedDesc, setExpandedDesc] = useState(false);
+  const [blockedNights, setBlockedNights] = useState<string[]>([]);
+  const [synced, setSynced] = useState(false);
+  const [loadingAvailability, setLoadingAvailability] = useState(true);
 
   const storageKey = `josy-saved-${property.slug}`;
 
@@ -64,8 +68,37 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
     }
   }, [storageKey]);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoadingAvailability(true);
+    fetch(`/api/availability/${property.slug}`, { signal: controller.signal })
+      .then(async (res) => {
+        if (!res.ok) return null;
+        return (await res.json()) as { blockedNights?: string[]; synced?: boolean };
+      })
+      .then((data) => {
+        if (!data || controller.signal.aborted) return;
+        setBlockedNights(Array.isArray(data.blockedNights) ? data.blockedNights : []);
+        setSynced(Boolean(data.synced));
+      })
+      .catch(() => {
+        // Ignore network/abort errors; keep manual inquiry available
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoadingAvailability(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [property.slug]);
+
   const totalGuests = adults + children;
   const nights = useMemo(() => countNights(checkIn, checkOut), [checkIn, checkOut]);
+  const blockedSet = useMemo(() => new Set(blockedNights), [blockedNights]);
+  const hasDateConflict = Boolean(
+    checkIn && checkOut && nights > 0 && hasBlockedConflict(checkIn, checkOut, blockedSet)
+  );
   const belowMinNights = nights > 0 && nights < property.minNights;
   const staySubtotal = nights * property.nightlyRate;
   const estimatedTotal = nights > 0 ? staySubtotal + property.cleaningFee : 0;
@@ -359,6 +392,9 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
               checkIn={checkIn}
               checkOut={checkOut}
               minNights={property.minNights}
+              blockedNights={blockedNights}
+              synced={synced}
+              loadingAvailability={loadingAvailability}
               onChangeRange={(nextIn, nextOut) => {
                 setCheckIn(nextIn);
                 setCheckOut(nextOut);
@@ -717,6 +753,12 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                 </p>
               </div>
             </div>
+
+            {hasDateConflict && (
+              <p className="mt-3 rounded-[var(--radius-sm)] bg-[var(--color-brand-sun-soft)] px-3 py-2 text-xs font-medium text-[var(--color-warning)]">
+                Este período inclui datas já reservadas no Airbnb. Escolha outras datas no calendário.
+              </p>
+            )}
 
             {belowMinNights && (
               <p className="mt-3 rounded-[var(--radius-sm)] bg-[var(--color-brand-sun-soft)] px-3 py-2 text-xs font-medium text-[var(--color-warning)]">
