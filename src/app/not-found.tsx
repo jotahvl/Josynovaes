@@ -7,7 +7,7 @@ export default function NotFound() {
         Página não encontrada
       </h1>
       <p className="mt-3 text-base text-[var(--color-ink-2)]">
-        O endereço pode ter mudado. Veja os 3 apartamentos disponíveis.
+        O endereço pode ter mudado. Veja os 3 imóveis disponíveis.
       </p>
       <Link
         href="/imoveis"

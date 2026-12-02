@@ -21,7 +21,7 @@ export function Footer() {
             </p>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[var(--color-on-dark-muted)]">
-            Apartamentos completos selecionados para famílias e grupos na Aviação e
+            Apartamentos e suíte vista mar selecionados para famílias e grupos na Aviação e
             na Tupi, com reserva direta sem taxas de plataforma.
           </p>
         </div>

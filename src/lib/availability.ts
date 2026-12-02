@@ -1,7 +1,7 @@
 export const ICAL_ENV_BY_SLUG: Record<string, string> = {
   "apto-tupi-pe-na-areia": "AIRBNB_ICAL_APTO_TUPI_PE_NA_AREIA",
   "apto-aviacao-familia": "AIRBNB_ICAL_APTO_AVIACAO_FAMILIA",
-  "apto-aviacao-aconchegante": "AIRBNB_ICAL_APTO_AVIACAO_ACONCHEGANTE",
+  "suite-aviacao-vista-mar": "AIRBNB_ICAL_SUITE_AVIACAO_VISTA_MAR",
 };
 
 export interface BlockedRange {

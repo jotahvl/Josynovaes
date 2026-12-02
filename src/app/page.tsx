@@ -36,7 +36,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-3 max-w-[52ch] text-[length:var(--text-lead)] leading-relaxed text-[var(--color-on-dark-muted)]">
-              Apartamentos completos na Aviação e Tupi, com reserva direta.
+              Apartamentos e suíte na Aviação e Tupi, com reserva direta.
             </p>
           </div>
 
@@ -205,7 +205,7 @@ export default function HomePage() {
                 Quer indicação rápida para sua data e grupo?
               </h3>
               <p className="mt-3 max-w-[54ch] text-base leading-relaxed text-[var(--color-ink-2)]">
-                Mande as datas e quantas pessoas vão viajar que indicamos o apartamento que melhor encaixa no seu roteiro.
+                Mande as datas e quantas pessoas vão viajar que indicamos o apartamento ou a suíte que melhor encaixa no seu roteiro.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-4">

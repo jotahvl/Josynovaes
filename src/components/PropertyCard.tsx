@@ -63,7 +63,11 @@ export function PropertyCard({ property, priority = false }: PropertyCardProps) 
           </span>
           <span className="inline-flex items-center gap-2">
             <BedDouble className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
-            {property.bedrooms === 1 ? "1 quarto" : `${property.bedrooms} quartos`}
+            {property.type === "suite"
+              ? "1 suíte privativa"
+              : property.bedrooms === 1
+                ? "1 quarto"
+                : `${property.bedrooms} quartos`}
           </span>
           <span className="inline-flex items-center gap-2">
             <Bath className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />

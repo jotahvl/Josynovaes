@@ -17,7 +17,7 @@ export interface InitialCatalogFilters {
 
 type SortOption = "recomendados" | "menor-preco" | "maior-capacidade";
 
-/* Hallmark · dropped onClick={() => setOnlyPets((v) => !v)}, onClick={() => setOnlyPool((v) => !v)} · nenhum dos 3 apartamentos reais do Airbnb aceita pets de hóspedes ou possui piscina */
+/* Hallmark · dropped onClick={() => setOnlyPets((v) => !v)}, onClick={() => setOnlyPool((v) => !v)} · nenhum dos 3 imóveis reais do Airbnb aceita pets de hóspedes ou possui piscina */
 /** Explorador completo do catalogo (/imoveis) com filtros praticos por bairro, tipo e capacidade. */
 export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters }) {
   const [neighborhood, setNeighborhood] = useState(initial.bairro || "todos");
@@ -129,7 +129,8 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
               className="h-11 rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-sm font-medium text-[var(--color-ink)]"
             >
               <option value="todos">Todos os tipos</option>
-              <option value="apartamento">Apartamentos inteiros</option>
+              <option value="apartamento">Apartamentos</option>
+              <option value="suite">Suíte</option>
             </select>
           </label>
 
