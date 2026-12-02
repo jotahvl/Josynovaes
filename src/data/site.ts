@@ -47,7 +47,7 @@ export const NEIGHBORHOODS: NeighborhoodInfo[] = [
     description:
       "Bairro clássico de Praia Grande com calçadão largo, ciclovia, quiosques arborizados, padarias tradicionais e fácil acesso às avenidas principais.",
     idealFor: "Famílias e casais que gostam de caminhar na orla com tudo por perto.",
-    propertyCountLabel: "1 apartamento (2 quartos)",
+    propertyCountLabel: "1 apartamento · 2 quartos",
     image: "/images/bairros/aviacao.webp",
     imageAlt:
       "Faixa de areia larga na praia com coqueiros no calçadão, rede de vôlei, quiosques e famílias caminhando em Praia Grande",
@@ -59,7 +59,7 @@ export const NEIGHBORHOODS: NeighborhoodInfo[] = [
     description:
       "Faixa de areia ampla e agradável, mercados próximos e ruas bem iluminadas para sair com as crianças no fim da tarde.",
     idealFor: "Famílias em busca de apartamento frente-mar perto de supermercados e restaurantes.",
-    propertyCountLabel: "1 apartamento pé na areia",
+    propertyCountLabel: "1 apartamento · pé na areia",
     image: "/images/bairros/tupi.webp",
     imageAlt:
       "Vista aérea de fim de tarde sobre o calçadão com coqueiros, faixa de areia ampla e prédios residenciais da orla",
@@ -111,7 +111,7 @@ export const HOME_TESTIMONIALS: HomeTestimonial[] = [
   {
     name: "Adriano",
     origin: "Avaliação 5,0 no Airbnb",
-    propertyTitle: "Apto Pé na Areia, Vista Mar (Tupi)",
+    propertyTitle: "Apartamento Pé na Areia na Tupi",
     stayLabel: "Novembro de 2026",
     quote:
       "Apartamento muito aconchegante, idêntico às fotos. Tudo perto, pé na areia. Ar-condicionado traz conforto e fica muito bom na hora de dormir. A anfitriã respondia muito rápido.",
@@ -119,14 +119,14 @@ export const HOME_TESTIMONIALS: HomeTestimonial[] = [
   {
     name: "André",
     origin: "Avaliação 5,0 no Airbnb",
-    propertyTitle: "Apartamento Aviação para Famílias (2 Quartos)",
+    propertyTitle: "Apartamento 2 Quartos na Aviação",
     stayLabel: "Dezembro de 2025",
     quote: "Tudo ótimo, voltaremos mais vezes!",
   },
   {
     name: "Marcela",
     origin: "Avaliação 5,0 no Airbnb",
-    propertyTitle: "Apto Pé na Areia, Vista Mar (Tupi)",
+    propertyTitle: "Apartamento Pé na Areia na Tupi",
     stayLabel: "Novembro de 2026",
     quote:
       "Gostamos muito do espaço aconchegante e confortável da Jôsy. Tudo bastante prático e a localização é excelente. Desejamos voltar.",

@@ -145,9 +145,9 @@ export const PROPERTIES: Property[] = [
   {
     slug: "apto-tupi-pe-na-areia",
     airbnbUrl: "https://www.airbnb.com.br/rooms/700112783294620806",
-    title: "Apto Pé na Areia, Vista Mar (Tupi)",
+    title: "Apartamento Pé na Areia na Tupi",
     shortSubtitle:
-      "Literalmente pé na areia na Tupi: vista mar, ar-condicionado e proteção nas janelas para até 5 hóspedes",
+      "Apartamento pé na areia com vista mar, ar-condicionado e rede de proteção para até 5 hóspedes.",
     type: "apartamento",
     typeLabel: "Apartamento",
     neighborhood: "Tupi",
@@ -395,9 +395,9 @@ export const PROPERTIES: Property[] = [
   {
     slug: "apto-aviacao-familia",
     airbnbUrl: "https://www.airbnb.com.br/rooms/1495229517338094761",
-    title: "Apartamento Aviação para Famílias (2 Quartos)",
+    title: "Apartamento 2 Quartos na Aviação",
     shortSubtitle:
-      "Apto espaçoso de 2 quartos e 2 banheiros a 1 quadra da Praia da Aviação, para até 8 pessoas",
+      "Apartamento amplo com 2 quartos, 2 banheiros, sacada com churrasqueira e ar-condicionado para até 8 hóspedes.",
     type: "apartamento",
     typeLabel: "Apartamento",
     neighborhood: "Aviação",
@@ -433,8 +433,8 @@ export const PROPERTIES: Property[] = [
     summary:
       "Apartamento espaçoso de 2 quartos e 2 banheiros a apenas uma quadra da praia na Aviação, com sacada gourmet, churrasqueira, ar-condicionado, cozinha completa e estacionamento gratuito.",
     descriptionParagraphs: [
-      "Apto espaçoso, uma quadra da praia, próximo de tudo, perfeito para família e amigos que querem ficar juntos com conforto sem aperto.",
-      "São dois dormitórios bem distribuídos — um com cama de casal e o outro com cama queen — além de colchões extras de apoio nos quartos e na sala para acomodar grupos de até 8 pessoas, contando ainda com dois banheiros.",
+      "Apartamento espaçoso, a uma quadra da praia e perto de tudo, perfeito para famílias e amigos que querem ficar juntos com conforto.",
+      "São dois dormitórios bem distribuídos (um com cama de casal e o outro com cama queen), além de colchões extras de apoio nos quartos e na sala para acomodar grupos de até 8 pessoas, contando ainda com dois banheiros.",
       "A cozinha planejada é completa com geladeira duplex, freezer, fogão, forno, micro-ondas, liquidificador, panela elétrica de arroz e bancada equipada, além de máquina de lavar roupas e churrasqueira na sacada.",
     ],
     highlights: [
