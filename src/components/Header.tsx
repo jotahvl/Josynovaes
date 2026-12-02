@@ -40,15 +40,16 @@ export function Header() {
       <div className="mx-auto flex h-full max-w-[var(--container)] items-center justify-between gap-4 px-4 md:px-8 lg:px-12">
         <Link
           href="/"
-          className="flex flex-col leading-tight transition-opacity duration-[var(--dur-micro)] hover:opacity-85"
+          className="flex shrink-0 items-center transition-opacity duration-[var(--dur-micro)] hover:opacity-85"
           onClick={handleLogoClick}
         >
-          <span className="font-display text-[22px] font-medium tracking-tight text-[var(--color-ink)] whitespace-nowrap">
-            {SITE.brandName}
-          </span>
-          <span className="text-xs font-normal text-[var(--color-muted)] whitespace-nowrap">
-            Praia Grande, SP
-          </span>
+          <img
+            src="/images/logo-josy-novaes.svg"
+            alt="Jôsy Novaes Temporada Praia Grande"
+            width={196}
+            height={44}
+            className="h-9 w-auto shrink-0 sm:h-10 md:h-11"
+          />
         </Link>
 
         <div className="flex items-center gap-6 lg:gap-8">
