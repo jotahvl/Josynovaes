@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -17,12 +18,6 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   display: "swap",
 });
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://josynovaes.vercel.app");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -64,14 +59,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Jôsy Novaes | Apartamentos para Temporada em Praia Grande",
     description:
-      "Apartamentos completos na Tupi (pé na areia) e na Aviação (2 quartos), com calendário atualizado e reserva direta sem taxas.",
+      "Apartamentos na Tupi (pé na areia) e Aviação (2 quartos). Reserva direta sem taxas.",
     url: "/",
     siteName: "Jôsy Novaes Temporada",
     locale: "pt_BR",
     type: "website",
     images: [
       {
-        url: "/images/og-share.jpg",
+        url: "/images/og-share.jpg?v=2",
+        secureUrl: `${SITE_URL}/images/og-share.jpg?v=2`,
         width: 1200,
         height: 630,
         type: "image/jpeg",
@@ -83,8 +79,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Jôsy Novaes | Apartamentos para Temporada em Praia Grande",
     description:
-      "Apartamentos completos na Tupi e Aviação com calendário atualizado e reserva direta sem taxas.",
-    images: ["/images/og-share.jpg"],
+      "Apartamentos na Tupi (pé na areia) e Aviação (2 quartos). Reserva direta sem taxas.",
+    images: ["/images/og-share.jpg?v=2"],
   },
 };
 

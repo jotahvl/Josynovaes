@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PropertyCard } from "@/components/PropertyCard";
 import { PropertyDetailClient } from "@/components/PropertyDetailClient";
 import { PROPERTIES, getPropertyBySlug, getRelatedProperties } from "@/data/properties";
+import { SITE_URL } from "@/lib/site";
 
 export async function generateStaticParams() {
   return PROPERTIES.map((p) => ({ slug: p.slug }));
@@ -35,18 +36,12 @@ export async function generateMetadata({
       description: property.shortSubtitle,
       images: [
         {
-          url: `/images/imoveis/${property.slug}/og.jpg`,
+          url: `/images/imoveis/${property.slug}/og.jpg?v=2`,
+          secureUrl: `${SITE_URL}/images/imoveis/${property.slug}/og.jpg?v=2`,
           width: 1200,
           height: 630,
           type: "image/jpeg",
           alt: property.gallery[0].alt,
-        },
-        {
-          url: "/images/og-share.jpg",
-          width: 1200,
-          height: 630,
-          type: "image/jpeg",
-          alt: "Orla e calçadão da Praia Grande com coqueiros e quiosques à beira-mar",
         },
       ],
     },
@@ -54,7 +49,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${property.title} | Jôsy Novaes`,
       description: property.shortSubtitle,
-      images: [`/images/imoveis/${property.slug}/og.jpg`],
+      images: [`/images/imoveis/${property.slug}/og.jpg?v=2`],
     },
   };
 }
