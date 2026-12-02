@@ -11,6 +11,7 @@ export interface BlockedRange {
 export interface PropertyAvailability {
   slug: string;
   synced: boolean;
+  reason?: string;
   blockedRanges: BlockedRange[];
   blockedNights: string[];
   updatedAt: string | null;
@@ -143,42 +144,56 @@ export async function fetchPropertyAvailability(slug: string): Promise<PropertyA
   const rawEnv = envKey ? process.env[envKey] : undefined;
   const urls = (rawEnv ?? "")
     .split(",")
-    .map((u) => u.trim())
+    .map((u) => u.trim().replace(/^["']|["']$/g, ""))
     .filter(Boolean);
 
   if (urls.length === 0) {
     return {
       slug,
       synced: false,
+      reason: "env_missing",
       blockedRanges: [],
       blockedNights: [],
       updatedAt: null,
     };
   }
 
-  const results = await Promise.all(
-    urls.map(async (url) => {
+  type FeedAttempt = { ok: true; ranges: BlockedRange[] } | { ok: false; reason: string };
+
+  const results: FeedAttempt[] = await Promise.all(
+    urls.map(async (url): Promise<FeedAttempt> => {
       try {
         const res = await fetch(url, {
           next: { revalidate: 900 },
           signal: AbortSignal.timeout(8000),
-          headers: { "User-Agent": "JosyNovaesSite/1.0" },
+          headers: {
+            Accept: "text/calendar, text/plain, */*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+            "User-Agent": "Mozilla/5.0 (compatible; CalendarSync/1.0)",
+          },
         });
-        if (!res.ok) return null;
+        if (!res.ok) return { ok: false, reason: `http_${res.status}` };
         const text = await res.text();
-        if (!text.includes("BEGIN:VCALENDAR")) return null;
-        return parseIcsBlockedRanges(text);
+        if (!text.includes("BEGIN:VCALENDAR")) return { ok: false, reason: "invalid_ics" };
+        return { ok: true, ranges: parseIcsBlockedRanges(text) };
       } catch {
-        return null;
+        return { ok: false, reason: "network_error" };
       }
     })
   );
 
-  const successfulFeeds = results.filter((item): item is BlockedRange[] => item !== null);
+  const successfulFeeds = results
+    .filter((item): item is { ok: true; ranges: BlockedRange[] } => item.ok)
+    .map((item) => item.ranges);
+
   if (successfulFeeds.length === 0) {
+    const firstFailure = results.find(
+      (item): item is { ok: false; reason: string } => !item.ok
+    );
     return {
       slug,
       synced: false,
+      reason: firstFailure?.reason ?? "fetch_failed",
       blockedRanges: [],
       blockedNights: [],
       updatedAt: null,
@@ -191,6 +206,7 @@ export async function fetchPropertyAvailability(slug: string): Promise<PropertyA
   return {
     slug,
     synced: true,
+    reason: "ok",
     blockedRanges: merged,
     blockedNights,
     updatedAt: new Date().toISOString(),

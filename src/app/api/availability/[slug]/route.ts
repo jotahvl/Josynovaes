@@ -16,7 +16,9 @@ export async function GET(
   const data = await fetchPropertyAvailability(slug);
   return NextResponse.json(data, {
     headers: {
-      "Cache-Control": "public, s-maxage=900, stale-while-revalidate=1800",
+      "Cache-Control": data.synced
+        ? "public, s-maxage=900, stale-while-revalidate=1800"
+        : "no-store",
     },
   });
 }
