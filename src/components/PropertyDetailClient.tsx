@@ -45,6 +45,20 @@ function countNights(checkIn: string, checkOut: string): number {
   return diff > 0 ? diff : 0;
 }
 
+/** Simbolo Belo oficial do Airbnb em SVG vetorial. */
+function AirbnbLogo({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12.001 18.275c-1.353-1.696-2.192-3.324-2.464-4.534-.223-.995.077-1.91.773-2.487.484-.401 1.074-.621 1.69-.621s1.206.22 1.69.621c.696.577.996 1.492.773 2.487-.272 1.21-1.111 2.838-2.462 4.534zm0-16.275c-1.454 0-2.617.878-3.462 2.611l-5.744 11.79c-.875 1.797-.74 3.553.36 4.702.671.7 1.613 1.085 2.652 1.085 1.563 0 3.314-.83 4.863-2.313a18.2 18.2 0 0 0 1.331 1.158 18.2 18.2 0 0 0 1.331-1.158c1.549 1.483 3.3 2.313 4.863 2.313 1.039 0 1.981-.385 2.652-1.085 1.1-1.149 1.235-2.905.36-4.702l-5.744-11.79c-.845-1.733-2.008-2.611-3.462-2.611zm7.768 18.023c-.409.427-.98.662-1.608.662-1.264 0-2.752-.75-4.101-2.067 1.335-1.73 2.186-3.438 2.478-4.741.337-1.503-.14-2.948-1.275-3.889-.778-.645-1.736-.986-2.762-.986s-1.984.341-2.762.986c-1.135.941-1.612 2.386-1.275 3.889.292 1.303 1.143 3.011 2.478 4.741-1.349 1.317-2.837 2.067-4.101 2.067-.628 0-1.199-.235-1.608-.662-.714-.746-.78-1.999-.166-3.26l5.744-11.79c.588-1.206 1.28-1.766 2.131-1.766s1.543.56 2.131 1.766l5.744 11.79c.614 1.261.548 2.514-.166 3.26z" />
+    </svg>
+  );
+}
+
 /** Pagina detalhada do imovel no padrao funcional completo com reserva direta via WhatsApp. */
 export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
   const [checkIn, setCheckIn] = useState("");
@@ -847,10 +861,11 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                 href={airbnbReserveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-nowrap flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--color-rule)] bg-transparent px-6 text-center text-sm font-medium text-[var(--color-ink-2)] transition-colors duration-[var(--dur-micro)] hover:border-[var(--color-rule-2)] hover:bg-[var(--color-paper-3)] hover:text-[var(--color-ink)]"
+                className="btn-nowrap flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] bg-[var(--color-airbnb)] px-6 text-center text-sm font-semibold text-[var(--color-accent-ink)] transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-airbnb-hover)]"
               >
+                <AirbnbLogo className="h-4 w-4 shrink-0" />
                 <span>Reservar pelo Airbnb</span>
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                <ExternalLink className="h-3.5 w-3.5 opacity-85" aria-hidden="true" />
               </a>
             </div>
 

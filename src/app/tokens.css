@@ -26,6 +26,8 @@
   --color-brand-sun-soft: oklch(93.1% 0.1157 97.5);
 
   --color-whatsapp: oklch(52.7% 0.1371 150.1);
+  --color-airbnb: oklch(58.2% 0.224 14.5);
+  --color-airbnb-hover: oklch(51.5% 0.212 13.8);
   --color-success: oklch(52.7% 0.1371 150.1);
   --color-warning: oklch(52% 0.1109 72.9);
   --color-error: oklch(53.9% 0.1779 21.2);
