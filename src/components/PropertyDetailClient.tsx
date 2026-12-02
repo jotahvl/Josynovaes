@@ -149,6 +149,22 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
     `Olá Jôsy! Tenho uma dúvida sobre o imóvel *${property.title}* (${property.neighborhood}, Praia Grande).`
   );
 
+  const airbnbReserveUrl = useMemo(() => {
+    if (!checkIn || !checkOut || nights <= 0) {
+      return property.airbnbUrl;
+    }
+    const params = new URLSearchParams({
+      check_in: checkIn,
+      check_out: checkOut,
+      adults: String(adults),
+    });
+    if (children > 0) {
+      params.set("children", String(children));
+    }
+    const separator = property.airbnbUrl.includes("?") ? "&" : "?";
+    return `${property.airbnbUrl}${separator}${params.toString()}`;
+  }, [property.airbnbUrl, checkIn, checkOut, nights, adults, children]);
+
   const ratingEntries = [
     { label: "Limpeza", score: property.ratingBreakdown.limpeza },
     { label: "Exatidão do anúncio", score: property.ratingBreakdown.exatidao },
@@ -825,6 +841,16 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
               >
                 <MessageCircle className="h-4 w-4 text-[var(--color-whatsapp)]" aria-hidden="true" />
                 <span>Dúvidas no WhatsApp</span>
+              </a>
+
+              <a
+                href={airbnbReserveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-nowrap flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--color-rule)] bg-transparent px-6 text-center text-sm font-medium text-[var(--color-ink-2)] transition-colors duration-[var(--dur-micro)] hover:border-[var(--color-rule-2)] hover:bg-[var(--color-paper-3)] hover:text-[var(--color-ink)]"
+              >
+                <span>Reservar pelo Airbnb</span>
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
 
