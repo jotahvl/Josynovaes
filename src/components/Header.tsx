@@ -46,7 +46,7 @@ export function Header() {
           <img
             src="/images/logo-josy-novaes.svg"
             alt="Jôsy Novaes Temporada Praia Grande"
-            width={196}
+            width={258}
             height={44}
             className="h-9 w-auto shrink-0 sm:h-10 md:h-11"
           />
