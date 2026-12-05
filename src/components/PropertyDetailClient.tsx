@@ -238,7 +238,9 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
     property.bedrooms === 1 ? "1 quarto" : `${property.bedrooms} quartos`,
     `${property.beds} acomodações`,
     `${property.bathrooms} ${property.bathrooms === 1 ? "banheiro" : "banheiros"}`,
-    `${property.parkingSpaces} ${property.parkingSpaces === 1 ? "vaga" : "vagas"}`,
+    ...(typeof property.parkingSpaces === "number" && property.parkingSpaces > 0
+      ? [`${property.parkingSpaces} ${property.parkingSpaces === 1 ? "vaga" : "vagas"}`]
+      : []),
     ...(property.areaSqm ? [`${property.areaSqm} m²`] : []),
   ];
 

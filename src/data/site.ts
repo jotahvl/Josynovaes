@@ -71,7 +71,7 @@ export const NEIGHBORHOODS: NeighborhoodInfo[] = [
     description:
       "Região tradicional e muito procurada em Praia Grande, com calçadão arborizado, quiosques, comércio variado e fácil acesso pela orla e Av. Kennedy.",
     idealFor: "Famílias e grupos que buscam apartamento espaçoso com 2 vagas e fácil acesso à praia.",
-    propertyCountLabel: "1 apartamento · 2 quartos · 2 vagas",
+    propertyCountLabel: "2 imóveis · 2 quartos e kitão frente mar",
     image: "/images/bairros/guilhermina.webp",
     imageAlt:
       "Vista da orla e praia na Vila Guilhermina em Praia Grande com calçadão e faixa de areia",

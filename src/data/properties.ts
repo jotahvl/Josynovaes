@@ -1,4 +1,4 @@
-export type PropertyType = "apartamento";
+export type PropertyType = "apartamento" | "kitnet";
 export type NeighborhoodName = "Aviação" | "Tupi" | "Guilhermina";
 
 export type IconKey =
@@ -98,7 +98,7 @@ export interface Property {
   bedrooms: number;
   beds: number;
   bathrooms: number;
-  parkingSpaces: number;
+  parkingSpaces?: number;
   parkingNote: string;
   areaSqm?: number;
   nightlyRate: number;
@@ -847,6 +847,211 @@ export const PROPERTIES: Property[] = [
       linens: "Não fornece roupa de cama e toalhas (hóspede leva enxoval)",
       voltage: "Confirmar indicação de tomadas no imóvel (110V/220V)",
       condoNotes: "Não possui portaria nem porteiro eletrônico; o hóspede recebe as chaves diretamente",
+      cancellation: "50% de sinal na reserva e restante até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
+    },
+    reviews: [],
+  },
+  {
+    slug: "kitnet-guilhermina",
+    title: "Kitão Frente Mar na Guilhermina",
+    shortSubtitle:
+      "Kitão frente mar na Guilhermina com vista direta da praia, 1 dormitório separado (cama de casal + beliche), sala com sofá-cama, tela de proteção e cozinha equipada com Airfryer.",
+    type: "kitnet",
+    typeLabel: "Kitnet / Studio",
+    neighborhood: "Guilhermina",
+    neighborhoodSlug: "guilhermina",
+    badge: { label: "Pé na Areia", variant: "cyan" },
+    distanceToBeachMeters: 30,
+    distanceLabel: "Pé na areia",
+    isBeachfront: true,
+    maxGuests: 6,
+    bedrooms: 1,
+    beds: 4,
+    bathrooms: 1,
+    parkingNote: "Confirmar disponibilidade de vaga diretamente com a anfitriã",
+    nightlyRate: 1000,
+    minNights: 2,
+    rating: 0,
+    reviewCount: 0,
+    ratingBreakdown: {
+      limpeza: 5.0,
+      exatidao: 5.0,
+      checkin: 5.0,
+      comunicacao: 5.0,
+      localizacao: 5.0,
+      custoBeneficio: 5.0,
+    },
+    acceptsPets: false,
+    hasAirConditioning: false,
+    hasPool: false,
+    lat: -24.0109,
+    lng: -46.4186,
+    summary:
+      "Kitão aconchegante frente mar na Vila Guilhermina com vista direta para a praia e o mar pelo janelão telado, dormitório separado por porta, sala espaçosa e cozinha completa com Airfryer e purificador de água.",
+    descriptionParagraphs: [
+      "Localizado de frente para a Praia da Guilhermina, este kitão oferece vista livre para a faixa de areia e o mar diretamente da sala, com acesso imediato ao calçadão e à ciclovia da orla.",
+      "Diferente de studios abertos comuns, o dormitório é separado por porta e acomoda com conforto uma cama de casal e um beliche de madeira, com ventilador de teto e ventilador portátil. Na sala integrada ficam um sofá-cama, sofá de apoio, TV na parede, ventilador de teto e bancada de refeições com banquetas.",
+      "A cozinha conta com armários planejados, geladeira, fogão inox 4 bocas com forno, micro-ondas, Airfryer Oster, purificador de água na parede, além de área de serviço com tanque e varal retrátil e banheiro moderno com box de vidro.",
+    ],
+    highlights: [
+      {
+        icon: "waves",
+        title: "Frente mar com vista direta da praia e tela de proteção",
+        description:
+          "Janelão amplo na sala com tela de proteção instalada e vista frontal para o mar da Praia da Guilhermina.",
+      },
+      {
+        icon: "bedDouble",
+        title: "Dormitório separado + sala com sofá-cama",
+        description:
+          "Quarto fechado por porta com cama de casal e beliche, somado a sofá-cama na sala para acomodar famílias e grupos.",
+      },
+      {
+        icon: "utensils",
+        title: "Cozinha equipada com Airfryer e purificador de água",
+        description:
+          "Armários planejados, bancada com 2 banquetas, geladeira, fogão inox 4 bocas, micro-ondas, Airfryer Oster e área de serviço.",
+      },
+    ],
+    sleepingArrangements: [
+      {
+        room: "Dormitório",
+        bedsDescription: "1 cama de casal e 1 beliche (2 de solteiro)",
+        climate: "Ventilador de teto + portátil",
+        details: "Quarto reservado e separado por porta, com cama box de casal, cabeceira estofada e beliche de madeira.",
+        bedIcons: ["double", "bunk"],
+      },
+      {
+        room: "Sala de Estar",
+        bedsDescription: "1 sofá-cama e 1 sofá de apoio",
+        climate: "Ventilador de teto",
+        details: "Janelão frente mar com tela de proteção, TV na parede, cortina e bancada de refeições com 2 banquetas.",
+        bedIcons: ["sofa"],
+      },
+    ],
+    amenities: [
+      {
+        category: "Climatização e Vista",
+        items: [
+          { label: "Vista frontal para a praia e o mar", icon: "waves", available: true },
+          { label: "Janelão com tela de proteção para crianças", icon: "shield", available: true },
+          { label: "Ventiladores de teto e portátil", icon: "wind", available: true },
+          { label: "Ar-condicionado", icon: "airVent", available: false },
+          { label: "Sacada aberta privativa", icon: "umbrella", available: false, note: "Possui janelão frente mar com tela." },
+        ],
+      },
+      {
+        category: "Cozinha e Sala de Jantar",
+        items: [
+          { label: "Cozinha planejada com bancada e 2 banquetas", icon: "utensils", available: true },
+          { label: "Geladeira", icon: "refrigerator", available: true },
+          { label: "Fogão inox 4 bocas com forno", icon: "flame", available: true },
+          { label: "Micro-ondas e Airfryer Oster", icon: "microwave", available: true },
+          { label: "Purificador de água elétrico", icon: "coffee", available: true },
+        ],
+      },
+      {
+        category: "Lazer e Praticidade",
+        items: [
+          { label: "TV instalada na parede da sala", icon: "tv", available: true },
+          { label: "Área de serviço com tanque e varal retrátil", icon: "shirt", available: true },
+          { label: "Banheiro moderno com box de vidro temperado", icon: "bath", available: true },
+          { label: "TV nos quartos", icon: "tv", available: false, note: "TV disponível na sala." },
+        ],
+      },
+      {
+        category: "Voltagem e Regras",
+        items: [
+          { label: "Tomadas sinalizadas 110V (sala) e 220V (cozinha)", icon: "zap", available: true },
+          { label: "Enxoval completo (roupa de cama e toalhas)", icon: "bedSingle", available: false, note: "Confirmar itens inclusos com a anfitriã." },
+          { label: "Permitido animais de estimação", icon: "paw", available: false, note: "Consultar regras do condomínio no WhatsApp." },
+        ],
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/imoveis/kitnet-guilhermina/01.webp",
+        alt: "Sala integrada com cozinha americana, bancada de refeições, ventilador de teto e janelão frente mar",
+        roomLabel: "Sala e Cozinha",
+        caption: "Espaço amplo e integrado com vista livre para a orla da Guilhermina",
+      },
+      {
+        src: "/images/imoveis/kitnet-guilhermina/02.webp",
+        alt: "Vista frontal para as ondas do mar e faixa de areia da Praia da Guilhermina pela janela telada",
+        roomLabel: "Vista Mar",
+        caption: "Vista direta para o mar e faixa de areia pela janela com tela de proteção",
+      },
+      {
+        src: "/images/imoveis/kitnet-guilhermina/03.webp",
+        alt: "Cozinha equipada com armários, geladeira, fogão inox, micro-ondas, Airfryer e purificador de água",
+        roomLabel: "Cozinha Equipada",
+        caption: "Cozinha completa com Airfryer Oster, purificador de água e bancada",
+      },
+      {
+        src: "/images/imoveis/kitnet-guilhermina/04.webp",
+        alt: "Televisão instalada na parede da sala ao lado da cozinha integrada",
+        roomLabel: "Sala de Estar",
+        caption: "Sala com TV de tela grande integrada à cozinha",
+      },
+      {
+        src: "/images/imoveis/kitnet-guilhermina/05.webp",
+        alt: "Sofá-cama em frente ao janelão com tela, bancada com banquetas e área de serviço com varal retrátil",
+        roomLabel: "Sala e Lavanderia",
+        caption: "Sofá-cama perto da janela frente mar e lavanderia prática ao lado",
+      },
+      {
+        src: "/images/imoveis/kitnet-guilhermina/06.webp",
+        alt: "Sofá-cama preto com almofadas sob o janelão amplo com tela de segurança",
+        roomLabel: "Sofá-cama e Janelão",
+        caption: "Janelão claro com tela de proteção para crianças e cortina",
+      },
+      {
+        src: "/images/imoveis/kitnet-guilhermina/07.webp",
+        alt: "Dormitório separado com cama de casal laranja, cabeceira cinza e beliche de madeira",
+        roomLabel: "Dormitório",
+        caption: "Dormitório separado com cama de casal e beliche de madeira",
+      },
+      {
+        src: "/images/imoveis/kitnet-guilhermina/08.webp",
+        alt: "Quarto completo com cama de casal, beliche, ventilador de teto e ventilador portátil",
+        roomLabel: "Acomodações",
+        caption: "Quarto arejado equipado com ventilador de teto e ventilador portátil",
+      },
+      {
+        src: "/images/imoveis/kitnet-guilhermina/09.webp",
+        alt: "Visão do dormitório separado por porta abrindo para a sala clara frente mar",
+        roomLabel: "Dormitório e Sala",
+        caption: "Dormitório separado por porta garantindo privacidade em relação à sala",
+      },
+      {
+        src: "/images/imoveis/kitnet-guilhermina/10.webp",
+        alt: "Detalhe do beliche de madeira maciça para duas pessoas no dormitório",
+        roomLabel: "Beliche",
+        caption: "Beliche de madeira reforçado no dormitório principal",
+      },
+      {
+        src: "/images/imoveis/kitnet-guilhermina/11.webp",
+        alt: "Banheiro moderno claro com pia sobreposta e box em vidro temperado",
+        roomLabel: "Banheiro",
+        caption: "Banheiro completo com box em vidro e pia sobreposta",
+      },
+    ],
+    nearbyPlaces: [
+      { name: "Faixa de areia da Praia da Guilhermina", distance: "Em frente (~30 m)", category: "Praia" },
+      { name: "Calçadão e Ciclovia da Orla", distance: "Em frente", category: "Lazer" },
+      { name: "Comércio e padarias da Guilhermina", distance: "250 m (3 min a pé)", category: "Comércio" },
+      { name: "Acesso à Av. Presidente Kennedy", distance: "400 m (5 min a pé)", category: "Acesso" },
+    ],
+    mapQuery: "-24.0109,-46.4186",
+    houseRules: {
+      checkIn: "A partir das 17h",
+      checkOut: "Até às 15h",
+      quietHours: "22h às 8h (norma do condomínio)",
+      pets: "Consultar regras de pets diretamente no WhatsApp",
+      smoking: "Proibido fumar nas áreas internas",
+      linens: "Levar roupas de cama, travesseiros pessoais e toalhas",
+      voltage: "110V na sala e 220V sinalizado na cozinha",
+      condoNotes: "Confirmar detalhes de portaria e garagem diretamente antes da reserva",
       cancellation: "50% de sinal na reserva e restante até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
     },
     reviews: [],

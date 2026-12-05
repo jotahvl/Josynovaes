@@ -132,6 +132,7 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
             >
               <option value="todos">Todos os tipos</option>
               <option value="apartamento">Apartamentos inteiros</option>
+              <option value="kitnet">Kitnets / Studios</option>
             </select>
           </label>
 
