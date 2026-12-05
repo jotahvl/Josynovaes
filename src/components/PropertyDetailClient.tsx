@@ -327,7 +327,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
           <section className="flex flex-col justify-between gap-4 border-b border-[var(--color-rule)] pb-8 sm:flex-row sm:items-center">
             <div>
               <h2 className="font-display text-2xl font-medium text-[var(--color-ink)]">
-                {`${property.typeLabel} inteiro`}, anfitriã {SITE.brandName}
+                {property.type === "casa" ? "Casa inteira" : `${property.typeLabel} inteiro`}, anfitriã {SITE.brandName}
               </h2>
               <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px] font-medium text-[var(--color-ink-2)]">
                 {quickSpecs.map((spec) => (

@@ -30,6 +30,7 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
   const [sortBy, setSortBy] = useState<SortOption>("recomendados");
 
   const aviacaoCount = PROPERTIES.filter((p) => p.neighborhoodSlug === "aviacao").length;
+  const caicaraCount = PROPERTIES.filter((p) => p.neighborhoodSlug === "caicara").length;
   const guilherminaCount = PROPERTIES.filter((p) => p.neighborhoodSlug === "guilhermina").length;
   const tupiCount = PROPERTIES.filter((p) => p.neighborhoodSlug === "tupi").length;
 
@@ -116,6 +117,7 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
             >
               <option value="todos">Todos os bairros</option>
               <option value="aviacao">Aviação ({aviacaoCount})</option>
+              <option value="caicara">Caiçara ({caicaraCount})</option>
               <option value="guilhermina">Guilhermina ({guilherminaCount})</option>
               <option value="tupi">Tupi ({tupiCount})</option>
             </select>
@@ -132,6 +134,7 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
             >
               <option value="todos">Todos os tipos</option>
               <option value="apartamento">Apartamentos inteiros</option>
+              <option value="casa">Casas e sobrados</option>
               <option value="kitnet">Kitnets / Studios</option>
             </select>
           </label>

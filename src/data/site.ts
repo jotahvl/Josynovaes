@@ -59,7 +59,7 @@ export const NEIGHBORHOODS: NeighborhoodInfo[] = [
     description:
       "Faixa de areia ampla e agradável, mercados próximos e ruas bem iluminadas para sair com as crianças no fim da tarde.",
     idealFor: "Famílias em busca de apartamento frente-mar perto de supermercados e restaurantes.",
-    propertyCountLabel: "1 apartamento · pé na areia",
+    propertyCountLabel: "2 apartamentos · pé na areia",
     image: "/images/bairros/tupi.webp",
     imageAlt:
       "Vista aérea de fim de tarde sobre o calçadão com coqueiros, faixa de areia ampla e prédios residenciais da orla",
@@ -75,6 +75,18 @@ export const NEIGHBORHOODS: NeighborhoodInfo[] = [
     image: "/images/bairros/guilhermina.webp",
     imageAlt:
       "Vista da orla e praia na Vila Guilhermina em Praia Grande com calçadão e faixa de areia",
+  },
+  {
+    slug: "caicara",
+    name: "Caiçara",
+    headline: "Bairro residencial acolhedor com feirinha e sobrados para grupos",
+    description:
+      "Região tradicional de Praia Grande conhecida pela tranquilidade familiar, feirinha de artesanato, comércio completo e imóveis espaçosos.",
+    idealFor: "Famílias e grupos maiores que buscam casa sobrado confortável para descansar juntos.",
+    propertyCountLabel: "1 casa sobrado · 2 quartos",
+    image: "/images/bairros/caicara.webp",
+    imageAlt:
+      "Orla da Vila Caiçara em Praia Grande com faixa de areia larga, calçadão e arborização",
   },
 ];
 
@@ -164,7 +176,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Preciso levar roupa de cama, toalhas e travesseiros?",
     answer:
-      "Sim. Nos nossos apartamentos completos (Aviação, Guilhermina e Tupi), cada família deve levar suas próprias roupas de cama, travesseiros pessoais e toalhas por questão de higiene.",
+      "Sim. Nos nossos imóveis em Praia Grande (Aviação, Caiçara, Guilhermina e Tupi), cada família deve levar suas próprias roupas de cama, travesseiros pessoais e toalhas por questão de higiene.",
   },
   {
     question: "Como funciona a autorização na portaria dos condomínios?",
@@ -179,6 +191,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Qual a distância real até a faixa de areia?",
     answer:
-      "Todos os apartamentos ficam a poucos passos do mar: pé na areia na Vila Tupi (~30 m, em frente ao calçadão), menos de 1 quadra na Guilhermina (~85 m) e 1 quadra na Aviação (~120 m).",
+      "Trabalhamos com opções pé na areia na Tupi (~30 m) e na Guilhermina (~30 m), a menos de 1 quadra na Guilhermina (~85 m), a 1 quadra na Aviação (~120 m) e casa sobrado na região da Vila Caiçara.",
   },
 ];

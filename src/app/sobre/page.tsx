@@ -65,7 +65,7 @@ export default function SobrePage() {
               Hospitalidade direta para famílias no litoral
             </h1>
             <p className="mt-4 max-w-[54ch] text-[length:var(--text-lead)] leading-relaxed text-[var(--color-ink-2)]">
-              Apartamentos na Aviação, Guilhermina e Tupi, sem taxas de aplicativo.
+              Apartamentos e casas em Praia Grande, sem taxas de aplicativo.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -97,7 +97,7 @@ export default function SobrePage() {
               className="aspect-[4/3] w-full rounded-[var(--radius-lg)] border border-[var(--color-rule)] object-cover"
             />
             <figcaption className="mt-2 text-xs text-[var(--color-muted)]">
-              Unidades nos bairros Aviação, Guilhermina e Tupi em Praia Grande, SP · Superhost no Airbnb.
+              Unidades nos bairros Aviação, Caiçara, Guilhermina e Tupi em Praia Grande, SP · Superhost no Airbnb.
             </figcaption>
           </figure>
         </div>
@@ -187,10 +187,10 @@ export default function SobrePage() {
           Onde estão nossos imóveis em Praia Grande
         </h2>
         <p className="mt-2 max-w-[65ch] text-base text-[var(--color-ink-2)]">
-          Nossos imóveis ficam entre os bairros Aviação, Guilhermina e Tupi, perto da praia, com calçadão renovado, ciclovia segura e acesso simples pela Rodovia Padre Manoel da Nóbrega.
+          Nossos imóveis ficam nos bairros Aviação, Caiçara, Guilhermina e Tupi, perto da praia, com calçadão renovado, ciclovia segura e acesso simples pela Rodovia Padre Manoel da Nóbrega.
         </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           {NEIGHBORHOODS.map((n) => (
             <div
               key={n.slug}

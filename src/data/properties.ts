@@ -1,5 +1,5 @@
-export type PropertyType = "apartamento" | "kitnet";
-export type NeighborhoodName = "Aviação" | "Tupi" | "Guilhermina";
+export type PropertyType = "apartamento" | "kitnet" | "casa";
+export type NeighborhoodName = "Aviação" | "Tupi" | "Guilhermina" | "Caiçara";
 
 export type IconKey =
   | "wifi"
@@ -1052,6 +1052,446 @@ export const PROPERTIES: Property[] = [
       linens: "Levar roupas de cama, travesseiros pessoais e toalhas",
       voltage: "110V na sala e 220V sinalizado na cozinha",
       condoNotes: "Confirmar detalhes de portaria e garagem diretamente antes da reserva",
+      cancellation: "50% de sinal na reserva e restante até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
+    },
+    reviews: [],
+  },
+  {
+    slug: "casa-caicara",
+    title: "Casa Sobrado 2 Quartos no Caiçara",
+    shortSubtitle:
+      "Casa sobrado moderna no Caiçara com 2 quartos (camas de casal + treliches), 1 banheiro completo + lavabo, cozinha planejada, Wi-Fi e ducha externa pós-praia.",
+    type: "casa",
+    typeLabel: "Casa",
+    neighborhood: "Caiçara",
+    neighborhoodSlug: "caicara",
+    badge: { label: "Sobrado · 2 Quartos", variant: "sun" },
+    distanceToBeachMeters: 500,
+    distanceLabel: "Bairro Caiçara",
+    isBeachfront: false,
+    maxGuests: 10,
+    bedrooms: 2,
+    beds: 8,
+    bathrooms: 2,
+    parkingNote: "Confirmar disponibilidade de garagem diretamente com a anfitriã",
+    nightlyRate: 1000,
+    minNights: 2,
+    rating: 0,
+    reviewCount: 0,
+    ratingBreakdown: {
+      limpeza: 5.0,
+      exatidao: 5.0,
+      checkin: 5.0,
+      comunicacao: 5.0,
+      localizacao: 5.0,
+      custoBeneficio: 5.0,
+    },
+    acceptsPets: false,
+    hasAirConditioning: false,
+    hasPool: false,
+    lat: -24.0486,
+    lng: -46.5284,
+    summary:
+      "Casa sobrado moderna e bem acabada na Vila Caiçara, ideal para famílias e grupos, com 2 quartos no andar superior (cama de casal + treliche de madeira em cada dormitório), lavabo no térreo, cozinha planejada e ducha pós-praia no quintal.",
+    descriptionParagraphs: [
+      "No térreo, a casa oferece sala ampla em piso porcelanato com sofá retrátil, TV em painel ripado amadeirado, roteador Wi-Fi, ventilador de coluna, mesa de jantar para 4 pessoas e lavabo prático sob a escada de madeira com guarda-corpo de vidro.",
+      "A cozinha planejada é equipada com cooktop 4 bocas, geladeira duplex branca Electrolux, micro-ondas Philco, armários modernos e janela voltada para o quintal externo com ducha pós-praia e varal.",
+      "No andar superior ficam o banheiro completo com box em vidro temperado e dois dormitórios bem iluminados com tela de proteção nas janelas, ventiladores de teto, espelho grande, cama de casal e treliche de madeira em cada quarto.",
+    ],
+    highlights: [
+      {
+        icon: "home",
+        title: "Sobrado moderno com 2 quartos e camas para grandes grupos",
+        description:
+          "Cada dormitório no andar superior traz 1 cama de casal e 1 treliche de madeira (3 camas de solteiro), além de janela telada e ventilador de teto.",
+      },
+      {
+        icon: "tv",
+        title: "Sala ampla com sofá retrátil, TV no painel e Wi-Fi",
+        description:
+          "Piso porcelanato em toda a casa, mesa de jantar para 4 lugares, lavabo no térreo e acesso ao quintal com ducha externa pós-praia.",
+      },
+      {
+        icon: "utensils",
+        title: "Cozinha planejada equipada com cooktop e geladeira duplex",
+        description:
+          "Bancada em granito escuro com cooktop 4 bocas, geladeira Electrolux, micro-ondas Philco, armários amplos e área externa com varal.",
+      },
+    ],
+    sleepingArrangements: [
+      {
+        room: "Quarto 1 (Superior)",
+        bedsDescription: "1 cama de casal e 1 treliche (3 de solteiro)",
+        climate: "Ventilador de teto + coluna",
+        details: "Andar superior, janela com tela de proteção, cabeceira estofada e espelho grande.",
+        bedIcons: ["double", "bunk"],
+      },
+      {
+        room: "Quarto 2 (Superior)",
+        bedsDescription: "1 cama de casal e 1 treliche (3 de solteiro)",
+        climate: "Ventilador de teto",
+        details: "Andar superior, janela com tela de proteção, cortina, cabeceira estofada e espelho.",
+        bedIcons: ["double", "bunk"],
+      },
+      {
+        room: "Sala de Estar (Térreo)",
+        bedsDescription: "Sofá retrátil amplo",
+        climate: "Ventilador de coluna",
+        details: "TV no painel ripado, Wi-Fi, mesa de jantar e acesso direto ao quintal e lavabo.",
+        bedIcons: ["sofa"],
+      },
+    ],
+    amenities: [
+      {
+        category: "Climatização e Estrutura",
+        items: [
+          { label: "Tela de proteção nas janelas dos 2 quartos", icon: "shield", available: true },
+          { label: "Ventiladores de teto nos quartos + coluna na sala", icon: "wind", available: true },
+          { label: "Quintal externo com ducha pós-praia", icon: "waves", available: true },
+          { label: "Ar-condicionado", icon: "airVent", available: false },
+        ],
+      },
+      {
+        category: "Cozinha e Sala de Jantar",
+        items: [
+          { label: "Cozinha planejada com armários e bancada", icon: "utensils", available: true },
+          { label: "Cooktop 4 bocas", icon: "flame", available: true },
+          { label: "Geladeira duplex branca Electrolux", icon: "refrigerator", available: true },
+          { label: "Micro-ondas Philco e mesa de jantar", icon: "microwave", available: true },
+        ],
+      },
+      {
+        category: "Lazer e Praticidade",
+        items: [
+          { label: "Wi-Fi instalado", icon: "wifi", available: true },
+          { label: "TV no painel ripado da sala", icon: "tv", available: true },
+          { label: "1 banheiro completo + 1 lavabo no térreo", icon: "bath", available: true },
+          { label: "Varal no quintal externo", icon: "shirt", available: true },
+          { label: "TV nos quartos", icon: "tv", available: false, note: "TV disponível na sala." },
+        ],
+      },
+      {
+        category: "Regras e Confirmações",
+        items: [
+          { label: "Enxoval completo (roupa de cama e toalhas)", icon: "bedSingle", available: false, note: "Hóspede leva roupas de cama e banho." },
+          { label: "Permitido animais de estimação", icon: "paw", available: false, note: "Consultar política de pets com a anfitriã." },
+        ],
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/imoveis/casa-caicara/01.webp",
+        alt: "Sala ampla em porcelanato com mesa de jantar, escada de madeira com guarda-corpo de vidro, sofá e TV",
+        roomLabel: "Sala e Jantar",
+        caption: "Térreo integrado com piso porcelanato, escada com vidro e painel ripado",
+      },
+      {
+        src: "/images/imoveis/casa-caicara/02.webp",
+        alt: "Vista superior da sala de estar com painel ripado de madeira, televisão e mesa posta",
+        roomLabel: "Painel e TV",
+        caption: "TV instalada em painel ripado amadeirado na sala de estar",
+      },
+      {
+        src: "/images/imoveis/casa-caicara/03.webp",
+        alt: "Sofá retrátil escuro com cortina bege, ventilador de coluna e mesa de jantar",
+        roomLabel: "Sala de Estar",
+        caption: "Sofá retrátil confortável em frente ao painel da TV",
+      },
+      {
+        src: "/images/imoveis/casa-caicara/04.webp",
+        alt: "Escada interna com degraus em madeira, corrimão e parede 3D atrás da mesa de jantar",
+        roomLabel: "Escada e Acesso",
+        caption: "Escada interna de madeira com guarda-corpo de vidro para os dormitórios",
+      },
+      {
+        src: "/images/imoveis/casa-caicara/05.webp",
+        alt: "Cozinha planejada com cooktop 4 bocas, bancada escura e janela com vista para a ducha externa",
+        roomLabel: "Cozinha Planejada",
+        caption: "Cozinha planejada clara com cooktop 4 bocas e saída para o quintal",
+      },
+      {
+        src: "/images/imoveis/casa-caicara/06.webp",
+        alt: "Geladeira duplex branca Electrolux, micro-ondas Philco e armários planejados na cozinha",
+        roomLabel: "Eletros e Armários",
+        caption: "Geladeira duplex, micro-ondas Philco e armários amplos na cozinha",
+      },
+      {
+        src: "/images/imoveis/casa-caicara/07.webp",
+        alt: "Lavabo do térreo sob a escada com bancada em mármore travertino",
+        roomLabel: "Lavabo",
+        caption: "Lavabo de apoio no térreo ao lado da escada",
+      },
+      {
+        src: "/images/imoveis/casa-caicara/08.webp",
+        alt: "Quarto 1 com cama de casal, cabeceira escura, treliche, janela com tela e espelho grande",
+        roomLabel: "Quarto 1",
+        caption: "Quarto 1 no andar superior com cama de casal, tela de proteção e espelho",
+      },
+      {
+        src: "/images/imoveis/casa-caicara/09.webp",
+        alt: "Treliche de madeira maciça com três camas de solteiro no Quarto 1",
+        roomLabel: "Treliche Quarto 1",
+        caption: "Treliche de madeira com proteção lateral na cama intermediária",
+      },
+      {
+        src: "/images/imoveis/casa-caicara/10.webp",
+        alt: "Quarto 2 claro com cama de casal, cabeceira azul-marinho e treliche de madeira",
+        roomLabel: "Quarto 2",
+        caption: "Quarto 2 equipado com cama de casal e segundo treliche de madeira",
+      },
+      {
+        src: "/images/imoveis/casa-caicara/11.webp",
+        alt: "Outro ângulo do Quarto 2 mostrando janela com tela de proteção, ventilador de teto e espelho",
+        roomLabel: "Quarto 2 e Janela",
+        caption: "Ambiente iluminado com ventilador de teto e janela telada",
+      },
+      {
+        src: "/images/imoveis/casa-caicara/12.webp",
+        alt: "Banheiro completo do andar superior com box em vidro, espelho redondo e cuba sobreposta",
+        roomLabel: "Banheiro Superior",
+        caption: "Banheiro completo no piso superior com box de vidro e cuba sobreposta",
+      },
+    ],
+    nearbyPlaces: [
+      { name: "Orla e Praia da Vila Caiçara", distance: "Região Caiçara", category: "Praia" },
+      { name: "Comércio e Feirinha do Caiçara", distance: "Fácil acesso local", category: "Comércio" },
+    ],
+    mapQuery: "-24.0486,-46.5284",
+    houseRules: {
+      checkIn: "A partir das 17h",
+      checkOut: "Até às 15h",
+      quietHours: "22h às 8h (boa convivência local)",
+      pets: "Consultar regras de pets diretamente no WhatsApp",
+      smoking: "Proibido fumar nas áreas internas",
+      linens: "Levar roupas de cama, travesseiros pessoais e toalhas",
+      voltage: "Confirmar indicação de tomadas no imóvel (110V/220V)",
+      condoNotes: "Confirmar detalhes de acesso, distância exata até a praia e vagas no WhatsApp",
+      cancellation: "50% de sinal na reserva e restante até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
+    },
+    reviews: [],
+  },
+  {
+    slug: "apto-tupi",
+    title: "Apartamento 2 Quartos Frente Mar na Tupi",
+    shortSubtitle:
+      "Apartamento alto padrão frente mar na Tupi com 2 quartos, 2 banheiros, sacada envidraçada e telada com rede, vista panorâmica da praia e cozinha planejada completa.",
+    type: "apartamento",
+    typeLabel: "Apartamento",
+    neighborhood: "Tupi",
+    neighborhoodSlug: "tupi",
+    badge: { label: "Frente Mar · 2 Quartos", variant: "cyan" },
+    distanceToBeachMeters: 30,
+    distanceLabel: "Pé na areia",
+    isBeachfront: true,
+    maxGuests: 7,
+    bedrooms: 2,
+    beds: 6,
+    bathrooms: 2,
+    parkingNote: "Confirmar disponibilidade de vaga diretamente com a anfitriã",
+    nightlyRate: 1000,
+    minNights: 2,
+    rating: 0,
+    reviewCount: 0,
+    ratingBreakdown: {
+      limpeza: 5.0,
+      exatidao: 5.0,
+      checkin: 5.0,
+      comunicacao: 5.0,
+      localizacao: 5.0,
+      custoBeneficio: 5.0,
+    },
+    acceptsPets: false,
+    hasAirConditioning: false,
+    hasPool: false,
+    lat: -24.0238,
+    lng: -46.4562,
+    summary:
+      "Apartamento moderno e sofisticado frente mar na Praia da Tupi, em andar alto com vista panorâmica da orla, sacada envidraçada e telada com rede de descanso, 2 quartos com tela de proteção e cozinha planejada completa.",
+    descriptionParagraphs: [
+      "Em andar alto de frente para a Praia da Tupi, o apartamento entrega vista panorâmica aberta do mar e da faixa de areia desde a sala, a sacada, os dormitórios e a área de serviço.",
+      "A área social reúne sala de estar em piso porcelanato com sofá amplo, TV no painel, mesa de jantar de vidro para 6 pessoas, iluminação moderna com pendentes e bancada americana em granito preto integrada à cozinha planejada (cooktop 5 bocas, forno embutido Electrolux, coifa Suggar, micro-ondas embutido, geladeira duplex inox e purificador de água).",
+      "A sacada envidraçada conta com rede de descanso, mesinha com cadeiras e tela de proteção, e os dois dormitórios oferecem beliches com camas auxiliares e telas de proteção nas janelas, acompanhados por 2 banheiros completos com box em vidro temperado.",
+    ],
+    highlights: [
+      {
+        icon: "waves",
+        title: "Vista panorâmica frontal total do mar em andar alto",
+        description:
+          "Vista livre para a orla da Praia da Tupi pela sacada, sala de estar, dormitório e lavanderia.",
+      },
+      {
+        icon: "shield",
+        title: "Sacada envidraçada e telada com rede de descanso",
+        description:
+          "Ambiente amplo frente mar com rede, mesinha bistrô e rede de proteção na sacada, nos quartos e na área de serviço.",
+      },
+      {
+        icon: "utensils",
+        title: "Cozinha planejada com cooktop 5 bocas e torre quente",
+        description:
+          "Forno e micro-ondas embutidos, coifa Suggar, geladeira duplex inox Electrolux, purificador de água e bancada com 3 banquetas.",
+      },
+    ],
+    sleepingArrangements: [
+      {
+        room: "Quarto 1",
+        bedsDescription: "1 beliche casal/solteiro + cama auxiliar",
+        climate: "Vista mar e tela",
+        details: "Dormitório iluminado com beliche (cama de casal embaixo e solteiro em cima), bicama auxiliar, cortina e vista para o mar.",
+        bedIcons: ["double", "bunk"],
+      },
+      {
+        room: "Quarto 2",
+        bedsDescription: "1 beliche de solteiro + cama auxiliar",
+        climate: "Acesso à sacada",
+        details: "Beliche de madeira maciça com cama auxiliar deslizante, cortina e porta-balcão telada para a sacada.",
+        bedIcons: ["bunk", "single"],
+      },
+      {
+        room: "Sala de Estar",
+        bedsDescription: "Sofá amplo em fibra sintética",
+        climate: "Sala integrada frente mar",
+        details: "TV no painel, mesa de jantar de vidro com 6 cadeiras, bancada americana e vista para a sacada.",
+        bedIcons: ["sofa"],
+      },
+    ],
+    amenities: [
+      {
+        category: "Climatização e Vista",
+        items: [
+          { label: "Vista panorâmica frontal da praia e do mar", icon: "waves", available: true },
+          { label: "Sacada envidraçada com rede e mesinha frente mar", icon: "umbrella", available: true },
+          { label: "Tela de proteção na sacada, quartos e lavanderia", icon: "shield", available: true },
+        ],
+      },
+      {
+        category: "Cozinha e Sala de Jantar",
+        items: [
+          { label: "Cozinha planejada moderna + bancada com 3 banquetas", icon: "utensils", available: true },
+          { label: "Cooktop 5 bocas, forno embutido e coifa", icon: "flame", available: true },
+          { label: "Geladeira duplex inox Electrolux", icon: "refrigerator", available: true },
+          { label: "Micro-ondas embutido e purificador de água", icon: "microwave", available: true },
+          { label: "Mesa de jantar de vidro com 6 lugares", icon: "coffee", available: true },
+        ],
+      },
+      {
+        category: "Lazer e Praticidade",
+        items: [
+          { label: "TV no painel da sala", icon: "tv", available: true },
+          { label: "2 banheiros completos com box de vidro e nicho", icon: "bath", available: true },
+          { label: "Área de serviço com bancada em granito e vista mar", icon: "home", available: true },
+          { label: "TV nos quartos", icon: "tv", available: false, note: "TV disponível na sala." },
+        ],
+      },
+      {
+        category: "Regras e Confirmações",
+        items: [
+          { label: "Enxoval completo (roupa de cama e toalhas)", icon: "bedSingle", available: false, note: "Hóspede leva roupas de cama e banho." },
+          { label: "Permitido animais de estimação", icon: "paw", available: false, note: "Consultar regras do condomínio no WhatsApp." },
+        ],
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/imoveis/apto-tupi/01.webp",
+        alt: "Sala ampla de estar e jantar em porcelanato com sofá, TV, mesa de vidro e sacada frente mar com rede",
+        roomLabel: "Sala Frente Mar",
+        caption: "Sala integrada em porcelanato com iluminação moderna e vista direta do mar",
+      },
+      {
+        src: "/images/imoveis/apto-tupi/02.webp",
+        alt: "Sacada envidraçada frente mar com rede vermelha de descanso, mesinha e tela de proteção",
+        roomLabel: "Sacada com Rede",
+        caption: "Sacada envidraçada e telada com rede de descanso de frente para o mar",
+      },
+      {
+        src: "/images/imoveis/apto-tupi/03.webp",
+        alt: "Vista panorâmica frontal da faixa de areia, quiosques e mar da Praia da Tupi",
+        roomLabel: "Vista Panorâmica",
+        caption: "Vista real da Praia da Tupi diretamente da sacada do apartamento",
+      },
+      {
+        src: "/images/imoveis/apto-tupi/04.webp",
+        alt: "Ângulo aberto da orla e oceano em andar alto na Praia da Tupi",
+        roomLabel: "Orla da Tupi",
+        caption: "Vista ampla do mar e do calçadão em andar alto",
+      },
+      {
+        src: "/images/imoveis/apto-tupi/05.webp",
+        alt: "Sofá espaçoso na sala de estar voltado para o painel da TV e a sacada frente mar",
+        roomLabel: "Sala de Estar",
+        caption: "Sofá amplo e saída livre para a sacada frente mar",
+      },
+      {
+        src: "/images/imoveis/apto-tupi/06.webp",
+        alt: "Mesa de jantar em vidro com 6 cadeiras de fibra sintética e parede decorada em painel 3D",
+        roomLabel: "Sala de Jantar",
+        caption: "Sala de jantar para 6 pessoas ao lado da cozinha americana",
+      },
+      {
+        src: "/images/imoveis/apto-tupi/07.webp",
+        alt: "Bancada americana em granito preto com 3 banquetas altas e purificador de água Electrolux",
+        roomLabel: "Bancada Americana",
+        caption: "Bancada em granito preto com 3 banquetas e pendentes decorativos",
+      },
+      {
+        src: "/images/imoveis/apto-tupi/08.webp",
+        alt: "Cozinha planejada moderna com armários grafite, cooktop 5 bocas, coifa Suggar e forno embutido",
+        roomLabel: "Cozinha Planejada",
+        caption: "Cozinha equipada com cooktop 5 bocas, forno embutido Electrolux e coifa",
+      },
+      {
+        src: "/images/imoveis/apto-tupi/09.webp",
+        alt: "Geladeira duplex inox Electrolux e torre quente com micro-ondas embutido",
+        roomLabel: "Eletros da Cozinha",
+        caption: "Geladeira duplex inox Electrolux e micro-ondas embutido",
+      },
+      {
+        src: "/images/imoveis/apto-tupi/10.webp",
+        alt: "Outro ângulo da sacada ampla com mesinha redonda, duas cadeiras e rede vermelha",
+        roomLabel: "Sacada Lateral",
+        caption: "Mesinha bistrô e espaço coberto integrado à sala",
+      },
+      {
+        src: "/images/imoveis/apto-tupi/11.webp",
+        alt: "Quarto 1 com beliche casal/solteiro em madeira maciça, cama auxiliar e janela telada com vista mar",
+        roomLabel: "Quarto 1",
+        caption: "Quarto 1 com beliche casal/solteiro, cama auxiliar e vista para o mar",
+      },
+      {
+        src: "/images/imoveis/apto-tupi/12.webp",
+        alt: "Quarto 2 com beliche de solteiro em madeira, cama auxiliar e acesso direto à sacada",
+        roomLabel: "Quarto 2",
+        caption: "Quarto 2 com beliche, cama auxiliar e saída para a sacada telada",
+      },
+      {
+        src: "/images/imoveis/apto-tupi/13.webp",
+        alt: "Banheiro completo moderno com pastilhas, nicho embutido, box de vidro e cuba sobreposta",
+        roomLabel: "Banheiro",
+        caption: "Um dos 2 banheiros completos com box em vidro e acabamento moderno",
+      },
+      {
+        src: "/images/imoveis/apto-tupi/14.webp",
+        alt: "Área de serviço iluminada com bancada em granito preto e janela telada com vista mar",
+        roomLabel: "Lavanderia",
+        caption: "Lavanderia independente com janela telada e vista da praia",
+      },
+    ],
+    nearbyPlaces: [
+      { name: "Faixa de areia da Praia da Tupi", distance: "Em frente (~30 m)", category: "Praia" },
+      { name: "Calçadão, Ciclovia e Quiosques da Orla", distance: "Em frente", category: "Lazer" },
+      { name: "Comércio e mercados da Vila Tupi", distance: "250 m (3 min a pé)", category: "Comércio" },
+    ],
+    mapQuery: "-24.0238,-46.4562",
+    houseRules: {
+      checkIn: "A partir das 17h",
+      checkOut: "Até às 15h",
+      quietHours: "22h às 8h (norma do condomínio)",
+      pets: "Consultar regras de pets diretamente no WhatsApp",
+      smoking: "Proibido fumar nas áreas internas",
+      linens: "Levar roupas de cama, travesseiros pessoais e toalhas",
+      voltage: "Confirmar indicação de tomadas no imóvel (110V/220V)",
+      condoNotes: "Confirmar detalhes de portaria, elevador, garagem e climatização diretamente no WhatsApp",
       cancellation: "50% de sinal na reserva e restante até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
     },
     reviews: [],

@@ -5,12 +5,13 @@ import Link from "next/link";
 import { PROPERTIES } from "@/data/properties";
 import { PropertyCard } from "./PropertyCard";
 
-type QuickFilter = "todos" | "frente-mar" | "aviacao" | "guilhermina" | "tupi";
+type QuickFilter = "todos" | "frente-mar" | "aviacao" | "caicara" | "guilhermina" | "tupi";
 
 const PILLS: { id: QuickFilter; label: string }[] = [
   { id: "todos", label: "Todos" },
   { id: "frente-mar", label: "Pé na Areia" },
   { id: "aviacao", label: "Aviação" },
+  { id: "caicara", label: "Caiçara" },
   { id: "guilhermina", label: "Guilhermina" },
   { id: "tupi", label: "Tupi" },
 ];
@@ -24,7 +25,10 @@ export function HomeCatalog() {
     return PROPERTIES.filter((item) => {
       if (quickFilter === "frente-mar" && !item.isBeachfront) return false;
       if (
-        (quickFilter === "aviacao" || quickFilter === "guilhermina" || quickFilter === "tupi") &&
+        (quickFilter === "aviacao" ||
+          quickFilter === "caicara" ||
+          quickFilter === "guilhermina" ||
+          quickFilter === "tupi") &&
         item.neighborhoodSlug !== quickFilter
       ) {
         return false;
@@ -92,6 +96,7 @@ export function HomeCatalog() {
             >
               <option value="todos">Todos os bairros</option>
               <option value="aviacao">Aviação</option>
+              <option value="caicara">Caiçara</option>
               <option value="guilhermina">Guilhermina</option>
               <option value="tupi">Tupi</option>
             </select>

@@ -88,6 +88,7 @@ export function HomeHeroSearch() {
           <option value="todos">Todos os bairros</option>
           <option value="frente-mar">Pé na areia / vista mar</option>
           <option value="aviacao">Aviação</option>
+          <option value="caicara">Caiçara</option>
           <option value="guilhermina">Guilhermina</option>
           <option value="tupi">Tupi</option>
         </select>
