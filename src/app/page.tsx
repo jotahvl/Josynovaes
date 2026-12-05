@@ -36,7 +36,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-3 max-w-[52ch] text-[length:var(--text-lead)] leading-relaxed text-[var(--color-on-dark-muted)]">
-              Apartamentos completos na Aviação e Tupi, com reserva direta.
+              Apartamentos completos em Praia Grande, com reserva direta.
             </p>
           </div>
 
@@ -89,7 +89,7 @@ export default function HomePage() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <h2 className="font-display text-[length:var(--text-section)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-ink)]">
-              Dois bairros em Praia Grande
+              Bairros em Praia Grande
             </h2>
             <p className="mt-3 max-w-[58ch] text-base text-[var(--color-ink-2)]">
               Cada trecho da orla atende melhor um estilo de viagem em família, casal ou em grupo.
@@ -237,7 +237,7 @@ export default function HomePage() {
                 className="aspect-[4/3] w-full rounded-[var(--radius-md)] border border-[var(--color-rule)] object-cover"
               />
               <figcaption className="mt-2 text-xs text-[var(--color-muted)]">
-                Orla de Praia Grande, entre a Aviação e a Praia da Tupi.
+                Orla de Praia Grande, com fácil acesso às praias da região.
               </figcaption>
             </figure>
           </div>

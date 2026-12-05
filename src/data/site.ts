@@ -64,6 +64,18 @@ export const NEIGHBORHOODS: NeighborhoodInfo[] = [
     imageAlt:
       "Vista aérea de fim de tarde sobre o calçadão com coqueiros, faixa de areia ampla e prédios residenciais da orla",
   },
+  {
+    slug: "guilhermina",
+    name: "Guilhermina",
+    headline: "Apartamentos amplos perto do mar em bairro estruturado",
+    description:
+      "Região tradicional e muito procurada em Praia Grande, com calçadão arborizado, quiosques, comércio variado e fácil acesso pela orla e Av. Kennedy.",
+    idealFor: "Famílias e grupos que buscam apartamento espaçoso com 2 vagas e fácil acesso à praia.",
+    propertyCountLabel: "1 apartamento · 2 quartos · 2 vagas",
+    image: "/images/bairros/guilhermina.webp",
+    imageAlt:
+      "Vista da orla e praia na Vila Guilhermina em Praia Grande com calçadão e faixa de areia",
+  },
 ];
 
 export interface TrustPillar {
@@ -142,22 +154,22 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Como funciona a reserva direta e o sinal de garantia?",
     answer:
-      "Após escolher as datas e o imóvel, você envia o pedido pelo WhatsApp (11) 98732-2078. Confirmamos a disponibilidade exata na hora e enviamos o contrato simples de temporada. A reserva é confirmada com sinal via PIX/transferência e o restante conforme combinado até a entrada.",
+      "Após escolher as datas e o imóvel, você envia o pedido pelo WhatsApp (11) 98732-2078. Confirmamos a disponibilidade exata e enviamos o contrato simples de temporada: 50% de sinal na reserva e restante até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
   },
   {
-    question: "Há alguma taxa de serviço extra como nos aplicativos?",
+    question: "Há alguma taxa de serviço extra ou taxa de limpeza?",
     answer:
-      "Não. Ao reservar direto com a Jôsy Novaes você paga apenas o valor transparente das diárias somado à taxa única de limpeza de saída, com zero comissão de plataforma.",
+      "Não. Ao reservar direto com a Jôsy Novaes você paga apenas o valor transparente das diárias, sem taxa de limpeza extra e com zero comissão de plataforma.",
   },
   {
     question: "Preciso levar roupa de cama, toalhas e travesseiros?",
     answer:
-      "Sim. Nos dois apartamentos completos (Tupi e Aviação), cada família deve levar suas próprias roupas de cama, travesseiros pessoais e toalhas por questão de higiene.",
+      "Sim. Nos nossos apartamentos completos (Aviação, Guilhermina e Tupi), cada família deve levar suas próprias roupas de cama, travesseiros pessoais e toalhas por questão de higiene.",
   },
   {
     question: "Como funciona a autorização na portaria dos condomínios?",
     answer:
-      "Seguindo as normas condominiais de Praia Grande e a LGPD, enviamos uma ficha simples 48h antes do check-in solicitando nome completo e documento dos adultos hospedados e placa do veículo para liberar a entrada sem demora.",
+      "Seguindo as normas condominiais de Praia Grande e a LGPD, nos prédios com portaria solicitamos nome completo e documento dos adultos hospedados e placa do veículo 48h antes do check-in para liberar o acesso. Nos edifícios sem portaria, a entrega das chaves é combinada diretamente.",
   },
   {
     question: "Aceitam animais de estimação (pets)?",
@@ -167,6 +179,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Qual a distância real até a faixa de areia?",
     answer:
-      "Os dois apartamentos ficam a poucos passos do mar: pé na areia na Vila Tupi (em frente ao calçadão) e a 1 quadra da praia na Aviação (~120 m, cerca de 2 minutos a pé).",
+      "Todos os apartamentos ficam a poucos passos do mar: pé na areia na Vila Tupi (~30 m, em frente ao calçadão), menos de 1 quadra na Guilhermina (~85 m) e 1 quadra na Aviação (~120 m).",
   },
 ];

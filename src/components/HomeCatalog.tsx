@@ -5,12 +5,13 @@ import Link from "next/link";
 import { PROPERTIES } from "@/data/properties";
 import { PropertyCard } from "./PropertyCard";
 
-type QuickFilter = "todos" | "frente-mar" | "aviacao" | "tupi";
+type QuickFilter = "todos" | "frente-mar" | "aviacao" | "guilhermina" | "tupi";
 
 const PILLS: { id: QuickFilter; label: string }[] = [
   { id: "todos", label: "Todos" },
   { id: "frente-mar", label: "Pé na Areia" },
   { id: "aviacao", label: "Aviação" },
+  { id: "guilhermina", label: "Guilhermina" },
   { id: "tupi", label: "Tupi" },
 ];
 
@@ -23,7 +24,7 @@ export function HomeCatalog() {
     return PROPERTIES.filter((item) => {
       if (quickFilter === "frente-mar" && !item.isBeachfront) return false;
       if (
-        (quickFilter === "aviacao" || quickFilter === "tupi") &&
+        (quickFilter === "aviacao" || quickFilter === "guilhermina" || quickFilter === "tupi") &&
         item.neighborhoodSlug !== quickFilter
       ) {
         return false;
@@ -43,7 +44,7 @@ export function HomeCatalog() {
             Escolha seu imóvel na praia
           </h2>
           <p className="mt-3 max-w-[60ch] text-[length:var(--text-lead)] text-[var(--color-ink-2)]">
-            Dois apartamentos completos a poucos passos da areia nos bairros Aviação e Tupi.
+            Apartamentos completos a poucos passos da areia em Praia Grande.
           </p>
         </div>
 
@@ -91,6 +92,7 @@ export function HomeCatalog() {
             >
               <option value="todos">Todos os bairros</option>
               <option value="aviacao">Aviação</option>
+              <option value="guilhermina">Guilhermina</option>
               <option value="tupi">Tupi</option>
             </select>
           </label>
@@ -102,7 +104,7 @@ export function HomeCatalog() {
       </div>
 
       {filtered.length > 0 ? (
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {filtered.map((property, idx) => (
             <PropertyCard key={property.slug} property={property} priority={idx < 2} />
           ))}

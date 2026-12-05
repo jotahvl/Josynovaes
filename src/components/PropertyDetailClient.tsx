@@ -137,7 +137,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
   );
   const belowMinNights = nights > 0 && nights < property.minNights;
   const staySubtotal = nights * property.nightlyRate;
-  const estimatedTotal = nights > 0 ? staySubtotal + property.cleaningFee : 0;
+  const estimatedTotal = nights > 0 ? staySubtotal : 0;
 
   function toggleSave() {
     const next = !saved;
@@ -189,7 +189,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
         : "(datas a definir)";
     const totalText =
       nights > 0
-        ? ` Simulação no site: ${formatBRL(estimatedTotal)} (diárias + limpeza, R$ 0 de taxa de plataforma).`
+        ? ` Simulação no site: ${formatBRL(estimatedTotal)} (diárias, sem taxa de limpeza e R$ 0 de taxa de plataforma).`
         : "";
     return buildWhatsAppUrl(
       `Olá Jôsy! Gostaria de consultar disponibilidade e reservar o imóvel *${property.title}* (${property.neighborhood}, Praia Grande) ${periodText} para ${totalGuests} ${
@@ -203,8 +203,12 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
   );
 
   const airbnbReserveUrl = useMemo(() => {
+    const baseUrl = property.airbnbUrl;
+    if (!baseUrl) {
+      return null;
+    }
     if (!checkIn || !checkOut || nights <= 0) {
-      return property.airbnbUrl;
+      return baseUrl;
     }
     const params = new URLSearchParams({
       check_in: checkIn,
@@ -214,8 +218,8 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
     if (children > 0) {
       params.set("children", String(children));
     }
-    const separator = property.airbnbUrl.includes("?") ? "&" : "?";
-    return `${property.airbnbUrl}${separator}${params.toString()}`;
+    const separator = baseUrl.includes("?") ? "&" : "?";
+    return `${baseUrl}${separator}${params.toString()}`;
   }, [property.airbnbUrl, checkIn, checkOut, nights, adults, children]);
 
   const ratingEntries = [
@@ -875,14 +879,8 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                       {formatBRL(staySubtotal)}
                     </span>
                   </div>
-                  <div className="flex justify-between text-[var(--color-ink-2)]">
-                    <span>Taxa única de limpeza</span>
-                    <span className="font-medium text-[var(--color-ink)] tabular-nums">
-                      {formatBRL(property.cleaningFee)}
-                    </span>
-                  </div>
                   <div className="flex justify-between font-medium text-[var(--color-success)]">
-                    <span>Taxa de serviço de aplicativo</span>
+                    <span>Taxa de serviço e limpeza</span>
                     <span className="tabular-nums">R$ 0 (Reserva Direta)</span>
                   </div>
                   <div className="flex justify-between border-t border-[var(--color-rule)] pt-3 text-base font-semibold text-[var(--color-ink)]">
@@ -896,12 +894,8 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                     Exemplo para {property.minNights} {property.minNights === 1 ? "diária" : "diárias"}:
                   </p>
                   <p className="mt-1 tabular-nums">
-                    {formatBRL(property.nightlyRate * property.minNights)} +{" "}
-                    {formatBRL(property.cleaningFee)} limpeza ={" "}
-                    <strong>
-                      {formatBRL(property.nightlyRate * property.minNights + property.cleaningFee)}
-                    </strong>
-                    .{" "}
+                    <strong>{formatBRL(property.nightlyRate * property.minNights)}</strong>{" "}
+                    (sem taxa de limpeza).{" "}
                     <span className="font-semibold text-[var(--color-success)]">
                       R$ 0 de taxa de plataforma.
                     </span>
@@ -930,15 +924,17 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                 <span>Dúvidas no WhatsApp</span>
               </a>
 
-              <a
-                href={airbnbReserveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-nowrap flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] bg-[var(--color-airbnb)] px-6 text-center text-sm font-semibold text-[var(--color-accent-ink)] transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-airbnb-hover)]"
-              >
-                <AirbnbLogo className="h-4 w-4 shrink-0" />
-                <span>Reservar pelo Airbnb</span>
-              </a>
+              {airbnbReserveUrl && (
+                <a
+                  href={airbnbReserveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-nowrap flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] bg-[var(--color-airbnb)] px-6 text-center text-sm font-semibold text-[var(--color-accent-ink)] transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-airbnb-hover)]"
+                >
+                  <AirbnbLogo className="h-4 w-4 shrink-0" />
+                  <span>Reservar pelo Airbnb</span>
+                </a>
+              )}
             </div>
 
             <p className="mt-3 text-center text-xs text-[var(--color-muted)]">
@@ -957,7 +953,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                 {formatBRL(estimatedTotal)}
               </p>
               <p className="text-xs text-[var(--color-muted)] tabular-nums">
-                Total ({nights} {nights === 1 ? "noite" : "noites"} + limpeza)
+                Total ({nights} {nights === 1 ? "noite" : "noites"})
               </p>
             </>
           ) : (

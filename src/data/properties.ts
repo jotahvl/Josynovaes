@@ -1,5 +1,5 @@
 export type PropertyType = "apartamento";
-export type NeighborhoodName = "Aviação" | "Tupi";
+export type NeighborhoodName = "Aviação" | "Tupi" | "Guilhermina";
 
 export type IconKey =
   | "wifi"
@@ -80,7 +80,7 @@ export interface PropertyReview {
 
 export interface Property {
   slug: string;
-  airbnbUrl: string;
+  airbnbUrl?: string;
   title: string;
   shortSubtitle: string;
   type: PropertyType;
@@ -102,7 +102,6 @@ export interface Property {
   parkingNote: string;
   areaSqm?: number;
   nightlyRate: number;
-  cleaningFee: number;
   minNights: number;
   rating: number;
   reviewCount: number;
@@ -162,8 +161,7 @@ export const PROPERTIES: Property[] = [
     bathrooms: 1,
     parkingSpaces: 1,
     parkingNote: "1 vaga gratuita no local + elevador no prédio",
-    nightlyRate: 425,
-    cleaningFee: 120,
+    nightlyRate: 1000,
     minNights: 2,
     rating: 4.97,
     reviewCount: 117,
@@ -351,7 +349,7 @@ export const PROPERTIES: Property[] = [
       linens: "Hóspede leva roupas de cama e banho (itens básicos não inclusos)",
       voltage: "Confirmar voltagem dos aparelhos ao chegar (padrão local 110V/220V)",
       condoNotes: "Portaria 24h com envio prévio dos nomes e placa do carro 48h antes",
-      cancellation: "Sinal via PIX na reserva e política transparente combinada no contrato",
+      cancellation: "50% de sinal na reserva e restante até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
     },
     reviews: [
       {
@@ -412,8 +410,7 @@ export const PROPERTIES: Property[] = [
     bathrooms: 2,
     parkingSpaces: 1,
     parkingNote: "Estacionamento gratuito no local",
-    nightlyRate: 600,
-    cleaningFee: 180,
+    nightlyRate: 1000,
     minNights: 2,
     rating: 5.0,
     reviewCount: 1,
@@ -598,7 +595,7 @@ export const PROPERTIES: Property[] = [
       linens: "Levar roupas de cama, travesseiros pessoais e toalhas",
       voltage: "Consultar indicação de tomadas no imóvel (110V/220V)",
       condoNotes: "Enviar relação de hóspedes adultos e veículo antes da chegada",
-      cancellation: "Condições transparentes combinadas direto no contrato de temporada",
+      cancellation: "50% de sinal na reserva e restante até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
     },
     reviews: [
       {
@@ -610,6 +607,249 @@ export const PROPERTIES: Property[] = [
         comment: "Tudo ótimo, voltaremos mais vezes!",
       },
     ],
+  },
+  {
+    slug: "apto-guilhermina",
+    title: "Apartamento 2 Quartos na Guilhermina",
+    shortSubtitle:
+      "Apartamento de 80 m² na Guilhermina com 2 quartos (1 suíte), 2 sacadas com vista mar, ar-condicionado nos ambientes e 2 vagas para até 8 hóspedes.",
+    type: "apartamento",
+    typeLabel: "Apartamento",
+    neighborhood: "Guilhermina",
+    neighborhoodSlug: "guilhermina",
+    badge: { label: "Até 8 Hóspedes", variant: "sun" },
+    distanceToBeachMeters: 85,
+    distanceLabel: "Menos de 1 quadra (~85 m)",
+    isBeachfront: false,
+    maxGuests: 8,
+    bedrooms: 2,
+    beds: 5,
+    bathrooms: 2,
+    parkingSpaces: 2,
+    parkingNote: "Garagem gratuita com vaga para 2 carros",
+    areaSqm: 80,
+    nightlyRate: 1000,
+    minNights: 2,
+    rating: 0,
+    reviewCount: 0,
+    ratingBreakdown: {
+      limpeza: 5.0,
+      exatidao: 5.0,
+      checkin: 5.0,
+      comunicacao: 5.0,
+      localizacao: 5.0,
+      custoBeneficio: 5.0,
+    },
+    acceptsPets: false,
+    hasAirConditioning: true,
+    hasPool: false,
+    lat: -24.01018,
+    lng: -46.4193,
+    summary:
+      "Apartamento amplo de 80 m² na Vila Guilhermina a menos de uma quadra da praia (~85 m), com 2 quartos (sendo 1 suíte), 2 banheiros, 2 sacadas com vista para o mar, ar-condicionado na sala e nos dois quartos e garagem para 2 carros.",
+    descriptionParagraphs: [
+      "Localizado no Residencial Karoline, na Rua Copacabana em Vila Guilhermina, a menos de uma quadra da faixa de areia (~85 m), com calçadão, ciclovia e quiosques logo ao final da rua.",
+      "São 80 m² bem distribuídos para acomodar até 8 hóspedes com conforto: suíte com cama de casal, sofá-cama, guarda-roupa amplo e sacada vista mar; segundo quarto com beliche (casal + solteiro) e cama de solteiro auxiliar; além de sala espaçosa com TV de 50 polegadas e saída para a segunda sacada.",
+      "Os três ambientes contam com ar-condicionado split e ventilador de teto, além de cozinha equipada com geladeira duplex inox, fogão, forno elétrico, micro-ondas e mesa para refeições, área de serviço e 2 vagas na garagem.",
+    ],
+    highlights: [
+      {
+        icon: "bedDouble",
+        title: "2 quartos (1 suíte) + 2 banheiros para até 8 hóspedes",
+        description:
+          "Suíte com cama de casal e sofá-cama, segundo quarto com beliche casal/solteiro e cama auxiliar, além de banheiro social completo.",
+      },
+      {
+        icon: "airVent",
+        title: "2 sacadas com vista mar e ar-condicionado nos ambientes",
+        description:
+          "Ar-condicionado split e ventilador de teto na sala e nos dois dormitórios, com sacada na sala e sacada bistrô na suíte.",
+      },
+      {
+        icon: "car",
+        title: "Amplo espaço de 80 m² + garagem para 2 carros",
+        description:
+          "A menos de 1 quadra da Praia da Guilhermina (~85 m), com 2 vagas gratuitas no prédio e câmeras de segurança.",
+      },
+    ],
+    sleepingArrangements: [
+      {
+        room: "Quarto 1 (Suíte)",
+        bedsDescription: "1 cama de casal e 1 sofá-cama",
+        climate: "Ar-condicionado + ventilador",
+        details: "Suíte com banheiro privativo, guarda-roupa amplo de madeira e sacada com mesa bistrô e vista para o mar.",
+        bedIcons: ["double", "sofa"],
+      },
+      {
+        room: "Quarto 2",
+        bedsDescription: "1 beliche (casal + solteiro) e 1 cama de solteiro",
+        climate: "Ar-condicionado + ventilador",
+        details: "Quarto iluminado com beliche casal/solteiro, cama de solteiro auxiliar e arara de madeira.",
+        bedIcons: ["bunk", "single"],
+      },
+      {
+        room: "Sala de Estar",
+        bedsDescription: "Sofá amplo e puff de apoio",
+        climate: "Ar-condicionado + ventilador",
+        details: "Sala espaçosa com TV de 50 polegadas, poltrona e saída direta para a sacada.",
+        bedIcons: ["sofa"],
+      },
+    ],
+    amenities: [
+      {
+        category: "Climatização e Vista",
+        items: [
+          { label: "Vista para o mar da sacada da suíte", icon: "waves", available: true },
+          { label: "Ar-condicionado na sala e nos 2 quartos", icon: "airVent", available: true },
+          { label: "Ventilador de teto nos ambientes", icon: "wind", available: true },
+          { label: "2 sacadas privativas (sala e suíte)", icon: "umbrella", available: true },
+          { label: "Tela de proteção", icon: "shield", available: false, note: "Sacadas não possuem tela de proteção." },
+        ],
+      },
+      {
+        category: "Cozinha e Sala de Jantar",
+        items: [
+          { label: "Cozinha equipada com mesa e bancada", icon: "utensils", available: true },
+          { label: "Geladeira duplex inox", icon: "refrigerator", available: true },
+          { label: "Fogão com depurador e forno elétrico", icon: "flame", available: true },
+          { label: "Micro-ondas", icon: "microwave", available: true },
+          { label: "Panela elétrica / Airfryer", icon: "coffee", available: false },
+        ],
+      },
+      {
+        category: "Lazer e Praticidade",
+        items: [
+          { label: "Wi-Fi", icon: "wifi", available: true },
+          { label: "TV 50\" na sala", icon: "tv", available: true },
+          { label: "Lavanderia com tanque", icon: "home", available: true },
+          { label: "Secadora e varal para roupas", icon: "shirt", available: false },
+          { label: "Ferro de passar e cabides", icon: "shirt", available: false },
+          { label: "TV nos quartos", icon: "tv", available: false, note: "TV disponível apenas na sala." },
+        ],
+      },
+      {
+        category: "Prédio, Segurança e Não Incluso",
+        items: [
+          { label: "Garagem gratuita com vaga para 2 carros", icon: "car", available: true },
+          { label: "Câmeras internas e externas no prédio", icon: "shield", available: true },
+          { label: "Churrasqueira e piscina", icon: "flame", available: false },
+          { label: "Portaria 24h / porteiro eletrônico", icon: "key", available: false, note: "Entrega direta das chaves." },
+          { label: "Permitido animais de estimação", icon: "paw", available: false, note: "Condomínio não aceita pets." },
+          { label: "Enxoval completo (roupa de cama e toalhas)", icon: "bedSingle", available: false, note: "Hóspede leva roupas de cama e banho." },
+        ],
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/imoveis/apto-guilhermina/01.webp",
+        alt: "Sala de estar ampla com sofá listrado, puff azul, poltrona, TV na parede e ar-condicionado",
+        roomLabel: "Sala de Estar",
+        caption: "Sala espaçosa e climatizada com TV de 50 polegadas e acesso direto à sacada",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/02.webp",
+        alt: "Sala integrada com vista para a cozinha americana, mesa e porta-balcão da sacada",
+        roomLabel: "Sala e Cozinha",
+        caption: "Integração prática entre a sala de estar, cozinha e sacada",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/03.webp",
+        alt: "Suíte com cama de casal, ar-condicionado split, ventilador de teto e saída para a sacada vista mar",
+        roomLabel: "Suíte",
+        caption: "Suíte principal com cama de casal, ar-condicionado e acesso à sacada",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/04.webp",
+        alt: "Suíte com guarda-roupa amplo de madeira até o teto e cama de casal",
+        roomLabel: "Guarda-roupa da Suíte",
+        caption: "Armário amplo planejado em madeira na suíte",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/05.webp",
+        alt: "Visão interna da suíte com sofá-cama verde, porta do banheiro privativo e sacada",
+        roomLabel: "Suíte e Banheiro",
+        caption: "Sofá-cama auxiliar e acesso ao banheiro privativo da suíte",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/06.webp",
+        alt: "Vista pela sacada em direção à orla e mar da Praia da Guilhermina",
+        roomLabel: "Vista para o Mar",
+        caption: "Vista real pela sacada a menos de 1 quadra da Praia da Guilhermina",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/07.webp",
+        alt: "Sacada da suíte com mesa bistrô de vidro, banquetas brancas e vista da rua até a praia",
+        roomLabel: "Sacada da Suíte",
+        caption: "Conjunto bistrô na sacada da suíte com vista em direção ao mar",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/08.webp",
+        alt: "Mesa alta de vidro e duas banquetas brancas na sacada arborizada",
+        roomLabel: "Sacada",
+        caption: "Cantinho na sacada para café da manhã e fim de tarde",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/09.webp",
+        alt: "Quarto 2 com beliche de casal embaixo e solteiro em cima, cama auxiliar e arara de madeira",
+        roomLabel: "Quarto 2",
+        caption: "Quarto 2 com beliche (casal + solteiro), cama auxiliar e ventilador de teto",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/10.webp",
+        alt: "Cama de solteiro auxiliar e ar-condicionado LG instalado na parede do Quarto 2",
+        roomLabel: "Climatização Quarto 2",
+        caption: "Quarto 2 equipado com ar-condicionado split e cama auxiliar",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/11.webp",
+        alt: "Cozinha ampla clara com fogão, depurador, micro-ondas, mesa de jantar e acesso à lavanderia",
+        roomLabel: "Cozinha",
+        caption: "Cozinha equipada com fogão, depurador, micro-ondas e mesa para refeições",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/12.webp",
+        alt: "Geladeira duplex inox, forno elétrico embutido e mesa com cadeiras na cozinha",
+        roomLabel: "Copa e Eletros",
+        caption: "Geladeira duplex inox, forno elétrico e mesa de refeições",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/13.webp",
+        alt: "Banheiro completo com pia em granito escuro, armário espelhado e box de vidro",
+        roomLabel: "Banheiro",
+        caption: "Banheiro completo com box em vidro temperado",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/14.webp",
+        alt: "Área de serviço arejada com tanque, armário superior e bancada",
+        roomLabel: "Lavanderia",
+        caption: "Área de serviço independente ao lado da cozinha",
+      },
+      {
+        src: "/images/imoveis/apto-guilhermina/15.webp",
+        alt: "Fachada do Residencial Karoline na Vila Guilhermina com portão de garagem",
+        roomLabel: "Edifício",
+        caption: "Residencial Karoline na Rua Copacabana, 107, Vila Guilhermina",
+      },
+    ],
+    nearbyPlaces: [
+      { name: "Faixa de areia da Praia da Guilhermina", distance: "~85 m (1 min a pé)", category: "Praia" },
+      { name: "Calçadão, Ciclovia e Quiosques da Orla", distance: "~85 m (1 min a pé)", category: "Lazer" },
+      { name: "Comércio e padarias da Guilhermina", distance: "250 m (3 min a pé)", category: "Comércio" },
+      { name: "Acesso à Av. Presidente Kennedy", distance: "400 m (5 min a pé)", category: "Acesso" },
+    ],
+    mapQuery: "-24.01018,-46.4193",
+    houseRules: {
+      checkIn: "A partir das 17h (entrega direta das chaves)",
+      checkOut: "Até às 15h",
+      quietHours: "22h às 8h (norma do condomínio)",
+      pets: "Não são permitidos animais de estimação",
+      smoking: "Proibido fumar nas áreas internas",
+      linens: "Não fornece roupa de cama e toalhas (hóspede leva enxoval)",
+      voltage: "Confirmar indicação de tomadas no imóvel (110V/220V)",
+      condoNotes: "Não possui portaria nem porteiro eletrônico; o hóspede recebe as chaves diretamente",
+      cancellation: "50% de sinal na reserva e restante até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
+    },
+    reviews: [],
   },
 ];
 

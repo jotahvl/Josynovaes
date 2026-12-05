@@ -21,8 +21,8 @@ export function Footer() {
             </p>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[var(--color-on-dark-muted)]">
-            Apartamentos completos selecionados para famílias e grupos na Aviação e
-            na Tupi, com reserva direta sem taxas de plataforma.
+            Apartamentos completos selecionados para famílias e grupos em Praia Grande,
+            com reserva direta sem taxas de plataforma.
           </p>
         </div>
 

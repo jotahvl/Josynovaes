@@ -19,12 +19,12 @@ const POLICY_CARDS = [
   {
     icon: Calendar,
     title: "Reserva, Sinal e Cancelamento",
-    text: "Confirmamos sua data após sinal via PIX e contrato simples. Troca de datas e regras de cancelamento são combinadas de forma transparente antes do pagamento.",
+    text: "50% de sinal na reserva e restante até 3 dias antes do check-in, com contrato simples. Em caso de cancelamento, não há devolução do valor pago.",
   },
   {
     icon: ShieldCheck,
     title: "Portaria e Cadastro (LGPD)",
-    text: "Nos prédios, a portaria solicita nome e documento dos adultos hospedados e placa do veículo com 48h de antecedência exclusivamente para liberar o acesso.",
+    text: "Nos prédios com portaria, solicitamos nome e documento dos adultos hospedados e placa do veículo 48h antes exclusivamente para liberar o acesso.",
   },
   {
     icon: PawPrint,
@@ -34,7 +34,7 @@ const POLICY_CARDS = [
   {
     icon: BedDouble,
     title: "Roupas de Cama e Banho",
-    text: "Nos dois apartamentos (Aviação e Tupi), cada hóspede leva suas próprias roupas de cama, travesseiros pessoais e toalhas.",
+    text: "Nos nossos apartamentos em Praia Grande, cada hóspede leva suas próprias roupas de cama, travesseiros pessoais e toalhas.",
   },
   {
     icon: Zap,

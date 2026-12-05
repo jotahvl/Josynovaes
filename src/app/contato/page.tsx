@@ -83,7 +83,7 @@ export default function ContatoPage() {
                 </li>
                 <li className="flex items-center gap-3">
                   <MapPin className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
-                  <span>Aviação e Tupi, {SITE.city}</span>
+                  <span>Aviação, Guilhermina e Tupi, {SITE.city}</span>
                 </li>
               </ul>
 

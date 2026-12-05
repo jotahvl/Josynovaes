@@ -30,6 +30,7 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
   const [sortBy, setSortBy] = useState<SortOption>("recomendados");
 
   const aviacaoCount = PROPERTIES.filter((p) => p.neighborhoodSlug === "aviacao").length;
+  const guilherminaCount = PROPERTIES.filter((p) => p.neighborhoodSlug === "guilhermina").length;
   const tupiCount = PROPERTIES.filter((p) => p.neighborhoodSlug === "tupi").length;
 
   const filtered = useMemo(() => {
@@ -115,6 +116,7 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
             >
               <option value="todos">Todos os bairros</option>
               <option value="aviacao">Aviação ({aviacaoCount})</option>
+              <option value="guilhermina">Guilhermina ({guilherminaCount})</option>
               <option value="tupi">Tupi ({tupiCount})</option>
             </select>
           </label>
@@ -198,7 +200,7 @@ export function CatalogExplorer({ initial }: { initial: InitialCatalogFilters })
       </div>
 
       {filtered.length > 0 ? (
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {filtered.map((property, idx) => (
             <PropertyCard key={property.slug} property={property} priority={idx < 2} />
           ))}

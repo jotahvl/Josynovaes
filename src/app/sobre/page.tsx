@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const COMPARISON_ROWS = [
   {
     topic: "Taxa de serviço de aplicativo (14% a 18%)",
-    direct: "R$ 0, você paga apenas diárias + limpeza",
+    direct: "R$ 0, você paga apenas o valor das diárias (sem taxa de limpeza)",
     ota: "Cobrada do hóspede sobre todo o pacote",
   },
   {
@@ -65,7 +65,7 @@ export default function SobrePage() {
               Hospitalidade direta para famílias no litoral
             </h1>
             <p className="mt-4 max-w-[54ch] text-[length:var(--text-lead)] leading-relaxed text-[var(--color-ink-2)]">
-              Apartamentos na Aviação e Tupi, sem taxas de aplicativo.
+              Apartamentos na Aviação, Guilhermina e Tupi, sem taxas de aplicativo.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -97,7 +97,7 @@ export default function SobrePage() {
               className="aspect-[4/3] w-full rounded-[var(--radius-lg)] border border-[var(--color-rule)] object-cover"
             />
             <figcaption className="mt-2 text-xs text-[var(--color-muted)]">
-              Unidades nos bairros Aviação e Tupi em Praia Grande, SP · Superhost no Airbnb.
+              Unidades nos bairros Aviação, Guilhermina e Tupi em Praia Grande, SP · Superhost no Airbnb.
             </figcaption>
           </figure>
         </div>
@@ -114,7 +114,7 @@ export default function SobrePage() {
               A proposta da <strong>{SITE.brandName}</strong> nasceu de algo simples: quem viaja com filhos, pais ou grupo de amigos precisa chegar à praia sabendo quantas camas existem de verdade, qual a distância até a areia e com quem contar durante a estadia.
             </p>
             <p className="max-w-[55ch] text-base leading-relaxed text-[var(--color-ink-2)]">
-              Por isso cuidamos pessoalmente das unidades na Aviação e na Tupi, atendendo do primeiro contato até a entrega das chaves.
+              Por isso cuidamos pessoalmente das unidades em Praia Grande, atendendo do primeiro contato até a entrega das chaves.
             </p>
           </div>
 
@@ -187,10 +187,10 @@ export default function SobrePage() {
           Onde estão nossos imóveis em Praia Grande
         </h2>
         <p className="mt-2 max-w-[65ch] text-base text-[var(--color-ink-2)]">
-          Todos os imóveis ficam entre os bairros Aviação e Tupi, perto da praia, com calçadão renovado, ciclovia segura e acesso simples pela Rodovia Padre Manoel da Nóbrega.
+          Nossos imóveis ficam entre os bairros Aviação, Guilhermina e Tupi, perto da praia, com calçadão renovado, ciclovia segura e acesso simples pela Rodovia Padre Manoel da Nóbrega.
         </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
           {NEIGHBORHOODS.map((n) => (
             <div
               key={n.slug}
