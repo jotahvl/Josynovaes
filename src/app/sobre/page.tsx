@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, MessageCircle, X } from "lucide-react";
-import { NEIGHBORHOODS, SITE, buildWhatsAppUrl } from "@/data/site";
+import { NEIGHBORHOODS, buildWhatsAppUrl } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Sobre a Jôsy Novaes e a Reserva Direta",
@@ -34,19 +34,19 @@ const COMPARISON_ROWS = [
 
 const MANAGEMENT_PILLARS = [
   {
-    title: "Contrato claro e segurança",
+    title: "Olhar detalhista antes do check-in",
     description:
-      "Nada de negociações soltas sem registro: todas as reservas diretas contam com descritivo de datas, valores, regras de portaria e recibo simples para tranquilidade da sua família.",
+      "Mesmo depois da limpeza pronta, se o apartamento ficou fechado alguns dias, eu vou pessoalmente no dia da chegada conferir cada detalhe: poeira, sofá, móveis e paredes. Não à toa, o elogio que mais recebo nas avaliações é “apartamento lindo e cheirozinho”.",
   },
   {
-    title: "Manutenção preventiva constante",
+    title: "Transparência total (até por chamada de vídeo)",
     description:
-      "Higienização de ar-condicionado, conferência de eletrodomésticos, Wi-Fi e limpeza entre hóspedes fazem parte da rotina fixa antes de cada entrada.",
+      "Sei que a insegurança existe dos dois lados. Se você quiser ver o espaço antes de fechar, fazemos chamada de vídeo na hora — já abri a janela do apartamento na Tupi durante a ligação só para mostrar o mar e a vista da cozinha ao vivo. Tudo com contrato claro e recibo.",
   },
   {
-    title: "Orientação honesta de escolha",
+    title: "Presença de verdade se houver imprevisto",
     description:
-      "Precisa ficar pé na areia com a família na Tupi ou de apartamento amplo para até 8 pessoas na Aviação? A Jôsy (Superhost há 4 anos) indica a unidade certa.",
+      "Em quase 4 anos, quase nunca tivemos problemas. Na única vez em que um chuveiro apresentou defeito elétrico com hóspedes no local, acionei na hora minha rede de confiança no próprio prédio para que a família não ficasse na mão nem por um dia.",
   },
 ];
 
@@ -62,10 +62,10 @@ export default function SobrePage() {
         <div className="mx-auto grid max-w-[var(--container)] grid-cols-1 items-center gap-10 px-4 md:px-8 lg:grid-cols-12 lg:px-12">
           <div className="lg:col-span-6">
             <h1 className="font-display text-[length:var(--text-section)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-ink)]">
-              Hospitalidade direta para famílias no litoral
+              “Eu não alugo só um imóvel — eu alugo um momento”
             </h1>
             <p className="mt-4 max-w-[54ch] text-[length:var(--text-lead)] leading-relaxed text-[var(--color-ink-2)]">
-              Apartamentos e casas em Praia Grande, sem taxas de aplicativo.
+              Imóveis de temporada em Praia Grande cuidados pessoalmente pela Jôsy Novaes, há quase 4 anos recebendo famílias sem taxas de aplicativo.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -105,16 +105,33 @@ export default function SobrePage() {
 
       {/* Historia e Pilares de Gestao */}
       <section className="mx-auto max-w-[var(--container)] px-4 py-20 md:px-8 lg:px-12 lg:py-24">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
-            <h2 className="font-display text-3xl font-medium text-[var(--color-ink)]">
-              Como trabalhamos com cada reserva
+            <figure className="max-w-[260px]">
+              <img
+                src="/images/josy-novaes.webp"
+                alt="Jôsy Novaes, anfitriã de imóveis de temporada em Praia Grande, sorrindo"
+                width={768}
+                height={1024}
+                loading="lazy"
+                className="aspect-[3/4] w-full rounded-[var(--radius-lg)] border border-[var(--color-rule)] object-cover object-top"
+              />
+              <figcaption className="mt-2 text-xs text-[var(--color-muted)]">
+                Jôsy Novaes · Anfitriã e Superhost há 4 anos em Praia Grande
+              </figcaption>
+            </figure>
+
+            <h2 className="pt-2 font-display text-3xl font-medium text-[var(--color-ink)]">
+              Prazer, eu sou a Jôsy
             </h2>
             <p className="max-w-[55ch] text-base leading-relaxed text-[var(--color-ink-2)]">
-              A proposta da <strong>{SITE.brandName}</strong> nasceu de algo simples: quem viaja com filhos, pais ou grupo de amigos precisa chegar à praia sabendo quantas camas existem de verdade, qual a distância até a areia e com quem contar durante a estadia.
+              Eu nunca planejei trabalhar com aluguel de temporada. Comprei meu primeiro imóvel em Praia Grande para curtir o fim de semana com a minha própria família e ter um lugar para descansar — a apenas 40 a 50 minutos de São Paulo.
             </p>
             <p className="max-w-[55ch] text-base leading-relaxed text-[var(--color-ink-2)]">
-              Por isso cuidamos pessoalmente das unidades em Praia Grande, atendendo do primeiro contato até a entrega das chaves.
+              Um dia acabei alugando para uma pessoa, que gostou tanto que indicou para outra. Assim nasceu o meu trabalho, há quase 4 anos. Hoje, a maioria dos meus hóspedes vem por indicação ou volta pela segunda, terceira vez.
+            </p>
+            <p className="max-w-[55ch] text-base leading-relaxed text-[var(--color-ink-2)]">
+              Escolhi concentrar os imóveis nos bairros Aviação, Tupi, Guilhermina e Caiçara por serem próximos entre si, muito procurados e cercados de mercados, comércio, bares e opções de lazer para a família toda.
             </p>
           </div>
 
@@ -220,6 +237,36 @@ export default function SobrePage() {
               </Link>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Frase-manifesto da Josy */}
+      <section className="border-y border-[var(--color-rule)] bg-[var(--color-paper-2)] py-16 md:py-20">
+        <div className="mx-auto max-w-[820px] px-4 text-center md:px-8">
+          <blockquote className="font-display text-2xl font-medium leading-snug text-[var(--color-ink)] md:text-3xl">
+            “Quando você viaja, você vem para descansar, se divertir e levar boas recordações. Por isso eu digo sempre: eu não alugo só um apartamento — eu alugo um momento em família ou com amigos que vai ficar na memória. Venham para cá, vocês serão recebidos da melhor forma possível.”
+          </blockquote>
+          <p className="mt-5 text-sm font-medium text-[var(--color-muted)]">
+            Jôsy Novaes · Anfitriã e Superhost em Praia Grande
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-nowrap inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-6 text-sm font-semibold text-[var(--color-accent-ink)] transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-accent-hover)]"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>Conversar no WhatsApp</span>
+            </a>
+            <Link
+              href="/imoveis"
+              className="btn-nowrap inline-flex min-h-12 items-center whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-6 text-sm font-medium text-[var(--color-ink)] transition-colors duration-[var(--dur-micro)] hover:bg-[var(--color-paper-3)]"
+            >
+              Ver imóveis disponíveis
+            </Link>
+          </div>
         </div>
       </section>
     </div>
