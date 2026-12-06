@@ -103,55 +103,75 @@ export default function SobrePage() {
         </div>
       </section>
 
-      {/* Historia e Pilares de Gestao */}
-      <section className="mx-auto max-w-[var(--container)] px-4 py-20 md:px-8 lg:px-12 lg:py-24">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
-            <figure className="max-w-[260px]">
-              <img
-                src="/images/josy-novaes.webp"
-                alt="Jôsy Novaes, anfitriã de imóveis de temporada em Praia Grande, sorrindo"
-                width={768}
-                height={1024}
-                loading="lazy"
-                className="aspect-[3/4] w-full rounded-[var(--radius-lg)] border border-[var(--color-rule)] object-cover object-top"
-              />
-              <figcaption className="mt-2 text-xs text-[var(--color-muted)]">
-                Jôsy Novaes · Anfitriã e Superhost há 4 anos em Praia Grande
-              </figcaption>
-            </figure>
+      {/* Historia da Josy */}
+      <section className="bg-[var(--color-paper)] py-16 md:py-24">
+        <div className="mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-10 px-4 md:grid-cols-[260px_minmax(0,1fr)] md:px-8 lg:gap-14">
+          <figure className="mx-auto w-full max-w-[260px] md:mx-0">
+            <img
+              src="/images/josy-novaes.webp"
+              alt="Jôsy Novaes, anfitriã de imóveis de temporada em Praia Grande, sorrindo"
+              width={768}
+              height={1024}
+              loading="lazy"
+              className="aspect-[3/4] w-full rounded-[var(--radius-lg)] border border-[var(--color-rule)] object-cover object-top"
+            />
+            <figcaption className="mt-2 text-xs text-[var(--color-muted)]">
+              Jôsy Novaes · Anfitriã e Superhost há 4 anos em Praia Grande
+            </figcaption>
+          </figure>
 
-            <h2 className="pt-2 font-display text-3xl font-medium text-[var(--color-ink)]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+              Como tudo começou
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-medium text-[var(--color-ink)] md:text-4xl">
               Prazer, eu sou a Jôsy
             </h2>
-            <p className="max-w-[55ch] text-base leading-relaxed text-[var(--color-ink-2)]">
-              Eu nunca planejei trabalhar com aluguel de temporada. Comprei meu primeiro imóvel em Praia Grande para curtir o fim de semana com a minha própria família e ter um lugar para descansar — a apenas 40 a 50 minutos de São Paulo.
+            <div className="mt-5 max-w-[60ch] space-y-4 text-base leading-relaxed text-[var(--color-ink-2)]">
+              <p>
+                Eu nunca planejei trabalhar com aluguel de temporada. Comprei meu primeiro imóvel em Praia Grande para curtir o fim de semana com a minha própria família e ter um lugar para descansar — a apenas 40 a 50 minutos de São Paulo.
+              </p>
+              <p>
+                Um dia acabei alugando para uma pessoa, que gostou tanto que indicou para outra. Assim nasceu o meu trabalho, há quase 4 anos. Hoje, a maioria dos meus hóspedes vem por indicação ou volta pela segunda, terceira vez.
+              </p>
+              <p>
+                Escolhi concentrar os imóveis nos bairros Aviação, Tupi, Guilhermina e Caiçara por serem próximos entre si, muito procurados e cercados de mercados, comércio, bares e opções de lazer para a família toda.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pilares de Gestao */}
+      <section className="border-t border-[var(--color-rule)] bg-[var(--color-paper-3)] py-16 md:py-24">
+        <div className="mx-auto max-w-[var(--container)] px-4 md:px-8 lg:px-12">
+          <div className="max-w-[60ch]">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+              Bastidores da gestão
             </p>
-            <p className="max-w-[55ch] text-base leading-relaxed text-[var(--color-ink-2)]">
-              Um dia acabei alugando para uma pessoa, que gostou tanto que indicou para outra. Assim nasceu o meu trabalho, há quase 4 anos. Hoje, a maioria dos meus hóspedes vem por indicação ou volta pela segunda, terceira vez.
-            </p>
-            <p className="max-w-[55ch] text-base leading-relaxed text-[var(--color-ink-2)]">
-              Escolhi concentrar os imóveis nos bairros Aviação, Tupi, Guilhermina e Caiçara por serem próximos entre si, muito procurados e cercados de mercados, comércio, bares e opções de lazer para a família toda.
+            <h2 className="mt-2 font-display text-3xl font-medium text-[var(--color-ink)] md:text-4xl">
+              Como eu cuido de cada estadia
+            </h2>
+            <p className="mt-3 text-base text-[var(--color-ink-2)]">
+              Da conferência antes da sua chegada até o suporte durante a viagem, tudo é acompanhado de perto.
             </p>
           </div>
 
-          <ol className="divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)] lg:col-span-7">
+          <ol className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {MANAGEMENT_PILLARS.map((pillar, i) => (
               <li
                 key={pillar.title}
-                className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[48px_minmax(0,1fr)] sm:items-baseline"
+                className="rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6 md:p-7"
               >
-                <span className="font-display text-base font-medium text-[var(--color-accent)] tabular-nums">
+                <span className="font-display text-sm font-semibold text-[var(--color-accent)] tabular-nums">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <div>
-                  <h3 className="font-display text-xl font-medium text-[var(--color-ink)]">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-2)]">
-                    {pillar.description}
-                  </p>
-                </div>
+                <h3 className="mt-3 font-display text-xl font-medium text-[var(--color-ink)]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-2)]">
+                  {pillar.description}
+                </p>
               </li>
             ))}
           </ol>
