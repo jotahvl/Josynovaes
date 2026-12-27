@@ -166,7 +166,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Como funciona a reserva direta e o sinal de garantia?",
     answer:
-      "Após escolher as datas e o imóvel, você envia o pedido pelo WhatsApp (11) 98732-2078. Confirmamos a disponibilidade exata e enviamos o contrato simples de temporada: 50% de sinal na reserva e restante até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
+      "Após escolher as datas e o imóvel, você envia o pedido pelo WhatsApp (11) 98732-2078. Confirmamos a disponibilidade exata e enviamos o contrato simples de temporada: 50% no ato da reserva e a diferença até 5 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
   },
   {
     question: "Há alguma taxa de serviço extra ou taxa de limpeza?",
@@ -191,6 +191,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Qual a distância real até a faixa de areia?",
     answer:
-      "Trabalhamos com opções pé na areia na Tupi (~30 m) e na Guilhermina (~30 m), a menos de 1 quadra na Guilhermina (~85 m), a 1 quadra na Aviação (~120 m) e casa sobrado na região da Vila Caiçara.",
+      "Trabalhamos com opções pé na areia na Vila Tupi e na Guilhermina (~30 m), menos de 1 quadra na Guilhermina (~100 m), 2 quadras na Aviação (~200 m) e casa sobrado a 350 m da praia na Vila Caiçara.",
   },
 ];

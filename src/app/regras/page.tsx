@@ -14,12 +14,12 @@ const POLICY_CARDS = [
   {
     icon: Clock,
     title: "Check-in e Check-out",
-    text: "Check-in padrão entre 17h e 18h (com self check-in com apoio do edifício na Tupi) e check-out entre 15h e 16h, conforme o anúncio. Confirme flexibilidade direto no WhatsApp.",
+    text: "Check-in padrão a partir das 18h e check-out até às 15h. Confirme flexibilidade direto no WhatsApp.",
   },
   {
     icon: Calendar,
     title: "Reserva, Sinal e Cancelamento",
-    text: "50% de sinal na reserva e restante até 3 dias antes do check-in, com contrato simples. Em caso de cancelamento, não há devolução do valor pago.",
+    text: "50% no ato da reserva e a diferença até 5 dias antes do check-in, com contrato simples. Em caso de cancelamento, não há devolução do valor pago.",
   },
   {
     icon: ShieldCheck,
