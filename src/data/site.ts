@@ -166,7 +166,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Como funciona a reserva direta e o sinal de garantia?",
     answer:
-      "Após escolher as datas e o imóvel, você envia o pedido pelo WhatsApp (11) 98732-2078. Confirmamos a disponibilidade exata e enviamos o contrato simples de temporada: 50% no ato da reserva e a diferença até 5 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
+      "Após escolher as datas e o imóvel, você envia o pedido pelo WhatsApp (11) 98732-2078. Confirmamos a disponibilidade exata e enviamos o contrato simples de temporada: 50% no ato da reserva e a diferença até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
   },
   {
     question: "Há alguma taxa de serviço extra ou taxa de limpeza?",

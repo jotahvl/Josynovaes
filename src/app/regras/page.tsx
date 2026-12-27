@@ -19,7 +19,7 @@ const POLICY_CARDS = [
   {
     icon: Calendar,
     title: "Reserva, Sinal e Cancelamento",
-    text: "50% no ato da reserva e a diferença até 5 dias antes do check-in, com contrato simples. Em caso de cancelamento, não há devolução do valor pago.",
+    text: "50% no ato da reserva e a diferença até 3 dias antes do check-in, com contrato simples. Em caso de cancelamento, não há devolução do valor pago.",
   },
   {
     icon: ShieldCheck,

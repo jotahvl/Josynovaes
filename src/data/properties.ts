@@ -351,7 +351,7 @@ export const PROPERTIES: Property[] = [
       linens: "Hóspede leva roupas de cama e banho (itens básicos não inclusos)",
       voltage: "Confirmar voltagem dos aparelhos ao chegar (padrão local 110V/220V)",
       condoNotes: "Portaria 24h com envio prévio dos nomes completos, RG de todos os hóspedes e placa do carro 48h antes",
-      cancellation: "50% no ato da reserva e a diferença até 5 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
+      cancellation: "50% no ato da reserva e a diferença até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
     },
     reviews: [
       {
@@ -603,7 +603,7 @@ export const PROPERTIES: Property[] = [
       linens: "Hóspede leva roupas de cama e banho (itens básicos não inclusos)",
       voltage: "Consultar indicação de tomadas no imóvel (110V/220V)",
       condoNotes: "Portaria 24h com envio prévio dos nomes completos, RG de todos os hóspedes e placa do carro 48h antes",
-      cancellation: "50% no ato da reserva e a diferença até 5 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
+      cancellation: "50% no ato da reserva e a diferença até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
     },
     reviews: [
       {
@@ -858,7 +858,7 @@ export const PROPERTIES: Property[] = [
       linens: "Não fornece roupa de cama e toalhas (hóspede leva enxoval)",
       voltage: "110V",
       condoNotes: "Não possui portaria nem porteiro eletrônico; o hóspede recebe as chaves diretamente",
-      cancellation: "50% no ato da reserva e a diferença até 5 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
+      cancellation: "50% no ato da reserva e a diferença até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
     },
     reviews: [],
   },
@@ -1069,7 +1069,7 @@ export const PROPERTIES: Property[] = [
       linens: "Não fornece roupa de cama e toalhas (hóspede leva enxoval)",
       voltage: "110V na sala e 220V sinalizado na cozinha",
       condoNotes: "Portaria 24h com envio prévio dos nomes e RG de todos os hóspedes 48h antes",
-      cancellation: "50% no ato da reserva e a diferença até 5 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
+      cancellation: "50% no ato da reserva e a diferença até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
     },
     reviews: [],
   },
@@ -1290,7 +1290,7 @@ export const PROPERTIES: Property[] = [
       linens: "Não fornece roupa de cama e toalhas (hóspede leva enxoval)",
       voltage: "110V",
       condoNotes: "Encaminhar cópia das cédulas de identidade de todos os hóspedes e placa do carro 48h antes",
-      cancellation: "50% no ato da reserva e a diferença até 5 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
+      cancellation: "50% no ato da reserva e a diferença até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
     },
     reviews: [],
   },
@@ -1520,7 +1520,7 @@ export const PROPERTIES: Property[] = [
       linens: "Levar roupas de cama, travesseiros pessoais e toalhas",
       voltage: "Confirmar indicação de tomadas no imóvel (110V/220V)",
       condoNotes: "Portaria 24h com envio prévio dos nomes, RG dos hóspedes e placa do carro 48h antes",
-      cancellation: "50% no ato da reserva e a diferença até 5 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
+      cancellation: "50% no ato da reserva e a diferença até 3 dias antes do check-in. Em caso de cancelamento, não há devolução do valor pago.",
     },
     reviews: [],
   },
