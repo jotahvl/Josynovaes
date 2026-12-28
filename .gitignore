@@ -44,3 +44,8 @@ next-env.d.ts
 .hallmark/before.json
 .hallmark/before.txt
 .hallmark/compare.html
+
+# local project assets and video drafts
+/.capcut-project/
+/docs/contratos/
+/public/brand/
